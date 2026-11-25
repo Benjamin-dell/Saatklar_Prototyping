@@ -4,13 +4,13 @@
 
 | Angabe | Inhalt |
 |---|---|
-| Projekttitel | _[Titel]_ |
-| Verfasser/in | _[Name, Klasse]_ |
+| Projekttitel | _[Saatklar]_ |
+| Verfasser/in | _[Anderegg Benjamin, WIN.25HS.VZBISa]_ |
 | GitHub-Repository | _[Link]_ |
 | Aktuelle App | _[Link]_ |
 | Getestete Version | _[Link; Commit/Tag]_ |
 | Testzugänge | _[Testkonten je Rolle oder Bereitstellungsweg; andernfalls «Nicht erforderlich»]_ |
-| Figma / Referenz-Mockup | _[Direkter Link]_ |
+| Figma / Referenz-Mockup | _[https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=0-1&t=TfWAXBUy6XsRQaG8-1]_ |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
