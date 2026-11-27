@@ -1,0 +1,3949 @@
+[
+  {
+    "slug": "tomate",
+    "name": "Tomate",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Rankhilfe nutzen und beim Giessen die Blätter trocken halten; Seitentriebe je nach Wuchsform ausbrechen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "cocktailtomate",
+    "name": "Cocktailtomate",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Rankhilfe nutzen und beim Giessen die Blätter trocken halten; Seitentriebe je nach Wuchsform ausbrechen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "peperoni",
+    "name": "Peperoni",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wärmeliebend anbauen; gleichmässig giessen und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "chili",
+    "name": "Chili",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wärmeliebend anbauen; gleichmässig giessen und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "aubergine",
+    "name": "Aubergine",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wärmeliebend anbauen; gleichmässig giessen und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "gurke",
+    "name": "Gurke",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "hoch",
+    "sowingIndoorMonths": [
+      4,
+      5
+    ],
+    "directSowMonths": [
+      5,
+      6
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Regelmässig und reichlich giessen; nährstoffreiche Erde verwenden und Jungpflanzen vor Frost schützen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 30
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "zucchetti",
+    "name": "Zucchetti",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "hoch",
+    "sowingIndoorMonths": [
+      4,
+      5
+    ],
+    "directSowMonths": [
+      5,
+      6
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Regelmässig und reichlich giessen; nährstoffreiche Erde verwenden und Jungpflanzen vor Frost schützen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 30
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kuerbis",
+    "name": "Kürbis",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "hoch",
+    "sowingIndoorMonths": [
+      4,
+      5
+    ],
+    "directSowMonths": [
+      5,
+      6
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Regelmässig und reichlich giessen; nährstoffreiche Erde verwenden und Jungpflanzen vor Frost schützen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "karotte",
+    "name": "Karotte",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "pastinake",
+    "name": "Pastinake",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rande",
+    "name": "Rande",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "radieschen",
+    "name": "Radieschen",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "winterrettich",
+    "name": "Winterrettich",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "mairuebe",
+    "name": "Mairübe",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "schwarzwurzel",
+    "name": "Schwarzwurzel",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 25
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "petersilienwurzel",
+    "name": "Petersilienwurzel",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Boden tief lockern und gleichmässig feucht halten; nicht frisch mit Mist düngen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kopfsalat",
+    "name": "Kopfsalat",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "pfluecksalat",
+    "name": "Pflücksalat",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "schnittsalat",
+    "name": "Schnittsalat",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "spinat",
+    "name": "Spinat",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "nuesslisalat",
+    "name": "Nüsslisalat",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rucola",
+    "name": "Rucola",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "endivie",
+    "name": "Endivie",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "chicor-e",
+    "name": "Chicorée",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "pak-choi",
+    "name": "Pak Choi",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "mangold",
+    "name": "Mangold",
+    "category": "Gemüse",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig feucht halten; bei Hitze eher halbschattig stellen und regelmässig nachsäen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "blumenkohl",
+    "name": "Blumenkohl",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "broccoli",
+    "name": "Broccoli",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "weisskabis",
+    "name": "Weisskabis",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rotkabis",
+    "name": "Rotkabis",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "wirz",
+    "name": "Wirz",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rosenkohl",
+    "name": "Rosenkohl",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "federkohl",
+    "name": "Federkohl",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kohlrabi",
+    "name": "Kohlrabi",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "chinakohl",
+    "name": "Chinakohl",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "care": "Nährstoffreich pflanzen, gleichmässig giessen und Jungpflanzen vor Schädlingen schützen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "zwiebel",
+    "name": "Zwiebel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rote-zwiebel",
+    "name": "Rote Zwiebel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "fruehlingszwiebel",
+    "name": "Frühlingszwiebel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "knoblauch",
+    "name": "Knoblauch",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "schalotte",
+    "name": "Schalotte",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "lauch",
+    "name": "Lauch",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingMonths": [
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Sonnig und eher trocken kultivieren; Staunässe vermeiden und Fruchtfolge beachten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kartoffel",
+    "name": "Kartoffel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      5
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Im Kübel ausreichend Platz geben; Kartoffeln anhäufeln, Süsskartoffeln warm und frostfrei halten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 30
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "suesskartoffel",
+    "name": "Süsskartoffel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Monatsfenster sind Richtwerte; frostempfindliche Pflanzen erst nach den letzten Frösten auspflanzen.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Im Kübel ausreichend Platz geben; Kartoffeln anhäufeln, Süsskartoffeln warm und frostfrei halten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 30
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "knollensellerie",
+    "name": "Knollensellerie",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "hoch",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Benötigt nährstoffreichen Boden und gleichmässige Feuchtigkeit.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 25
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "stangensellerie",
+    "name": "Stangensellerie",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "hoch",
+    "sowingIndoorMonths": [
+      2,
+      3,
+      4
+    ],
+    "directSowMonths": [],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Benötigt nährstoffreichen Boden und gleichmässige Feuchtigkeit.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "fenchel",
+    "name": "Fenchel",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "plantingMonths": [
+      5,
+      6,
+      7
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "care": "Gleichmässig giessen, damit die Knollen nicht schossen; nicht austrocknen lassen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "buschbohne",
+    "name": "Buschbohne",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Erst in ausreichend erwärmten Boden säen; Klettertypen an Rankhilfe ziehen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 12
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "stangenbohne",
+    "name": "Stangenbohne",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Erst in ausreichend erwärmten Boden säen; Klettertypen an Rankhilfe ziehen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 20
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kefen",
+    "name": "Kefen",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Erst in ausreichend erwärmten Boden säen; Klettertypen an Rankhilfe ziehen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "zuckermais",
+    "name": "Zuckermais",
+    "category": "Gemüse",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Erst in ausreichend erwärmten Boden säen; Klettertypen an Rankhilfe ziehen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 25
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "erdbeere",
+    "name": "Erdbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Reife Früchte regelmässig pflücken; Stroh unterlegen und Ausläufer je nach Bedarf entfernen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "monatserdbeere",
+    "name": "Monatserdbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Reife Früchte regelmässig pflücken; Stroh unterlegen und Ausläufer je nach Bedarf entfernen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "himbeere",
+    "name": "Himbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 35
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "brombeere",
+    "name": "Brombeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "heidelbeere",
+    "name": "Heidelbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "johannisbeere-rot",
+    "name": "Johannisbeere rot",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "johannisbeere-schwarz",
+    "name": "Johannisbeere schwarz",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "stachelbeere",
+    "name": "Stachelbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 35
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "jostabeere",
+    "name": "Jostabeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "aronia",
+    "name": "Aronia",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 50
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "holunder",
+    "name": "Holunder",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 60
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "saskatoonbeere",
+    "name": "Saskatoonbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "preiselbeere",
+    "name": "Preiselbeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 30
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "taybeere",
+    "name": "Taybeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "maibeere",
+    "name": "Maibeere",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig bis halbschattig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Wurzelbereich mulchen, bei Trockenheit giessen und je nach Art jährlich auslichten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 35
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "apfel",
+    "name": "Apfel",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "birne",
+    "name": "Birne",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "quitte",
+    "name": "Quitte",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "suesskirsche",
+    "name": "Süsskirsche",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "sauerkirsche",
+    "name": "Sauerkirsche",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "zwetschge",
+    "name": "Zwetschge",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "pflaume",
+    "name": "Pflaume",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "mirabelle",
+    "name": "Mirabelle",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "aprikose",
+    "name": "Aprikose",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "pfirsich",
+    "name": "Pfirsich",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "traube",
+    "name": "Traube",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      9,
+      10,
+      11
+    ],
+    "care": "Warmer, geschützter Standort; Triebe an Rankhilfe führen und nach Bedarf schneiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kiwi",
+    "name": "Kiwi",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      9,
+      10,
+      11
+    ],
+    "care": "Warmer, geschützter Standort; Triebe an Rankhilfe führen und nach Bedarf schneiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 50
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "mini-kiwi",
+    "name": "Mini-Kiwi",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      9,
+      10,
+      11
+    ],
+    "care": "Warmer, geschützter Standort; Triebe an Rankhilfe führen und nach Bedarf schneiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "feige",
+    "name": "Feige",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      7,
+      8,
+      9
+    ],
+    "care": "Warmer, geschützter Standort; Triebe an Rankhilfe führen und nach Bedarf schneiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 40
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "haselnuss",
+    "name": "Haselnuss",
+    "category": "Obst und Beeren",
+    "sunlight": "sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [],
+    "plantingMonths": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnigen Platz wählen; Jungbaum in den ersten Jahren giessen und fachgerecht schneiden.",
+    "balcony": {
+      "suitable": false,
+      "minimumContainerLiters": null
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "basilikum",
+    "name": "Basilikum",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wärme und gleichmässige Feuchtigkeit; erst nach Frost nach draussen stellen.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "petersilie",
+    "name": "Petersilie",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "schnittlauch",
+    "name": "Schnittlauch",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "dill",
+    "name": "Dill",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "koriander",
+    "name": "Koriander",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "minze",
+    "name": "Minze",
+    "category": "Kräuter",
+    "sunlight": "halbschattig bis sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wächst kräftig und sollte im eigenen Topf stehen; Erde gleichmässig feucht halten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "zitronenmelisse",
+    "name": "Zitronenmelisse",
+    "category": "Kräuter",
+    "sunlight": "halbschattig bis sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Wächst kräftig und sollte im eigenen Topf stehen; Erde gleichmässig feucht halten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "thymian",
+    "name": "Thymian",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "rosmarin",
+    "name": "Rosmarin",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sehr durchlässige Erde und geschützten, warmen Standort wählen; frostempfindlich im Topf geschützt überwintern.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "salbei",
+    "name": "Salbei",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "oregano",
+    "name": "Oregano",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "majoran",
+    "name": "Majoran",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "bohnenkraut",
+    "name": "Bohnenkraut",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "estragon",
+    "name": "Estragon",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Durchlässige Erde verwenden; Kräuter regelmässig zurückschneiden und Staunässe vermeiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "liebstoeckel",
+    "name": "Liebstöckel",
+    "category": "Kräuter",
+    "sunlight": "halbschattig bis sonnig",
+    "watering": "regelmässig",
+    "sowingIndoorMonths": [],
+    "directSowMonths": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Feucht halten und bei Bedarf ernten; stark wuchernde Arten im eigenen Topf halten.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 15
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kerbel",
+    "name": "Kerbel",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 5
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kresse",
+    "name": "Kresse",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 3
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "borretsch",
+    "name": "Borretsch",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "kamille",
+    "name": "Kamille",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "plantingMonths": [
+      5,
+      6
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Blätter laufend ernten; Blüten bei Blattkräutern entfernen, wenn die Blattbildung im Vordergrund steht.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 8
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  },
+  {
+    "slug": "lavendel",
+    "name": "Lavendel",
+    "category": "Kräuter",
+    "sunlight": "sonnig",
+    "watering": "mässig",
+    "sowingIndoorMonths": [
+      3,
+      4,
+      5
+    ],
+    "directSowMonths": [
+      4,
+      5,
+      6
+    ],
+    "plantingMonths": [
+      4,
+      5,
+      6,
+      9
+    ],
+    "plantingNote": "Pflanzzeit abhängig von Jungpflanze, Sorte und Witterung.",
+    "harvestMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "care": "Sonnig und trocken kultivieren; nach der Blüte leicht zurückschneiden.",
+    "balcony": {
+      "suitable": true,
+      "minimumContainerLiters": 10
+    },
+    "yieldEstimate": {
+      "value": null,
+      "unit": "kg/m²",
+      "note": "Noch offen; stark abhängig von Sorte, Standort und Pflege."
+    },
+    "region": "Schweizer Mittelland, Freiland-Richtwert",
+    "dataNote": "Ungefähre Monatsangaben; Höhenlage, Mikroklima und Sorte können die Zeitfenster verschieben."
+  }
+]
