@@ -1,5 +1,14 @@
 # Projektdokumentation - [Projekttitel]
 
+## Lokal starten
+
+Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem Terminal öffnen. Der Server verwendet die bestehende private MongoDB-Konfiguration.
+
+- **Pflanzen → Pflanze hinzufügen** öffnet das Formular. Die Suche lässt sich mit Gemüse, Kräutern, Obst, Beeren und Früchten kombinieren. Neu angelegte Pflanzen kannst du im selben Browserprofil in ihren Details löschen. Ältere selbst hinzugefügte Pflanzen ohne Browserzuordnung lassen sich ebenfalls löschen. Importierte Pflanzen sind geschützt. Bestehende Kalendertermine bleiben dabei erhalten.
+- **Pflanzendetails → Saisonablauf** zeigt ungefähre Monatsfenster. Darunter eine Tätigkeit und ein konkretes Datum für den Saatkalender wählen.
+- **Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Termine lassen sich bearbeiten und löschen. Aus dem zuletzt geplanten Schritt leitet Saatklar die nächsten ungefähren Monatsfenster ab. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
+- Pflanzen liegen in `SaatklarDB.plants`, die Termine in `SaatklarDB.calendarEntries`. Ein Browser-Cookie ordnet den Kalender diesem Browserprofil zu. Derzeit gibt es keine Anmeldung oder Synchronisierung zwischen Browserprofilen.
+
 ## Projektübersicht & Zugänge
 
 | Angabe | Inhalt |

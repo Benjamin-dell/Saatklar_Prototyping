@@ -1,25 +1,30 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
+  import { afterNavigate, goto, invalidateAll } from '$app/navigation';
+  import { page } from '$app/state';
+  import Shell from '#lib/Shell.svelte';
+  import SeasonTable from '#lib/SeasonTable.svelte';
+  import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
+  import { followingWindows, phases, validAppointment, type Activity, type Appointment, type CalendarEntry } from '#lib/calendar.ts';
   import { estimateYield, type YieldRange } from '#lib/yield-estimates.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
 
   type View = 'home' | 'plants' | 'detail' | 'calendar' | 'calculator';
-  type Activity = 'Aussaat' | 'Pflanzung' | 'Ernte';
-  type Entry = { plantId: string; date: string; activity: Activity };
-
-  const activities: Activity[] = ['Aussaat', 'Pflanzung', 'Ernte'];
+  const activities = phases.map(({ label }) => label);
   const storageKey = 'saatklar.calendar.v1';
   const dateFormat = new Intl.DateTimeFormat('de-CH', { dateStyle: 'long', timeZone: 'UTC' });
   const numberFormat = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 2 });
 
-  let view = $state<View>('home');
+  let view = $state<View>(untrack(() => sectionFromUrl(page.url)));
+  let seasonPlantId = $state('');
   let search = $state('');
   let category = $state('');
   let selectedId = $state('');
-  let activity = $state<Activity>('Aussaat');
+  let activity = $state<Activity>('Vorzucht');
   let date = $state('');
+  let suggestedWindow = $state<ReturnType<typeof followingWindows>[number]>();
   let month = $state('');
   let day = $state('');
   let today = $state('');
@@ -28,10 +33,14 @@
   const monthFormat = new Intl.DateTimeFormat('de-CH', {
     month: 'long', year: 'numeric', timeZone: 'UTC'
   });
-  let entries = $state<Entry[]>([]);
-  let notice = $state('');
+  let entries = $state<CalendarEntry[]>([]);
+  let legacyEntries = $state<Appointment[]>([]);
+  let calendarReady = $state(false);
+  let calendarBusy = $state(false);
+  let deletingPlant = $state(false);
+  let notice = $state(untrack(() => page.url.searchParams.has('added') ? 'Die Pflanze wurde hinzugefügt.' : ''));
   let heading = $state<HTMLHeadingElement>();
-  let editing = $state<Entry>();
+  let editing = $state<CalendarEntry>();
   let area = $state<number | undefined>(1);
   let plantCount = $state<number | undefined>(1);
   type YieldLine = { id: number; name: string; quantity: number; unit: 'area' | 'plant'; range: YieldRange };
@@ -39,14 +48,10 @@
   let nextYieldLineId = 1;
   let yieldUnit = $state<'area' | 'plant'>('area');
 
-  const primaryCategories = ['Gemüse', 'Kräuter', 'Obst und Beeren'];
-  const categories = $derived([...new Set([
-    ...primaryCategories, ...data.plants.map((plant) => categoryGroup(plant.category)).filter(Boolean)
-  ])]);
   const shortMonth = new Intl.DateTimeFormat('de-CH', { month: 'short', timeZone: 'UTC' });
   const longMonth = new Intl.DateTimeFormat('de-CH', { month: 'long', timeZone: 'UTC' });
   const visiblePlants = $derived(data.plants.filter((plant) =>
-    (!category || categoryGroup(plant.category) === category) &&
+    (!category || plant.category === category) &&
     String(plant.name ?? '').toLocaleLowerCase('de-CH').includes(search.trim().toLocaleLowerCase('de-CH'))
   ));
   const selected = $derived(data.plants.find((plant) => plant._id === selectedId));
@@ -65,6 +70,12 @@
   const upcoming = $derived(sortedEntries.filter((entry) => entry.date >= today));
   const thisWeek = $derived(upcoming.filter((entry) => entry.date <= weekEnd).length);
   const plannedPlants = $derived(new Set(entries.map((entry) => entry.plantId)).size);
+  const seasonPlant = $derived(data.plants.find((plant) => plant._id === seasonPlantId)
+    ?? data.plants.find((plant) => entries.some((entry) => entry.plantId === plant._id)) ?? data.plants[0]);
+  const seasonAnchor = $derived(sortedEntries.findLast((entry) => entry.plantId === seasonPlant?._id));
+  const calendarWindows = $derived(seasonPlant && seasonAnchor ? followingWindows(seasonPlant, seasonAnchor) : []);
+  const draft = $derived({ plantId: selectedId, date, activity });
+  const detailWindows = $derived(selected && validAppointment(draft) ? followingWindows(selected, draft) : []);
   const monthEntries = $derived(sortedEntries.filter((entry) => entry.date.startsWith(month)));
   const markedDays = $derived(new Set(monthEntries.map((entry) => entry.date)));
   const scheduled = $derived(day ? monthEntries.filter((entry) => entry.date === day) : monthEntries);
@@ -80,13 +91,77 @@
     weekEnd = localDate(sunday);
     month = today.slice(0, 7);
 
+    if (view === 'calculator' && !selected) selectedId = data.plants[0]?._id ?? '';
+    void loadCalendar();
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-      if (Array.isArray(saved)) entries = saved.filter(validEntry);
+      if (Array.isArray(saved) && !localStorage.getItem(storageKey + '.imported')) {
+        legacyEntries = saved.filter(validAppointment);
+        if (saved.length !== legacyEntries.length) notice = 'Einige alte Termine konnten nicht gelesen werden. Die Browserkopie bleibt erhalten.';
+      }
     } catch {
-      notice = 'Der gespeicherte Kalender konnte nicht geladen werden.';
+      notice = 'Die alten Browsertermine konnten nicht gelesen werden.';
     }
   });
+
+  afterNavigate(({ to, from }) => {
+    if (!from || !to) return;
+    view = sectionFromUrl(to.url);
+    if (view === 'calculator' && !selected) selectedId = data.plants[0]?._id ?? '';
+    if (to.url.searchParams.has('added')) notice = 'Die Pflanze wurde hinzugefügt.';
+  });
+
+  function sectionFromUrl(url: { searchParams: Pick<URLSearchParams, 'get'> }) {
+    const section = url.searchParams.get('view');
+    return section === 'plants' || section === 'calendar' || section === 'calculator' ? section : 'home';
+  }
+
+  async function loadCalendar() {
+    calendarBusy = true;
+    try {
+      const result = await fetch('/api/calendar');
+      if (!result.ok) throw new Error();
+      entries = (await result.json()).entries;
+      calendarReady = true;
+    } catch {
+      notice = 'Der Kalender konnte nicht geladen werden. Versuche es im Kalender erneut.';
+    } finally {
+      calendarBusy = false;
+    }
+  }
+
+  async function calendarChange(action: object, message: string) {
+    if (calendarBusy || !calendarReady) return false;
+    calendarBusy = true;
+    try {
+      const response = await fetch('/api/calendar', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(action)
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        notice = result.message ?? 'Die Kalenderänderung konnte nicht gespeichert werden.';
+        return false;
+      }
+      entries = result.entries;
+      notice = message;
+      return true;
+    } catch {
+      notice = 'Der Kalender konnte die Änderung nicht bestätigen. Lade die Seite neu.';
+      return false;
+    } finally {
+      calendarBusy = false;
+    }
+  }
+
+  async function importLegacyEntries() {
+    if (!await calendarChange({ action: 'import', entries: legacyEntries }, 'Die bisherigen Browsertermine wurden in den Kalender übernommen.')) return;
+    legacyEntries = [];
+    try {
+      localStorage.setItem(storageKey + '.imported', '1');
+    } catch {
+      notice += ' Die ursprüngliche Browserkopie bleibt erhalten.';
+    }
+  }
 
   function localDate(value: Date) {
     const year = value.getFullYear();
@@ -115,24 +190,6 @@
     day = '';
   }
 
-  function validEntry(value: unknown): value is Entry {
-    if (!value || typeof value !== 'object') return false;
-    const entry = value as Partial<Entry>;
-    return typeof entry.plantId === 'string' && typeof entry.date === 'string' &&
-      validDate(entry.date) && activities.some((item) => item === entry.activity);
-  }
-
-  function validDate(value: string) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-    const parsed = new Date(value);
-    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-  }
-
-  function categoryGroup(value: unknown) {
-    if (typeof value !== 'string') return '';
-    return value === 'Obst' ? 'Obst und Beeren' : value;
-  }
-
   function monthNames(months: number[] | undefined, format = longMonth) {
     return months?.map((month) => format.format(new Date(Date.UTC(2026, month - 1, 1)))).join(', ');
   }
@@ -144,47 +201,59 @@
   }
 
   function plantSymbol(plant: PageProps['data']['plants'][number]) {
-    if (tomato(plant.name)) return '🍅';
-    if (categoryGroup(plant.category) === 'Obst und Beeren') return '🍓';
-    if (plant.category === 'Gemüse') return '🥬';
-    return '🌿';
-  }
-
-  function tomato(name: unknown) {
-    return typeof name === 'string' && /tomat/i.test(name);
+    const category = plantCategories.find((item) => item === plant.category);
+    return plant.emoji || (category ? categoryEmoji[category] : '🌱');
   }
 
   async function navigate(next: View) {
     view = next;
+    if (next !== 'detail') {
+      const url = next === 'home' ? '/' : '/?view=' + next;
+      if (page.url.pathname + page.url.search !== url) await goto(url, { state: page.state, shallow: true, replace: true });
+    }
     await tick();
     heading?.focus();
   }
 
   function showPlant(id: string) {
     selectedId = id;
+    suggestedWindow = undefined;
     editing = undefined;
-    activity = 'Aussaat';
+    const plant = data.plants.find((item) => item._id === id);
+    activity = phases.find(({ field }) => plant?.[field]?.length)?.label ?? 'Vorzucht';
     date = '';
     notice = '';
     void navigate('detail');
   }
 
-  function save(next: Entry[], message: string) {
-    entries = next;
-    notice = message;
+  async function removePlant(plant: PageProps['data']['plants'][number]) {
+    if (deletingPlant || !plant.canDelete ||
+      !confirm(`${plant.name} aus der Bibliothek löschen? Bestehende Kalendertermine bleiben erhalten.`)) return;
+    deletingPlant = true;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      const response = await fetch('/api/plants/' + encodeURIComponent(plant._id), { method: 'DELETE' });
+      const result = await response.json();
+      notice = result.message;
+      if (response.ok) {
+        selectedId = '';
+        await navigate('plants');
+        await invalidateAll();
+      }
     } catch {
-      notice += ' Dein Browser konnte die Änderung nicht dauerhaft speichern.';
+      notice = 'Die Löschung konnte nicht bestätigt werden. Lade die Bibliothek neu.';
+    } finally {
+      deletingPlant = false;
     }
   }
 
-  function sameEntry(first: Entry, second: Entry) {
-    return first.plantId === second.plantId && first.date === second.date && first.activity === second.activity;
+  function formatWindow(from: number, to: number) {
+    const dateFor = (slot: number) => new Date(Date.UTC(Math.floor(slot / 12), slot % 12, 1));
+    return from === to ? monthFormat.format(dateFor(from)) : monthFormat.formatRange(dateFor(from), dateFor(to));
   }
 
-  function editEntry(entry: Entry) {
+  function editEntry(entry: CalendarEntry) {
     selectedId = entry.plantId;
+    suggestedWindow = undefined;
     editing = entry;
     activity = entry.activity;
     date = entry.date;
@@ -192,21 +261,28 @@
     void navigate('detail');
   }
 
-  function addEntry(event: SubmitEvent) {
+  async function addEntry(event: SubmitEvent) {
     event.preventDefault();
-    if (!selected || !validDate(date)) return;
-    const entry: Entry = { plantId: selected._id, date, activity };
-    const original = editing;
-    const otherEntries = original ? entries.filter((item) => !sameEntry(item, original)) : entries;
-    if (otherEntries.some((existing) => sameEntry(existing, entry))) {
-      notice = 'Dieser Termin ist bereits im Kalender.';
+    if (!selected) return;
+    const entry = { plantId: selected._id, date, activity };
+    if (!validAppointment(entry)) {
+      notice = 'Wähle eine Tätigkeit und ein gültiges Datum.';
       return;
     }
-    save([...otherEntries, entry], original ? 'Termin geändert.' : 'Termin zum Kalender hinzugefügt.');
+    const id = editing?.id;
+    if (!await calendarChange({ action: 'save', id, entry }, id ? 'Termin geändert.' : 'Termin zum Kalender hinzugefügt.')) return;
     editing = undefined;
-    month = date.slice(0, 7);
+    seasonPlantId = entry.plantId;
+    month = entry.date.slice(0, 7);
     day = '';
     void navigate('calendar');
+  }
+
+  function chooseSeasonMonth(value: number) {
+    const year = month.slice(0, 4) || today.slice(0, 4);
+    if (!year) return;
+    month = year + '-' + String(value).padStart(2, '0');
+    day = '';
   }
 
   function formatYield(range: YieldRange) {
@@ -243,21 +319,8 @@
   <meta name="theme-color" content="#f5f7ef" />
 </svelte:head>
 
-<div class="shell" lang="de-CH">
-  <aside>
-    <button class="brand" onclick={() => navigate('home')}>
-      <span aria-hidden="true">✿</span> Saatklar
-    </button>
-    <nav aria-label="Hauptnavigation">
-      <button class:active={view === 'home'} aria-current={view === 'home' ? 'page' : undefined}
-        onclick={() => navigate('home')}>Übersicht</button>
-      <button class:active={view === 'plants' || view === 'detail'} onclick={() => navigate('plants')}>Pflanzen</button>
-      <button class:active={view === 'calendar'} onclick={() => navigate('calendar')}>Kalender</button>
-      <button class:active={view === 'calculator'} onclick={showCalculator}>Ertragsrechner</button>
-    </nav>
-  </aside>
-
-  <main>
+<Shell active={view === 'detail' ? 'plants' : view}
+  onNavigate={(section) => section === 'calculator' ? showCalculator() : void navigate(section)}>
     {#if notice}
       <p class="notice" role="status">{notice}</p>
     {/if}
@@ -286,16 +349,19 @@
         <p>Entdecke Pflanzen für deinen Balkon oder Garten.</p>
       </header>
 
-      <div class="filters">
+      <div class="filters catalog-toolbar">
         <label>Pflanze suchen
           <input type="search" placeholder="z. B. Tomate" bind:value={search} />
         </label>
         <div class="category-filters" role="group" aria-label="Pflanzenkategorie">
           <button class="secondary" aria-pressed={category === ''} onclick={() => { category = ''; }}>Alle</button>
-          {#each categories as item (item)}
-            <button class="secondary" aria-pressed={category === item} onclick={() => { category = item; }}>{item}</button>
+          {#each plantCategories as item (item)}
+            <button class="secondary" aria-pressed={category === item} onclick={() => { category = item; }}>
+              <span aria-hidden="true">{categoryEmoji[item]}</span> {item}
+            </button>
           {/each}
         </div>
+        <a class="primary button-link" href="/plants/new">Pflanze hinzufügen</a>
       </div>
 
       <p class="catalog-count" role="status">{visiblePlants.length} von {data.plants.length} Pflanzen</p>
@@ -333,62 +399,138 @@
       {/if}
     {:else if view === 'detail' && selected}
       <button class="back" onclick={() => navigate('plants')}>Zur Pflanzenübersicht</button>
-      <div class="detail">
-        <div class="plant-art large" aria-hidden="true">{plantSymbol(selected)}</div>
-        <section>
+      <header class="plant-detail-heading">
+        <div>
           <span class="tag">{selected.category || 'Pflanze'}</span>
           <h1 bind:this={heading} tabindex="-1">{selected.name || 'Pflanze ohne Namen'}</h1>
-          <dl class="facts">
-            <div><dt>Standort</dt><dd>{selected.sunlight || 'Keine Angabe'}</dd></div>
-            <div><dt>Bewässerung</dt><dd>{selected.watering || 'Keine Angabe'}</dd></div>
-            <div><dt>Vorkultur</dt><dd>{monthNames(selected.sowingIndoorMonths) || (selected.sowingIndoorMonths ? 'Nicht vorgesehen' : 'Keine Angabe')}</dd></div>
-            <div><dt>Direktsaat</dt><dd>{monthNames(selected.directSowMonths) || (selected.directSowMonths ? 'Nicht vorgesehen' : 'Keine Angabe')}</dd></div>
-            <div><dt>Pflanzung</dt><dd>{monthNames(selected.plantingMonths) || 'Keine Angabe'}</dd></div>
-            <div><dt>Ernte</dt><dd>{monthNames(selected.harvestMonths) || 'Keine Angabe'}</dd></div>
-            <div><dt>Balkon</dt><dd>{balconyHint(selected) || 'Keine Angabe'}</dd></div>
-            {#if yieldPerPlant}
-              <div><dt>Geschätzter Ertrag pro Pflanze und Saison</dt><dd>{formatYield(yieldPerPlant)}</dd></div>
-            {/if}
-            <div><dt>Pflege</dt><dd>{selected.care || 'Keine weiteren Angaben'}</dd></div>
-          </dl>
-          {#if yieldPerPlant}
-            <button class="secondary detail-yield" onclick={showCalculator}>Ertrag für {selected.name || 'diese Pflanze'} berechnen</button>
-          {/if}
-          {#if selected.plantingNote || selected.region || selected.dataNote}
-            <div class="notice">
-              {#if selected.region}<p><strong>{selected.region}</strong></p>{/if}
-              {#if yieldPerPlant}
-            <button class="secondary detail-yield" onclick={showCalculator}>Ertrag für {selected.name || 'diese Pflanze'} berechnen</button>
-          {/if}
-          {#if selected.plantingNote}<p>{selected.plantingNote}</p>{/if}
-              {#if selected.dataNote}<p>{selected.dataNote}</p>{/if}
-            </div>
-          {/if}
-          <form class="panel" onsubmit={addEntry}>
-            <h2>{editing ? 'Termin bearbeiten' : 'Termin planen'}</h2>
-            <div class="filters">
-              <label>Tätigkeit
-                <select bind:value={activity}>
-                  {#each activities as item}<option value={item}>{item}</option>{/each}
-                </select>
-              </label>
-              <label>Datum <input type="date" bind:value={date} required /></label>
-            </div>
-            <button class="primary" type="submit">{editing ? 'Änderungen speichern' : 'Zum Kalender hinzufügen'}</button>
+        </div>
+        {#if selected.canDelete}
+          <button class="primary remove-plant" disabled={deletingPlant} onclick={() => removePlant(selected)}>Pflanze löschen</button>
+        {/if}
+      </header>
+      <div class="detail-overview">
+        <div class="plant-art detail-art" aria-hidden="true">{plantSymbol(selected)}</div>
+        <dl class="facts detail-facts">
+          <div><dt>Standort</dt><dd>{selected.sunlight || 'Keine Angabe'}</dd></div>
+          <div><dt>Bewässerung</dt><dd>{selected.watering || 'Keine Angabe'}</dd></div>
+          <div><dt>Balkon-Eignung</dt><dd>{balconyHint(selected) || 'Keine Angabe'}</dd></div>
+          <div><dt>Pflege</dt><dd>{selected.care || 'Keine weiteren Angaben'}</dd></div>
+        </dl>
+      </div>
+
+      <section class="panel detail-panel season-panel">
+        <h2>Saisonablauf</h2>
+        <p>Die grünen Balken zeigen ungefähre Zeitfenster. Das konkrete Datum wählst du bei der Terminplanung.</p>
+        <SeasonTable season={selected} />
+      </section>
+
+      <form class="panel appointment-panel" onsubmit={addEntry}>
+        <h2>{editing ? 'Termin bearbeiten' : 'Termin planen'}</h2>
+        <div class="appointment-fields">
+          <label>Tätigkeit
+            <select bind:value={activity}>
+              {#each activities as item}<option value={item}>{item}</option>{/each}
+              {#if editing?.activity === 'Aussaat' || editing?.activity === 'Pflanzung'}
+                <option value={editing.activity}>{editing.activity} (bisherige Tätigkeit)</option>
+              {/if}
+            </select>
+          </label>
+          <label>Datum <input type="date" bind:value={date} required /></label>
+          <div class="entry-actions appointment-actions">
+            <button class="primary" type="submit" disabled={!calendarReady || calendarBusy}>{editing ? 'Änderungen speichern' : 'Zum Kalender hinzufügen'}</button>
             {#if editing}
               <button type="button" class="secondary" onclick={() => navigate('calendar')}>Abbrechen</button>
             {/if}
-          </form>
+          </div>
+        </div>
+        {#if suggestedWindow?.label === activity}
+          <p class="notice">Ungefähres Zeitfenster für {activity}: {formatWindow(suggestedWindow.from, suggestedWindow.to)}.</p>
+        {/if}
+        {#if detailWindows.length}
+          <div class="phase-guidance">
+            <h3>Danach ungefähr</h3>
+            <ul>
+              {#each detailWindows as window}
+                <li>{window.label}: {formatWindow(window.from, window.to)}</li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
+      </form>
+
+      {#if selected.plantingNote || selected.region || selected.dataNote}
+        <div class="notice detail-note">
+          {#if selected.region}<p><strong>{selected.region}</strong></p>{/if}
+          {#if selected.plantingNote}<p>{selected.plantingNote}</p>{/if}
+          {#if selected.dataNote}<p>{selected.dataNote}</p>{/if}
+        </div>
+      {/if}
+      {#if yieldPerPlant}
+        <section class="panel detail-panel detail-yield">
+          <div>
+            <h2>Geschätzter Ertrag</h2>
+            <p><strong>{formatYield(yieldPerPlant)}</strong> pro Pflanze und Saison</p>
+          </div>
+          <button class="secondary" onclick={showCalculator}>Ertrag für {selected.name || 'diese Pflanze'} berechnen</button>
         </section>
-      </div>
+      {/if}
     {:else if view === 'calendar'}
       <header class="calendar-heading">
         <div>
           <h1 bind:this={heading} tabindex="-1">Dein Saatkalender</h1>
-          <p>Plane Aussaat, Pflanzung und Ernte. Deine Termine bleiben in diesem Browser gespeichert.</p>
+          <p>Plane Vorzucht, Direktsaat, Auspflanzen und Ernte. Deine Termine werden für dieses Browserprofil gespeichert.</p>
         </div>
-        <button class="primary" onclick={() => navigate('plants')}>Pflanze hinzufügen</button>
+        <button class="primary" onclick={() => navigate('plants')}>Pflanze auswählen</button>
       </header>
+      {#if !calendarReady && !calendarBusy}
+        <p class="notice">Der Kalender ist nicht verbunden. <button class="secondary" onclick={loadCalendar}>Erneut laden</button></p>
+      {/if}
+      {#if legacyEntries.length}
+        <section class="panel legacy-panel">
+          <h2>Bisherige Browsertermine</h2>
+          <p>{legacyEntries.length} Termine können übernommen werden. Die ursprüngliche Browserkopie bleibt erhalten.</p>
+          <button class="secondary" disabled={!calendarReady || calendarBusy} onclick={importLegacyEntries}>Browsertermine übernehmen</button>
+        </section>
+      {/if}
+      <section class="panel season-panel">
+        <h2>Jahresübersicht {month.slice(0, 4)}</h2>
+        <p>Wähle eine Pflanze für ihre ungefähren Saisonfenster. Ein Klick auf einen Monat öffnet seine konkreten Termine unten.</p>
+        {#if seasonPlant}
+          <label>Saison für
+            <select value={seasonPlant._id} onchange={(event) => { seasonPlantId = event.currentTarget.value; }}>
+              {#each data.plants as plant (plant._id)}
+                <option value={plant._id}>{plant.name}</option>
+              {/each}
+            </select>
+          </label>
+          <SeasonTable season={seasonPlant} selectedMonth={Number(month.slice(5, 7))} onMonth={chooseSeasonMonth} />
+          <div class="phase-guidance">
+            <h3>Nächste Schritte für {seasonPlant.name}</h3>
+            {#if seasonAnchor}
+              <p>Ausgehend von {seasonAnchor.activity} am {dateFormat.format(new Date(seasonAnchor.date))}.</p>
+              {#if calendarWindows.length}
+                <ul>
+                  {#each calendarWindows as window}
+                    <li>
+                      <span><strong>{window.label}</strong> · ungefähr {formatWindow(window.from, window.to)}</span>
+                      <button class="secondary" onclick={() => { showPlant(seasonPlant._id); activity = window.label; suggestedWindow = window; }}>
+                        {window.label} planen
+                      </button>
+                    </li>
+                  {/each}
+                </ul>
+              {:else}
+                <p>{seasonAnchor.activity === 'Ernte' ? 'Die Ernte ist bereits eingeplant.' : 'Für spätere Phasen sind keine passenden Monatsfenster hinterlegt.'}</p>
+              {/if}
+            {:else}
+              <p>Plane einen ersten Termin, um die folgenden Zeitfenster zu sehen.</p>
+              <button class="secondary" onclick={() => showPlant(seasonPlant._id)}>Ersten Termin planen</button>
+            {/if}
+          </div>
+        {:else}
+          <p>Füge eine Pflanze hinzu, um ihre Saisonfenster zu sehen.</p>
+        {/if}
+      </section>
       <div class="calendar-layout">
         <section class="panel">
           <div class="month-header">
@@ -424,7 +566,7 @@
           </div>
           {#if scheduled.length}
             <ul class="entries">
-              {#each scheduled as entry (JSON.stringify(entry))}
+              {#each scheduled as entry (entry.id)}
                 {@const plant = data.plants.find((item) => item._id === entry.plantId)}
                 <li>
                   <div>
@@ -436,7 +578,7 @@
                       <button class="secondary" onclick={() => editEntry(entry)}>Bearbeiten</button>
                     {/if}
                     <button class="secondary" aria-label={`Termin entfernen: ${entry.activity}, ${plant?.name || 'Pflanze'}, ${dateFormat.format(new Date(entry.date))}`}
-                      onclick={() => save(entries.filter((item) => !sameEntry(item, entry)), 'Termin entfernt.')}>Entfernen</button>
+                      disabled={calendarBusy} onclick={() => calendarChange({ action: 'remove', id: entry.id }, 'Termin gelöscht.')}>Entfernen</button>
                   </div>
                 </li>
               {/each}
@@ -523,15 +665,14 @@
         </section>
       {/if}
     {/if}
-  </main>
-</div>
+</Shell>
 
 {#snippet nextTasks(showCalendar: boolean)}
   <section class="panel tasks">
     <h2>Nächste Aufgaben</h2>
     {#if upcoming.length}
       <ul class="entries">
-        {#each upcoming.slice(0, 3) as task (JSON.stringify(task))}
+        {#each upcoming.slice(0, 3) as task (task.id)}
           {@const plant = data.plants.find((item) => item._id === task.plantId)}
           <li>
             <div>
@@ -553,127 +694,3 @@
     {/if}
   </section>
 {/snippet}
-
-<style>
-  :global(body) { margin: 0; }
-  .shell {
-    --green: #315d45;
-    --ink: #23312a;
-    --muted: #526557;
-    --cream: #f5f7ef;
-    --line: #dce5d9;
-    --soft: #e8efe5;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
-    background: var(--cream);
-    color: var(--ink);
-    font: 1rem/1.5 'DM Sans', system-ui, sans-serif;
-  }
-  .shell :global(*) { box-sizing: border-box; }
-  aside { padding: 1.75rem 1rem; background: white; border-right: 1px solid var(--line); }
-  .brand { display: flex; align-items: center; gap: .7rem; margin-bottom: 2.5rem; font-size: 1.3rem; }
-  .brand span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: .65rem; background: var(--green); color: white; }
-  nav { display: grid; gap: .4rem; }
-  button, input, select { font: inherit; }
-  button { padding: .6rem .85rem; border: 1px solid transparent; border-radius: .65rem; color: var(--green); background: transparent; cursor: pointer; font-weight: 650; }
-  nav button { text-align: left; }
-  nav button:hover, .active, .secondary:hover { background: var(--soft); }
-  .primary { background: var(--green); color: white; }
-  .primary:hover { background: #254736; }
-  .secondary { border-color: var(--line); background: white; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #46774f; outline-offset: 3px; }
-  main { width: 100%; max-width: 76rem; margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); }
-  header { margin-bottom: 1.5rem; }
-  h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.035em; margin-bottom: .5rem; overflow-wrap: anywhere; }
-  h2 { font-size: 1.2rem; line-height: 1.25; margin-bottom: .65rem; overflow-wrap: anywhere; }
-  p { color: var(--muted); }
-  .filters { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin-bottom: 1.25rem; }
-  .category-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .category-filters button[aria-pressed='true'] { background: var(--soft); border-color: var(--green); }
-  .catalog-count { margin-bottom: .75rem; font-size: .9rem; }
-  .notice p + p { margin-top: .35rem; }
-  label { display: grid; gap: .3rem; font-weight: 650; }
-  input, select { min-height: 2.7rem; max-width: 100%; padding: .45rem .65rem; border: 1px solid #a8b8a8; border-radius: .6rem; background: white; color: var(--ink); min-width: 0; }
-  input[type='number'] { width: 9rem; }
-  .plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
-  .card, .panel { background: white; border: 1px solid var(--line); border-radius: 1rem; }
-  .card { overflow: hidden; display: flex; flex-direction: column; }
-  .card:hover { box-shadow: 0 10px 30px #315d4512; }
-  .card-body, .panel { padding: 1rem; }
-  .card-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
-  .card-body button { margin-top: auto; }
-  .plant-art { display: grid; place-items: center; min-height: 8.5rem; background: linear-gradient(140deg, #eaf0dc, #d7e5ce); font-size: 3.5rem; }
-  .tag { display: inline-block; border-radius: .5rem; background: var(--soft); color: var(--green); padding: .2rem .6rem; margin-bottom: .5rem; font-size: .875rem; font-weight: 650; }
-  dl { display: grid; gap: .5rem; margin: 0 0 1rem; }
-  dt { color: var(--muted); font-size: .9rem; }
-  dd { margin: 0; overflow-wrap: anywhere; }
-  .back { margin: 0 0 1rem; padding-left: 0; }
-  .detail { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
-  .large { min-height: 17rem; border-radius: 1rem; font-size: 7rem; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts div { padding: .65rem; background: white; border: 1px solid var(--line); border-radius: .65rem; }
-  .notice, .result { border-radius: .65rem; background: var(--soft); padding: .75rem; margin-bottom: 1rem; color: var(--green); }
-  .entries { list-style: none; margin: 0; padding: 0; }
-  .entries li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--line); padding: .75rem 0; }
-  .entry-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
-  time { display: block; color: var(--muted); }
-  .calculator { max-width: 40rem; }
-  .calculator .result { margin-top: .75rem; }
-  .detail-yield { margin-bottom: 1rem; }
-  .yield-plan, .add-yield { margin-top: 1rem; }
-  .add-yield:disabled { opacity: .55; cursor: default; }
-  .result strong { font-size: 1.35rem; }
-  .today { margin-bottom: .25rem; font-size: .9rem; }
-  .hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    background: #dfead4;
-    border-radius: 1rem;
-    padding: clamp(1rem, 4vw, 2rem);
-    margin-bottom: 1rem;
-  }
-  .hero h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
-  .hero span { flex-shrink: 0; font-size: clamp(2.75rem, 10vw, 6rem); }
-  .hero button, .calendar-sidebar button { margin-top: .75rem; }
-  .garden-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .garden-stats div { display: flex; flex-direction: column-reverse; }
-  .garden-stats dd { color: var(--green); font-size: 1.65rem; font-weight: 700; }
-  .calendar-heading, .month-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .75rem;
-  }
-  .month-header h2 { margin: 0; }
-  .calendar-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
-  .calendar-sidebar { display: grid; gap: 1rem; }
-  .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; margin: 1rem 0; }
-  .weekday { text-align: center; color: var(--muted); font-size: .875rem; font-weight: 650; }
-  .calendar-day {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: .25rem .15rem .5rem;
-    min-height: 2.5rem;
-    border-radius: .5rem;
-  }
-  .marked { background: var(--soft); }
-  .marked::after { content: ''; position: absolute; bottom: .28rem; width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }
-  .current-day, .marked[aria-pressed='true'] { background: var(--green); color: white; font-weight: 700; }
-  .marked[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #f5f7ef, 0 0 0 1px var(--green); }
-  .list-heading { margin-bottom: .75rem; }
-  @media (max-width: 940px) { .calendar-layout { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 760px) {
-    .shell { grid-template-columns: 1fr; align-content: start; }
-    aside { padding: .6rem .8rem; border-right: 0; border-bottom: 1px solid var(--line); }
-    .brand { margin-bottom: .4rem; }
-    nav { display: flex; flex-wrap: wrap; }
-    .detail { grid-template-columns: 1fr; }
-    .large { min-height: 10rem; font-size: 4.5rem; }
-  }
-</style>

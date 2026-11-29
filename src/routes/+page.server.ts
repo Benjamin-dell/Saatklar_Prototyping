@@ -1,5 +1,8 @@
 import { plants } from '../lib/server/db';
 import { hasYieldProfile } from '#lib/yield-estimates.ts';
+import { plantCategory } from '#lib/plant-categories.ts';
+import { canDeleteCustomPlant, plantOwnerCookie } from '#lib/server/custom-plants.ts';
+import type { PageServerLoad } from './$types';
 import catalog from '../../data/plants/Saatklar_Pflanzen_100.json';
 
 function catalogName(name: string) {
@@ -20,7 +23,8 @@ function months(value: unknown): number[] | undefined {
   ))].sort((a, b) => a - b);
 }
 
-export async function load() {
+export const load: PageServerLoad = async ({ cookies }) => {
+  const owner = cookies.get(plantOwnerCookie);
   const documents = await plants.find().toArray();
 
   return {
@@ -28,7 +32,9 @@ export async function load() {
       _id: plant._id.toString(),
       name: plant.name,
       yieldSlug: yieldSlug(plant.slug, plant.name),
-      category: plant.category,
+      category: plantCategory(plant.category, yieldSlug(plant.slug, plant.name)),
+      canDelete: canDeleteCustomPlant(String(plant._id), plant.slug, plant.createdBy, owner),
+      emoji: typeof plant.emoji === 'string' ? plant.emoji : undefined,
       sunlight: plant.sunlight,
       watering: plant.watering,
       sowingIndoorMonths: months(plant.sowingIndoorMonths),
@@ -45,4 +51,4 @@ export async function load() {
         ? plant.balcony.minimumContainerLiters : undefined
     }))
   };
-}
+};
