@@ -8,7 +8,7 @@ export const phases = [
 export type Season = Partial<Record<typeof phases[number]['field'], number[]>>;
 export type Activity = typeof phases[number]['label'] | 'Aussaat' | 'Pflanzung';
 export type Appointment = { plantId: string; date: string; activity: Activity };
-export type CalendarEntry = Appointment & { id: string };
+export type CalendarEntry = Appointment & { id: string; completed: boolean };
 export const activities: Activity[] = [...phases.map(({ label }) => label), 'Aussaat', 'Pflanzung'];
 export const months = Array.from({ length: 12 }, (_, index) => index + 1);
 export const monthLabels = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
@@ -47,4 +47,21 @@ export function followingWindows(season: Season, anchor: Pick<Appointment, 'acti
     earliest = window.from;
     return [{ label, ...window }];
   });
+}
+
+
+export function calendarProgress(season: Season, appointments: CalendarEntry[]) {
+  const ordered = appointments.toSorted((a, b) => a.date.localeCompare(b.date));
+  const completed = ordered.findLast((entry) => entry.completed);
+  const nextSeason = completed?.activity === 'Ernte'
+    ? ordered.find((entry) => !entry.completed && entry.date > completed.date && entry.activity !== 'Ernte')
+    : undefined;
+  const anchor = nextSeason ?? completed ?? ordered[0];
+  if (!anchor) return { anchor, steps: [] };
+  const steps = followingWindows(season, anchor).map((window) => ({
+    ...window,
+    appointment: ordered.find((entry) => !entry.completed && entry.date >= anchor.date &&
+      (entry.activity === window.label || (window.label === 'Auspflanzen' && entry.activity === 'Pflanzung')))
+  }));
+  return { anchor, steps };
 }

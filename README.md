@@ -1,4 +1,4 @@
-# Projektdokumentation - [Projekttitel]
+# Projektdokumentation - Saatklar
 
 ## Lokal starten
 
@@ -6,21 +6,21 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 
 - **Pflanzen → Pflanze hinzufügen** öffnet das Formular. Die Suche lässt sich mit Gemüse, Kräutern, Obst, Beeren und Früchten kombinieren. Neu angelegte Pflanzen kannst du im selben Browserprofil in ihren Details löschen. Ältere selbst hinzugefügte Pflanzen ohne Browserzuordnung lassen sich ebenfalls löschen. Importierte Pflanzen sind geschützt. Bestehende Kalendertermine bleiben dabei erhalten.
 - **Pflanzendetails → Saisonablauf** zeigt ungefähre Monatsfenster. Darunter eine Tätigkeit und ein konkretes Datum für den Saatkalender wählen.
-- **Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Termine lassen sich bearbeiten und löschen. Aus dem zuletzt geplanten Schritt leitet Saatklar die nächsten ungefähren Monatsfenster ab. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
+- **Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Einzelne Termine lassen sich bearbeiten. Über das rote × in der Pflanzenübersicht des Kalenders entfernst du sämtliche Termine dieser Pflanze aus deinem Kalender. Die Kalenderauswahl enthält nur eingeplante Pflanzen. Markiere Termine als erledigt oder öffne sie wieder. Saatklar zeigt die nächsten Schritte aus den Saisonfenstern und die konkreten Daten bereits gebuchter Folgetermine. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
 - Pflanzen liegen in `SaatklarDB.plants`, die Termine in `SaatklarDB.calendarEntries`. Ein Browser-Cookie ordnet den Kalender diesem Browserprofil zu. Derzeit gibt es keine Anmeldung oder Synchronisierung zwischen Browserprofilen.
 
 ## Projektübersicht & Zugänge
 
 | Angabe | Inhalt |
 |---|---|
-| Projekttitel | _[Saatklar]_ |
-| Verfasser/in | _[Anderegg Benjamin, WIN.25HS.VZBISa]_ |
-| GitHub-Repository | _[Link]_ |
-| Aktuelle App | _[Link]_ |
-| Getestete Version | _[Link; Commit/Tag]_ |
-| Testzugänge | _[Testkonten je Rolle oder Bereitstellungsweg; andernfalls «Nicht erforderlich»]_ |
-| Figma / Referenz-Mockup | _[https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=0-1&t=TfWAXBUy6XsRQaG8-1]_ |
-| Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
+| Projekttitel | Saatklar |
+| Verfasser/in | Benjamin Anderegg, WIN.25HS.VZBISa |
+| GitHub-Repository | [Saatklar_Prototyping](https://github.com/Benjamin-dell/Saatklar_Prototyping) |
+| Aktuelle App | |
+| Getestete Version | |
+| Testzugänge | Nicht erforderlich für den aktuellen Prototyp |
+| Figma / Referenz-Mockup | [Saatklar in Figma](https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=3-55&t=rugLDNkTIpfgkwZH-1) |
+| Weitere Artefakte [Optional] | Ideenfindung, Proto-Personas, Crazy-8s-Skizzen, User Journey Map und Happy Path. Siehe Kapitel 3. |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
 
@@ -53,66 +53,66 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 
 ## 1. Ausgangslage
 Kurz beschreiben, welches Problem adressiert wird und welches Ergebnis angestrebt ist. Wem nützt die Lösung, wer ist beteiligt oder betroffen?
-- **Problem:** _[Das Problem ist identifiziert, verständlich beschrieben und optional mit Beispielen illustriert]_  
-- **Ziele:** _[stichwortartig oder einige Sätze]_  
-- **Primäre Zielgruppe:** _[kurz beschreiben]_  
-- **Weitere Stakeholder [Optional]:** _[z. B. Verwaltung, Geschäftsleitung]_  
+- **Problem:** Wer auf einem kleinen Balkon, in Kübeln oder in einem kleinen Beet gärtnert, muss mit wenig Platz und mehreren Pflanzterminen planen. Hinweise zu Aussaat, Pflanzung, Pflege und Platzbedarf sind oft verstreut. Der passende Zeitpunkt und der mögliche Ertrag hängen zudem von Pflanze, Standort und Witterung ab.
+- **Ziele:** Passende Pflanzen leichter finden, Anbauhinweise verständlich darstellen und die Schritte von der Vorzucht oder Direktsaat bis zur Ernte im eigenen Kalender planen. Eine grobe Ertragsspanne soll beim Planen der Fläche oder Pflanzenanzahl helfen.
+- **Primäre Zielgruppe:** Hobbygärtner:innen mit einem Balkon, Pflanzgefässen, Hochbeet oder kleinen Garten. Die App richtet sich an Einsteiger:innen ebenso wie an Personen mit Gartenerfahrung und wenig Anbaufläche.
+- **Weitere Stakeholder [Optional]:**
 
 
 ## 2. Lösungsidee
 Beschreibt die Lösungsidee.
-- **Kernfunktionalität:** _[Workflows kurz nennen und optional illustrieren]_  
-- **Annahmen [Optional]:** _[welche Hypothesen werden geprüft?]_
-- **Abgrenzung [Optional]:** _[Was gehört explizit nicht zum Umfang?]_
+- **Kernfunktionalität:** Pflanzen in einer Bibliothek mit 100 importierten Datensätzen suchen und nach Kategorie filtern, Pflanzendetails ansehen und eigene Pflanzen ergänzen. Im Kalender konkrete Termine planen, bearbeiten und als erledigt markieren. Der Kalender zeigt die nächsten passenden Schritte aus den Saisonfenstern. Der Ertragsrechner schätzt den Ertrag nach Fläche oder Pflanzenanzahl und summiert mehrere Einträge.
+- **Annahmen [Optional]:** Aus der Ideenfindung: Einsteiger:innen profitieren von gebündelten Informationen und einer klaren Abfolge der Arbeitsschritte. Eine Ertragsspanne ist für die Planung voraussichtlich verständlicher als eine einzelne präzise Zahl. Beide Annahmen bleiben in einer Nutzerevaluation zu prüfen.
+- **Abgrenzung [Optional]:** Der aktuelle Prototyp arbeitet mit Richtwerten für das Schweizer Mittelland. Konten, geräteübergreifende Kalendersynchronisierung, Push-Erinnerungen und eine wetterabhängige Terminberechnung sind nicht umgesetzt.
 
 ## 3. Vorgehen & Artefakte
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** _[Problemraumanalyse, Recherche, (Proto-)Personas]_
-- **Wesentliche Erkenntnisse:** _[Stichpunkte]_
+- **Zielgruppenverständnis:** Die Ideenfindung untersucht kleine Anbauflächen, saisonale Planung, Klimaeinflüsse und den Bedarf an verständlichem Pflanzenwissen. Die Proto-Persona Lara steht für eine Gartenanfängerin mit Stadtbalkon. Monika steht für eine erfahrene Hobbygärtnerin mit kleinem Gemüsebeet, die robuste Kulturen und den möglichen Ertrag einschätzen möchte.
+- **Wesentliche Erkenntnisse:** Für Lara sind klare Zeitfenster und Angaben zu passenden Gefässen zentral. Für Monika sind der Vergleich von Anbauhinweisen und die Orientierung zum Ertrag wichtig. Die Konzeptrecherche zu Gesal, Fryd, Gartentakt, Agroscope und FiBL zeigt, dass Aussaatmethode, Witterung und Standort bei Anbauhinweisen eine Rolle spielen. Die Recherche ist in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» dokumentiert.
 
 ### 3.2 Sketch
-- **Variantenüberblick:** _[kurz]_
-- **Skizzen:** _[Mehrere Varianten; Unterschiede kurz dokumentieren.]_
+- **Variantenüberblick:** Die Crazy-8s-Skizzen erkunden verschiedene Schwerpunkte: einen Aussaatkalender mit Zeitbalken, situationsbezogene Erinnerungen, Pflanzen- und Düngehinweise, eine wetterbezogene Pflanzenauswahl und einen Rechner für Fläche und Ertrag. Die ausgearbeitete Variante verbindet Kalender, filterbare Pflanzendaten und Ertragsrechner. Erinnerungen sind darin als Konzeptbestandteil vorgesehen.
+- **Skizzen:** Die Crazy-8s-Skizzen und das ausgearbeitete Handkonzept stehen auf den Seiten 2 und 4 von «Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf».
 
 ### 3.3 Decide
-- **Gewählte Variante & Begründung:** _[Entscheidkriterien nennen]_  
-- **End-to-End-Ablauf:** _[Beschreibung inkl. User Journey Map]_  
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). _[Screenshots mit kurzen Beschreibungen]_
+- **Gewählte Variante & Begründung:** Gewählt wurde ein persönlicher Saat- und Erntekalender mit Pflanzenbibliothek und Pflegehinweisen. So lassen sich Pflanzenauswahl und Zeitplanung direkt verbinden. Eine Rückmeldung zur Eignung von Balkonkästen für Kartoffeln führte zur Entscheidung, die Kübeleignung und den Gefässbedarf bei den Pflanzen sichtbar zu machen.
+- **End-to-End-Ablauf:** Die SOLL-Journey führt von der Pflanzensuche über Details und Pflanzenauswahl zur persönlichen Terminplanung. Danach können Nutzende den Kalender prüfen und optional den Ertrag schätzen. Anmeldung und Push-Erinnerungen sind in der SOLL-Journey vorgesehen. Im aktuellen Prototyp beginnt die Planung direkt über «Mein Garten». Journey Map und Happy Path sind in «Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf» dokumentiert.
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup zeigt Gartenübersicht, Pflanzenbibliothek, Pflanzendetails und Saatkalender.
 
 ### 3.4 Prototype
 
 #### 3.4.1. Entwurf (Design)
 Beschreibt die Gestaltung und Interaktion.
 > **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
-- **Informationsarchitektur:** _[z. B. Seiten/Navigation: Konzept, nicht die technische Umsetzung]_
-- **User Interface Design:** _[wichtige Screens: Screenshots mit kurzen Erläuterungen]_  
-- **Designentscheidungen:** _[zentrale Entscheidungen und Begründungen]_
+- **Informationsarchitektur:** Die Hauptnavigation führt zu «Übersicht», «Pflanzen», «Kalender» und «Ertragsrechner». In der Pflanzenbibliothek öffnen Nutzende die Details oder das Formular für eine eigene Pflanze. In den Details sehen sie Saisonfenster und können direkt einen Termin planen.
+- **User Interface Design:** «Mein Garten» zeigt Kennzahlen und offene Aufgaben. Die Bibliothek verwendet Suchfeld, Kategoriefilter und Karten mit Pflanzen-Emojis. In den Details stehen Standort, Bewässerung, Balkon-Eignung und Pflege über dem Saisonraster. Der Kalender zeigt alle geplanten Pflanzen mit Status und nächstem Schritt. Der Ertragsrechner stellt Eingaben und Schätzung nebeneinander. Auf kleinen Bildschirmen stehen die Bereiche untereinander.
+- **Designentscheidungen:** Die grüne Farbwelt, klare Karten und die gemeinsame Navigation sind an das Figma-Mockup angelehnt. Saisonfenster werden als Monatsbalken gezeigt. Konkrete Termine und der Status «Offen» oder «Erledigt» erscheinen separat. Der Ertragsrechner zeigt eine Spanne, um die Schätzung verständlich zu machen.
 
 #### 3.4.2. Umsetzung (Technik)
 Fasst die technische Realisierung zusammen.
-- **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe). _[Verwendete Bibliotheken ergänzen, falls genutzt.]_
-- **Tooling:** _[IDE/Erweiterungen, lokale/Cloud-Tools; den Einsatz von KI beschreibt ihr im Kapitel **KI-Deklaration**]_  
-- **Vorgehen bei der Implementierung:** _[Wie wurde die Umsetzung schrittweise erarbeitet? Wie wurden Funktionen entwickelt, geprüft und überarbeitet? Bei KI-Unterstützung: Zusammenspiel zwischen eigener Arbeit und KI kurz beschreiben und für Details auf Kap. 6 verweisen.]_
-- **Struktur & Komponenten:** _[Seiten, Routen, State/Stores, wichtige Komponenten]_
-- **Daten & Schnittstellen:** _[Wie werden Daten gespeichert, verwaltet, abgerufen?]_
+- **Technologie-Stack:** SvelteKit 3, Svelte 5, TypeScript, CSS, Vite, npm und der MongoDB-Node.js-Treiber für MongoDB Atlas.
+- **Tooling:** Visual Studio Code, Git und GitHub. Für technische Prüfungen wurden `svelte-check`, der Vite-Build und isolierte Browsertests mit Testdaten eingesetzt. Der KI-Einsatz ist in Kapitel 6 beschrieben.
+- **Vorgehen bei der Implementierung:** Zuerst entstanden Pflanzenübersicht und MongoDB-Katalog, danach Pflanzendetails, Kalender und Ertragsrechner. Der Kalender wurde von Browser-Speicherung auf MongoDB erweitert. Anschliessend kamen Pflanzenformular, Phasenstatus und die Übersicht der eingeplanten Pflanzen hinzu. Technische Browserprüfungen deckten unter anderem Suche, Terminplanung und Ertragsschätzung ab.
+- **Struktur & Komponenten:** Die Hauptansichten liegen in [`src/routes/+page.svelte`](src/routes/+page.svelte). [`Shell.svelte`](src/lib/Shell.svelte) bündelt die Navigation, [`SeasonTable.svelte`](src/lib/SeasonTable.svelte) das Monatsraster. Das Formular zum Hinzufügen liegt unter [`src/routes/plants/new`](src/routes/plants/new). Die Phasen- und Ertragslogik liegen in [`calendar.ts`](src/lib/calendar.ts) und [`yield-estimates.ts`](src/lib/yield-estimates.ts).
+- **Daten & Schnittstellen:** Der Server liest die Pflanzen aus `SaatklarDB.plants`. Die [Kalender-API](src/routes/api/calendar/+server.ts) speichert Termine und ihren Status in `SaatklarDB.calendarEntries`. Ein Browser-Cookie ordnet die Termine einem Browserprofil zu. Der MongoDB-Zugang wird serverseitig aus der lokalen Umgebung gelesen. Der Importdatensatz und seine Dokumentation liegen unter [`data/plants`](data/plants).
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Besondere Entscheidungen:** _[z. B. Trade-offs, Vereinfachungen]_  
+- **Besondere Entscheidungen:** Die App ist direkt nutzbar. Der Kalender ist an das Browserprofil gebunden. Alte Browsertermine können ausdrücklich übernommen werden. Eigene Pflanzen lassen sich aus dem Katalog entfernen. Importierte Pflanzen sind gegen Löschen geschützt. Ertragsrichtwerte sind für den importierten Katalog hinterlegt.
 
 ### 3.5 Validate
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _[welche Fragen sollen beantwortet werden?]_  
-- **Vorgehen:** _[moderiert/unmoderiert; remote/on-site]_  
-- **Stichprobe:** _[Mit wem wurde getestet? Profil; Anzahl]_  
-- **Aufgaben/Szenarien:** _[Ausformulierte Testaufgaben]_  
-- **Kennzahlen & Beobachtungen:** _[z. B. Erfolgsquote, Zeitbedarf, qualitative Findings]_  
-- **Nachweise:** _[Verweise auf anonymisierte Testprotokolle, Beobachtungsnotizen, Auswertungstabellen oder andere geeignete Belege für die beschriebenen Beobachtungen und Resultate]_
-- **Zusammenfassung der Resultate:** _[Wichtigste Erkenntnisse; 2-4 Sätze]_  
-- **Abgeleitete Verbesserungen:** _[Anforderungen, die als nächstes umgesetzt werden sollten, priorisiert, kurz begründet. Umgesetzte Verbesserungen hier kurz beschreiben. Gehen sie über den Mindestumfang hinaus, zusätzlich nach dem Schema in Kap. 4 dokumentieren.]_
+- **Getestete Version:**
+- **Ziele der Prüfung:** Aus der Journey Map ergeben sich als Prüfziele eine verständliche Pflanzenauswahl für kleine Flächen, eine klare Terminplanung und eine richtig verstandene Ertragsspanne.
+- **Vorgehen:**
+- **Stichprobe:**
+- **Aufgaben/Szenarien:** Vorgeschlagenes Testszenario: Eine geeignete Pflanze für einen Balkon finden, die Vorzucht planen, den Folgeschritt im Kalender aufrufen und für drei Pflanzen eine Ertragsschätzung erstellen.
+- **Kennzahlen & Beobachtungen:**
+- **Nachweise:**
+- **Zusammenfassung der Resultate:**
+- **Abgeleitete Verbesserungen:**
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -126,31 +126,31 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 ### 4.1 Software-Erweiterungen
 Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototyp.
 
-#### 4.1.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:** _[Was wurde erweitert und welchen Mehrwert bietet es?]_
-- **Abgrenzung zum Mindestumfang:** _[Was geht konkret über die verbindlichen Anforderungen hinaus?]_
-- **Umsetzung:** _[Wie und wo wurde die Erweiterung umgesetzt?]_
-- **Nachweise:** _[Screenshot(s) mit Erläuterung; Referenzen auf die relevanten Codestellen; gegebenenfalls weitere Belege]_
-- **Bezug zur Evaluation:** _[Wurde die Erweiterung aus der Evaluation abgeleitet? Falls ja: auf die betreffende Beobachtung bzw. das Issue verweisen. Andernfalls: «Nein».]_
+#### 4.1.1 Ertragsrechner und Ertragsplanung
+- **Beschreibung & Nutzen:** Der Ertragsrechner schätzt die saisonale Ernte für eine ausgewählte Pflanze. Als Eingabe dienen die Fläche oder die Pflanzenanzahl. Mehrere Schätzungen können zu einer Ertragsplanung mit Gesamtertrag zusammengestellt werden.
+- **Abgrenzung zum Mindestumfang:** Im Saatklar-Konzept ist der Rechner als optionale Ergänzung zum Kernablauf der Pflanzen- und Terminplanung vorgesehen.
+- **Umsetzung:** Richtwerte je Pflanze werden auf die eingegebene Anbaufläche oder Pflanzenanzahl umgerechnet. Bei Flächeneingaben verwendet Saatklar einen angenommenen Platzbedarf. Die Ertragsplanung summiert Unter- und Obergrenzen über alle hinzugefügten Einträge.
+- **Nachweise:** Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md).
+- **Bezug zur Evaluation:** Nein. Die Funktion stammt aus dem Projektkonzept.
 
 ### 4.2 Weitere Erweiterungen
 Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
 
 #### 4.2.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:** _[Was wurde zusätzlich erarbeitet oder verbessert und welchen Mehrwert bietet es?]_
-- **Abgrenzung zum Mindestumfang:** _[Was geht konkret über die verbindlichen Anforderungen hinaus?]_
-- **Umsetzung:** _[Wie wurde vorgegangen und was ist das Ergebnis?]_
-- **Nachweise:** _[Screenshot(s) mit Erläuterung; Links auf Artefakte, Konfigurationen oder andere Ergebnisse; bei Code zusätzlich Referenzen auf die relevanten Codestellen]_
-- **Bezug zur Evaluation:** _[Wurde die Erweiterung aus der Evaluation abgeleitet? Falls ja: auf die betreffende Beobachtung bzw. das Issue verweisen. Andernfalls: «Nein».]_
+- **Beschreibung & Nutzen:**
+- **Abgrenzung zum Mindestumfang:**
+- **Umsetzung:**
+- **Nachweise:**
+- **Bezug zur Evaluation:**
 
 ## 5. Projektorganisation [Optional]
 
 > **Hinweis:** Verbesserungen der Projektorganisation, für die Erweiterungspunkte beansprucht werden, müssen nach dem Schema in Kap. 4.2 dokumentiert werden. Verweist dort bei Bedarf auf die Beschreibung in diesem Kapitel, um Wiederholungen zu vermeiden.
 
 Beispiele:
-- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). _[Kurze Strukturübersicht]_
-- **Issue-Management:** _[Vorgehen kurz beschreiben]_  
-- **Commit-Praxis:** _[z. B. sprechende Commits]_
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` enthält Ansichten, Serveraktionen und APIs, `src/lib` Komponenten und Fachlogik, `data/plants` den Import und Quellenhinweise.
+- **Issue-Management:**
+- **Commit-Praxis:** Die Entwicklung wird mit Git versioniert.
 
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
@@ -158,25 +158,25 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 > **Hinweis:** Dokumentiert den KI-Einsatz im gesamten Projekt, einschliesslich der Implementierung und eines allfälligen Einsatzes von KI-Agenten (Agentic Coding). Beschreibt die tatsächlich praktizierte Arbeitsweise. Falls keine KI eingesetzt wurde, gebt dies ausdrücklich an; die Unterkapitel 6.1–6.3 können dann entfallen.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: _[z. B. Copilot, ChatGPT, Claude, lokale Modelle; Version/Variante wenn bekannt]_
-- **Zweck & Umfang**: _[wie, wofür und in welchem Ausmass wurde KI eingesetzt (z. B. Textentwürfe, Codevorschläge, Tests, Refactoring); welche Teile stammen (ganz/teilweise) aus KI-Unterstützung?]_
-- **Eigene Leistung (Abgrenzung):** _[was ist eigenständig erarbeitet/überarbeitet worden?]_
+- **Eingesetzte Tools**: ChatGPT (GPT-6.1 laut PDFs) für Ideenfindung und Projektunterlagen. OpenAI Codex für die Arbeit am SvelteKit-Projekt und das Ergänzen dieser README.
+- **Zweck & Umfang**: ChatGPT unterstützte die Ausarbeitung der Ideenfindung und der Projektdokumente. Codex half beim Prüfen des bestehenden Codes, bei der Umsetzung und Überarbeitung der Pflanzen-, Kalender- und Rechnerfunktionen sowie bei technischen Prüfungen.
+- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte die Änderungen. Gemäss KI-Hinweis der Projektdokumentation prüfte er die dort festgehaltenen Inhalte und Entscheidungen.
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** _[Wie wurde mit KI gearbeitet? Welche Aufgaben wurden selbst übernommen, welche an KI übertragen? Bei Agentic Coding: Welche Handlungsspielräume hatten die Agenten und wann wurde eingegriffen?]_
-- **Prompt-Vorgehen & Kontext:** _[Wie wurden Aufgaben formuliert und relevante Informationen bereitgestellt? Grundlegende Vorgehensweise beschreiben; konkrete Prompts höchstens als Beispiele aufführen.]_
-- **Konfiguration & Werkzeuge:** _[Falls verwendet: projektspezifische Agenten-Anweisungen, Konfigurationen, Kontextdateien und Tool-Anbindungen beschreiben und im Repository referenzieren. Andernfalls: «Keine».]_
-- **Prüfung & Überarbeitung:** _[Wie wurden KI-Ergebnisse auf Korrektheit, Qualität und Urheberrecht/Quellen geprüft? Wie wurden Fehler erkannt und Ergebnisse überarbeitet?]_
+- **Arbeitsablauf & Aufgabenverteilung:** Änderungen wurden in einzelnen Schritten beauftragt. Codex prüfte den vorhandenen Stand, änderte die betroffenen Dateien und berichtete über Resultate und offene Punkte. Rückmeldungen führten beispielsweise zur vereinfachten Kalenderübersicht und zur Anpassung der Pflanzendetails an die Mango-Vorlage.
+- **Prompt-Vorgehen & Kontext:** Als Kontext dienten das bestehende Projekt, PDF-Unterlagen, Figma, ein Konzeptvideo und Screenshots. Die Aufträge beschrieben konkrete Abläufe und Grenzen, etwa den Schutz der MongoDB-Zugangsdaten und der importierten Pflanzen.
+- **Konfiguration & Werkzeuge:** Codex arbeitete im geöffneten lokalen Projekt mit lesendem Zugriff auf die bereitgestellten Unterlagen, Terminal für Typprüfung und Build sowie isolierten Browserprofilen für technische Tests.
+- **Prüfung & Überarbeitung:** Typprüfung, Build und ausgewählte Browserabläufe wurden technisch geprüft. Der Code für die Ertragsschätzung wurde für beide Eingabearten mit den 100 importierten Pflanzen getestet. Die Richtwerte bleiben als Planungsannahmen gekennzeichnet und ihre Quellen stehen in [`QUELLEN.md`](data/plants/QUELLEN.md).
 
 ### 6.3 Reflexion
-_[Nutzen, Grenzen, Risiken/Qualitätssicherung, ...]_
+KI-Unterstützung half, Ideen, Designreferenzen und konkrete Änderungswünsche zügig in einen testbaren Prototyp zu überführen. Bei Ertragswerten und Saisonhinweisen bleibt fachliche Prüfung wichtig. Technische Tests sichern die Programmlogik und ausgewählte Abläufe ab. Ob die Oberfläche für die Zielgruppe verständlich ist, lässt sich durch eine Nutzerevaluation prüfen.
 
 ## 7. Anhang [Optional]
 
 > **Hinweis zu Quellen und Urheberrecht:** Bei Verwendung fremder Inhalte (z. B. Code, Texte, Bilder, Icons, Vorlagen oder Modelle) sind die Quellen und die geltenden Lizenzen bzw. Nutzungsbedingungen anzugeben und einzuhalten. Diese Angaben sind verpflichtend, auch wenn der Anhang weggelassen wird. Sie können alternativ an den betreffenden Stellen der Dokumentation oder in einer verlinkten Quellenübersicht im Repository stehen. Erforderliche Hinweise direkt im Code oder bei verwendeten Inhalten bleiben zusätzlich bestehen.
 
 Beispiele:
-- **Quellen:** _[verwendete fremde Inhalte; Quelle/Link; Lizenz bzw. Nutzungsbedingungen]_
-- **Testskript & Materialien:** _[Link/Datei]_  
-- **Rohdaten/Auswertung:** _[Link/Datei]_  
+- **Quellen:** Pflanzendaten und Ertragsannahmen siehe [`QUELLEN.md`](data/plants/QUELLEN.md). Die Quellen der frühen Konzeptrecherche sind in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» aufgeführt.
+- **Testskript & Materialien:**
+- **Rohdaten/Auswertung:**
 

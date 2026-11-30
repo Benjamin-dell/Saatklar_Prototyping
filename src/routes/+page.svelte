@@ -5,7 +5,7 @@
   import Shell from '#lib/Shell.svelte';
   import SeasonTable from '#lib/SeasonTable.svelte';
   import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
-  import { followingWindows, phases, validAppointment, type Activity, type Appointment, type CalendarEntry } from '#lib/calendar.ts';
+  import { calendarProgress, followingWindows, phases, validAppointment, type Activity, type Appointment, type CalendarEntry } from '#lib/calendar.ts';
   import { estimateYield, type YieldRange } from '#lib/yield-estimates.ts';
   import type { PageProps } from './$types';
 
@@ -19,6 +19,7 @@
 
   let view = $state<View>(untrack(() => sectionFromUrl(page.url)));
   let seasonPlantId = $state('');
+  let calendarPlanHeading = $state<HTMLHeadingElement>();
   let search = $state('');
   let category = $state('');
   let selectedId = $state('');
@@ -67,16 +68,34 @@
     highKg: total.highKg + range.highKg
   }), { lowKg: 0, highKg: 0 }));
   const sortedEntries = $derived(entries.toSorted((first, second) => first.date.localeCompare(second.date)));
-  const upcoming = $derived(sortedEntries.filter((entry) => entry.date >= today));
+  const upcoming = $derived(sortedEntries.filter((entry) => !entry.completed));
   const thisWeek = $derived(upcoming.filter((entry) => entry.date <= weekEnd).length);
-  const plannedPlants = $derived(new Set(entries.map((entry) => entry.plantId)).size);
-  const seasonPlant = $derived(data.plants.find((plant) => plant._id === seasonPlantId)
-    ?? data.plants.find((plant) => entries.some((entry) => entry.plantId === plant._id)) ?? data.plants[0]);
-  const seasonAnchor = $derived(sortedEntries.findLast((entry) => entry.plantId === seasonPlant?._id));
-  const calendarWindows = $derived(seasonPlant && seasonAnchor ? followingWindows(seasonPlant, seasonAnchor) : []);
+  const plannedPlantIds = $derived([...new Set(entries.map((entry) => entry.plantId))]);
+  const plannedPlants = $derived(plannedPlantIds.length);
+  const plantProgress = $derived.by(() => {
+    const byPlant = Map.groupBy(sortedEntries, (entry) => entry.plantId);
+    const catalog = new Map(data.plants.map((plant) => [plant._id, plant]));
+    return [...byPlant].map(([id, appointments]) => {
+      const plant = catalog.get(id);
+      const lastDone = appointments.findLast((entry) => entry.completed);
+      const nextOpen = appointments.find((entry) => !entry.completed);
+      const nextStep = plant ? calendarProgress(plant, appointments).steps[0] : undefined;
+      return { id, plant, name: plant?.name || 'Pflanze nicht im Katalog', lastDone, nextOpen, nextStep };
+    }).sort((first, second) =>
+      (first.nextOpen?.date ?? '9999').localeCompare(second.nextOpen?.date ?? '9999') ||
+      first.name.localeCompare(second.name, 'de-CH'));
+  });
+  const selectedCalendarId = $derived(plannedPlantIds.includes(seasonPlantId) ? seasonPlantId : '');
+  const seasonPlant = $derived(data.plants.find((plant) =>
+    plant._id === (selectedCalendarId || (plannedPlants === 1 ? plannedPlantIds[0] : ''))));
+  const seasonPlan = $derived(seasonPlant
+    ? calendarProgress(seasonPlant, sortedEntries.filter((entry) => entry.plantId === seasonPlant._id))
+    : undefined);
+  const calendarEntries = $derived(sortedEntries.filter((entry) => !selectedCalendarId || entry.plantId === selectedCalendarId));
+  const calendarTasks = $derived(calendarEntries.filter((entry) => !entry.completed));
   const draft = $derived({ plantId: selectedId, date, activity });
   const detailWindows = $derived(selected && validAppointment(draft) ? followingWindows(selected, draft) : []);
-  const monthEntries = $derived(sortedEntries.filter((entry) => entry.date.startsWith(month)));
+  const monthEntries = $derived(calendarEntries.filter((entry) => entry.date.startsWith(month)));
   const markedDays = $derived(new Set(monthEntries.map((entry) => entry.date)));
   const scheduled = $derived(day ? monthEntries.filter((entry) => entry.date === day) : monthEntries);
   const monthStart = $derived(month ? new Date(`${month}-01T00:00:00Z`) : undefined);
@@ -246,6 +265,37 @@
     }
   }
 
+  async function removeCalendarPlant(id: string, name: string) {
+    if (calendarBusy || !confirm(`${name} aus deinem Kalender entfernen? Dabei werden alle zugehörigen Termine gelöscht.`)) return;
+    if (await calendarChange({ action: 'removePlant', plantId: id }, `${name} wurde aus dem Kalender entfernt.`) &&
+      seasonPlantId === id) {
+      seasonPlantId = '';
+      day = '';
+    }
+  }
+
+  async function showPlantPlan(id: string) {
+    seasonPlantId = id;
+    day = '';
+    await tick();
+    calendarPlanHeading?.focus();
+  }
+
+  function showCalendarEntry(entry: CalendarEntry) {
+    seasonPlantId = entry.plantId;
+    month = entry.date.slice(0, 7);
+    day = entry.date;
+    void navigate('calendar');
+  }
+
+  async function toggleCompleted(entry: CalendarEntry) {
+    const completed = !entry.completed;
+    if (await calendarChange({ action: 'complete', id: entry.id, completed },
+      completed ? `${entry.activity} als erledigt markiert.` : `${entry.activity} wieder geöffnet.`)) {
+      if (completed) seasonPlantId = entry.plantId;
+    }
+  }
+
   function formatWindow(from: number, to: number) {
     const dateFor = (slot: number) => new Date(Date.UTC(Math.floor(slot / 12), slot % 12, 1));
     return from === to ? monthFormat.format(dateFor(from)) : monthFormat.formatRange(dateFor(from), dateFor(to));
@@ -326,23 +376,32 @@
     {/if}
 
     {#if view === 'home'}
-      <header>
-        {#if today}<p class="today">{dateFormat.format(new Date(today))}</p>{/if}
-        <h1 bind:this={heading} tabindex="-1">Mein Garten</h1>
-      </header>
-      <section class="hero">
+      <header class="hero garden-hero">
         <div>
-          <h2>Was wächst bei dir?</h2>
-          <p>Finde Pflanzen für deinen Balkon oder Garten und plane deine nächste Aussaat.</p>
-          <button class="primary" onclick={() => navigate('plants')}>Pflanzen entdecken</button>
+          {#if today}<time class="today" datetime={today}>{dateFormat.format(new Date(today))}</time>{/if}
+          <h1 bind:this={heading} tabindex="-1">Mein Garten</h1>
+          <p>Plane, was auf deinem Balkon oder im Garten wachsen soll, und behalte die nächsten Aufgaben im Blick.</p>
+          <div class="entry-actions garden-actions">
+            <button class="primary" onclick={() => navigate('plants')}>Pflanzen entdecken</button>
+            <button class="secondary" onclick={() => navigate('calendar')}>Zum Kalender</button>
+          </div>
         </div>
-        <span aria-hidden="true">🪴</span>
-      </section>
+        <span class="garden-illustration" aria-hidden="true">🪴</span>
+      </header>
       <dl class="garden-stats">
         <div class="panel"><dt>Pflanzen im Plan</dt><dd>{plannedPlants}</dd></div>
-        <div class="panel"><dt>Aufgaben bis Sonntag</dt><dd>{thisWeek}</dd></div>
+        <div class="panel"><dt>Offene Aufgaben bis Sonntag</dt><dd>{thisWeek}</dd></div>
+        <div class="panel"><dt>Erledigte Termine</dt><dd>{entries.length - upcoming.length}</dd></div>
       </dl>
-      {@render nextTasks(true)}
+      <div class="garden-content">
+        {@render nextTasks(upcoming, true)}
+        <section class="panel garden-harvest">
+          <span class="harvest-icon" aria-hidden="true">🧺</span>
+          <h2>Deine Ernte planen</h2>
+          <p>Schätze ab, was auf deiner Fläche oder in deinen Kübeln wachsen könnte.</p>
+          <button class="secondary" onclick={showCalculator}>Ertragsrechner öffnen</button>
+        </section>
+      </div>
     {:else if view === 'plants'}
       <header>
         <h1 bind:this={heading} tabindex="-1">Pflanzenbibliothek</h1>
@@ -492,45 +551,106 @@
           <button class="secondary" disabled={!calendarReady || calendarBusy} onclick={importLegacyEntries}>Browsertermine übernehmen</button>
         </section>
       {/if}
-      <section class="panel season-panel">
-        <h2>Jahresübersicht {month.slice(0, 4)}</h2>
-        <p>Wähle eine Pflanze für ihre ungefähren Saisonfenster. Ein Klick auf einen Monat öffnet seine konkreten Termine unten.</p>
-        {#if seasonPlant}
-          <label>Saison für
-            <select value={seasonPlant._id} onchange={(event) => { seasonPlantId = event.currentTarget.value; }}>
-              {#each data.plants as plant (plant._id)}
-                <option value={plant._id}>{plant.name}</option>
+      {#if plannedPlants}
+        <section class="panel season-panel calendar-overview">
+          <h2>Alle Pflanzen im Kalender</h2>
+          <ul class="plant-progress">
+            {#each plantProgress as item (item.id)}
+              <li>
+                <div class="progress-plant">
+                  {#if item.plant}<span aria-hidden="true">{plantSymbol(item.plant)}</span>{/if}
+                  <strong>{item.name}</strong>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Phase laut Plan</dt>
+                    <dd>
+                      {#if item.lastDone}
+                        <span class="calendar-status done">{item.lastDone.activity} erledigt</span>
+                      {:else if item.nextOpen}
+                        <span class="calendar-status">{item.nextOpen.activity} geplant</span>
+                      {/if}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Nächster Schritt</dt>
+                    <dd>
+                      {#if item.nextOpen}
+                        {item.nextOpen.activity} · <time datetime={item.nextOpen.date}>{dateFormat.format(new Date(item.nextOpen.date))}</time>
+                      {:else if item.nextStep}
+                        {item.nextStep.label} · ca. {formatWindow(item.nextStep.from, item.nextStep.to)}
+                      {:else}
+                        Kein offener Termin
+                      {/if}
+                    </dd>
+                  </div>
+                </dl>
+                <div class="entry-actions">
+                  <button class="secondary" onclick={() => showPlantPlan(item.id)}
+                    aria-label={`Ablauf für ${item.name} ansehen`}>Ablauf ansehen</button>
+                  <button class="calendar-remove" disabled={calendarBusy} onclick={() => removeCalendarPlant(item.id, item.name)}
+                    aria-label={`${item.name} aus dem Kalender entfernen`} title="Aus dem Kalender entfernen">
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+              </li>
+            {/each}
+          </ul>
+        </section>
+        <section class="panel season-panel calendar-plan">
+          <h2 bind:this={calendarPlanHeading} tabindex="-1">Ablauf und Saisonfenster</h2>
+          <label>Pflanze auswählen
+            <select value={selectedCalendarId} onchange={(event) => { seasonPlantId = event.currentTarget.value; day = ''; }}>
+              <option value="">Alle eingeplanten Pflanzen</option>
+              {#each plannedPlantIds as id (id)}
+                <option value={id}>{data.plants.find((plant) => plant._id === id)?.name || 'Pflanze nicht im Katalog'}</option>
               {/each}
             </select>
           </label>
-          <SeasonTable season={seasonPlant} selectedMonth={Number(month.slice(5, 7))} onMonth={chooseSeasonMonth} />
-          <div class="phase-guidance">
-            <h3>Nächste Schritte für {seasonPlant.name}</h3>
-            {#if seasonAnchor}
-              <p>Ausgehend von {seasonAnchor.activity} am {dateFormat.format(new Date(seasonAnchor.date))}.</p>
-              {#if calendarWindows.length}
+          {#if seasonPlant && seasonPlan?.anchor}
+            {@const anchor = seasonPlan.anchor}
+            <div class="phase-guidance">
+              <h3>Nächste Schritte für {seasonPlant.name}</h3>
+              <p>{anchor.completed ? 'Erledigt' : 'Geplant'}: {anchor.activity} am {dateFormat.format(new Date(anchor.date))}.</p>
+              {#if seasonPlan.steps.length}
                 <ul>
-                  {#each calendarWindows as window}
+                  {#each seasonPlan.steps as step}
                     <li>
-                      <span><strong>{window.label}</strong> · ungefähr {formatWindow(window.from, window.to)}</span>
-                      <button class="secondary" onclick={() => { showPlant(seasonPlant._id); activity = window.label; suggestedWindow = window; }}>
-                        {window.label} planen
-                      </button>
+                      <span><strong>{step.label}</strong> · {step.appointment
+                        ? dateFormat.format(new Date(step.appointment.date))
+                        : 'ungefähr ' + formatWindow(step.from, step.to)}</span>
+                      {#if step.appointment}
+                        <button class="secondary" onclick={() => step.appointment && showCalendarEntry(step.appointment)}>Zum Termin</button>
+                      {:else}
+                        <button class="secondary" onclick={() => { showPlant(seasonPlant._id); activity = step.label; suggestedWindow = step; }}>
+                          {step.label} planen
+                        </button>
+                      {/if}
                     </li>
                   {/each}
                 </ul>
               {:else}
-                <p>{seasonAnchor.activity === 'Ernte' ? 'Die Ernte ist bereits eingeplant.' : 'Für spätere Phasen sind keine passenden Monatsfenster hinterlegt.'}</p>
+                <p>{anchor.activity === 'Ernte'
+                  ? (anchor.completed ? 'Die Ernte ist abgeschlossen.' : 'Die Ernte ist eingeplant.')
+                  : 'Für spätere Phasen sind keine passenden Monatsfenster hinterlegt.'}</p>
               {/if}
-            {:else}
-              <p>Plane einen ersten Termin, um die folgenden Zeitfenster zu sehen.</p>
-              <button class="secondary" onclick={() => showPlant(seasonPlant._id)}>Ersten Termin planen</button>
-            {/if}
-          </div>
-        {:else}
-          <p>Füge eine Pflanze hinzu, um ihre Saisonfenster zu sehen.</p>
-        {/if}
-      </section>
+            </div>
+            <details class="calendar-season">
+              <summary>Saisonfenster im Jahr {month.slice(0, 4)} anzeigen</summary>
+              <SeasonTable season={seasonPlant} selectedMonth={Number(month.slice(5, 7))} onMonth={chooseSeasonMonth} />
+            </details>
+          {:else if !selectedCalendarId}
+            <p>Wähle eine eingeplante Pflanze, um ihren Ablauf bis zur Ernte zu sehen.</p>
+          {:else}
+            <p>Für diese Pflanze ist der Katalogeintrag nicht mehr verfügbar. Deine Termine sind weiterhin sichtbar.</p>
+          {/if}
+        </section>
+      {:else if calendarReady}
+        <section class="panel season-panel">
+          <h2>Dein Kalender ist noch leer</h2>
+          <p>Öffne eine Pflanze in der Bibliothek und plane dort deinen ersten Termin.</p>
+        </section>
+      {/if}
       <div class="calendar-layout">
         <section class="panel">
           <div class="month-header">
@@ -572,13 +692,14 @@
                   <div>
                     <strong>{entry.activity} · {plant?.name || 'Pflanze nicht im Katalog'}</strong>
                     <time datetime={entry.date}>{dateFormat.format(new Date(entry.date))}</time>
+                    <span class="calendar-status" class:done={entry.completed}>{entry.completed ? 'Erledigt' : 'Offen'}</span>
                   </div>
                   <div class="entry-actions">
+                    <button class={entry.completed ? 'secondary' : 'primary'} disabled={calendarBusy}
+                      onclick={() => toggleCompleted(entry)}>{entry.completed ? 'Wieder öffnen' : 'Als erledigt markieren'}</button>
                     {#if plant}
                       <button class="secondary" onclick={() => editEntry(entry)}>Bearbeiten</button>
                     {/if}
-                    <button class="secondary" aria-label={`Termin entfernen: ${entry.activity}, ${plant?.name || 'Pflanze'}, ${dateFormat.format(new Date(entry.date))}`}
-                      disabled={calendarBusy} onclick={() => calendarChange({ action: 'remove', id: entry.id }, 'Termin gelöscht.')}>Entfernen</button>
                   </div>
                 </li>
               {/each}
@@ -588,7 +709,7 @@
           {/if}
         </section>
         <div class="calendar-sidebar">
-          {@render nextTasks(false)}
+          {@render nextTasks(calendarTasks, false)}
           <section class="panel">
             <h2>Ertrag grob planen</h2>
             <p>Schätze, wie viel auf deiner Fläche wachsen könnte.</p>
@@ -601,9 +722,10 @@
         <h1 bind:this={heading} tabindex="-1">Ertragsrechner</h1>
         <p>Schätze den Ertrag pro Saison für dein Beet oder deine Kübel.</p>
       </header>
-      <section class="panel calculator">
-        {#if data.plants.length}
-          <div class="filters">
+      {#if data.plants.length}
+        <div class="harvest-layout">
+          <section class="panel harvest-inputs">
+            <h2>Was möchtest du anbauen?</h2>
             <label>Pflanze
               <select bind:value={selectedId}>
                 {#each data.plants as plant (plant._id)}
@@ -611,12 +733,13 @@
                 {/each}
               </select>
             </label>
-            <label>Berechnung
-              <select bind:value={yieldUnit}>
-                <option value="area">Nach Anbaufläche</option>
-                <option value="plant">Nach Anzahl Pflanzen</option>
-              </select>
-            </label>
+            <fieldset class="harvest-method">
+              <legend>Berechnen nach</legend>
+              <div>
+                <label><input type="radio" name="yieldUnit" value="area" bind:group={yieldUnit} /> Anbaufläche</label>
+                <label><input type="radio" name="yieldUnit" value="plant" bind:group={yieldUnit} /> Anzahl Pflanzen</label>
+              </div>
+            </fieldset>
             {#if yieldUnit === 'area'}
               <label>Anbaufläche (m²)
                 <input type="number" min="0" step="any" bind:value={area} />
@@ -626,29 +749,40 @@
                 <input type="number" min="1" step="1" bind:value={plantCount} />
               </label>
             {/if}
-          </div>
-          {#if selected && balconyHint(selected)}
-            <p>{balconyHint(selected)}</p>
-          {/if}
-          <div aria-live="polite">
-            {#if estimatedYield}
-              <p class="result"><strong>{formatYield(estimatedYield)}</strong> geschätzter Ertrag pro Saison für {selected?.name || 'diese Pflanze'}</p>
-            {:else if !validQuantity}
-              <p>{yieldUnit === 'area' ? 'Gib eine Anbaufläche grösser als 0 ein.' : 'Gib eine ganze Anzahl Pflanzen ab 1 ein.'}</p>
-            {:else}
-              <p>Für diese Pflanze oder Eingabemenge ist keine Schätzung verfügbar.</p>
+            {#if selected && balconyHint(selected)}
+              <p class="harvest-hint">{balconyHint(selected)}</p>
             {/if}
-          </div>
-          <p>Grobe Planungswerte für eine Saison. Die Flächenschätzung nimmt einen typischen Pflanzabstand an. Für Kübel eignet sich die Berechnung pro Pflanze. Bei Obstgehölzen gilt der Wert für etablierte, tragende Pflanzen.</p>
-          <button class="primary add-yield" onclick={addYieldLine}
-            disabled={!estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Zur Ertragsplanung hinzufügen</button>
-        {:else}
-          <p>Im Pflanzenkatalog sind noch keine Pflanzen eingetragen.</p>
-        {/if}
-      </section>
+          </section>
+          <section class="panel harvest-estimate">
+            <span class="harvest-icon" aria-hidden="true">{selected ? plantSymbol(selected) : '🌱'}</span>
+            <h2>Geschätzte Ernte</h2>
+            <div class="harvest-live" aria-live="polite">
+              {#if estimatedYield}
+                <p class="harvest-value">{formatYield(estimatedYield)}</p>
+                <p>pro Saison für {selected?.name || 'diese Pflanze'}</p>
+              {:else if !validQuantity}
+                <p>{yieldUnit === 'area' ? 'Gib eine Anbaufläche grösser als 0 ein.' : 'Gib eine ganze Anzahl Pflanzen ab 1 ein.'}</p>
+              {:else}
+                <p>Für diese Pflanze oder Eingabemenge ist keine Schätzung verfügbar.</p>
+              {/if}
+            </div>
+            <button class="primary add-yield" onclick={addYieldLine}
+              disabled={!estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Zur Ertragsplanung hinzufügen</button>
+            <details class="harvest-assumptions">
+              <summary>Wie wird der Ertrag geschätzt?</summary>
+              <p>Für die Flächenschätzung nimmt Saatklar einen typischen Pflanzabstand an. Bei Kübeln kannst du nach Anzahl Pflanzen rechnen. Für Obstgehölze gelten die Richtwerte für etablierte, tragende Pflanzen.</p>
+            </details>
+          </section>
+        </div>
+      {:else}
+        <p class="panel">Im Pflanzenkatalog sind noch keine Pflanzen eingetragen.</p>
+      {/if}
       {#if yieldLines.length}
-        <section class="panel calculator yield-plan">
-          <h2>Deine Ertragsplanung</h2>
+        <section class="panel yield-plan">
+          <div class="yield-plan-heading">
+            <h2>Deine Ertragsplanung</h2>
+            <p aria-live="polite"><strong>{formatYield(totalYield)}</strong> insgesamt pro Saison</p>
+          </div>
           <ul class="entries">
             {#each yieldLines as line (line.id)}
               <li>
@@ -661,31 +795,26 @@
               </li>
             {/each}
           </ul>
-          <p class="result" aria-live="polite"><strong>{formatYield(totalYield)}</strong> insgesamt pro Saison</p>
         </section>
       {/if}
     {/if}
 </Shell>
 
-{#snippet nextTasks(showCalendar: boolean)}
+{#snippet nextTasks(tasks: CalendarEntry[], showCalendar: boolean)}
   <section class="panel tasks">
     <h2>Nächste Aufgaben</h2>
-    {#if upcoming.length}
+    {#if tasks.length}
       <ul class="entries">
-        {#each upcoming.slice(0, 3) as task (task.id)}
+        {#each tasks.slice(0, 3) as task (task.id)}
           {@const plant = data.plants.find((item) => item._id === task.plantId)}
           <li>
             <div>
               <strong>{task.activity} · {plant?.name || 'Pflanze nicht im Katalog'}</strong>
               <time datetime={task.date}>{dateFormat.format(new Date(task.date))}</time>
             </div>
-            {#if showCalendar}
-              <button class="secondary" onclick={() => {
-                month = task.date.slice(0, 7);
-                day = task.date;
-                void navigate('calendar');
-              }}>Im Kalender ansehen</button>
-            {/if}
+            <button class="secondary" onclick={() => showCalendarEntry(task)}>
+              {showCalendar ? 'Im Kalender ansehen' : 'Zum Termin'}
+            </button>
           </li>
         {/each}
       </ul>

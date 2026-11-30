@@ -64,8 +64,6 @@
   .entries li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--line); padding: .75rem 0; }
   .entry-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
   time { display: block; color: var(--muted); }
-  .calculator { max-width: 40rem; }
-  .calculator .result { margin-top: .75rem; }
   .yield-plan, .add-yield { margin-top: 1rem; }
   .add-yield:disabled { opacity: .55; cursor: default; }
   .result strong { font-size: 1.35rem; }
@@ -80,12 +78,7 @@
     padding: clamp(1rem, 4vw, 2rem);
     margin-bottom: 1rem;
   }
-  .hero h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
-  .hero span { flex-shrink: 0; font-size: clamp(2.75rem, 10vw, 6rem); }
-  .hero button, .calendar-sidebar button { margin-top: .75rem; }
-  .garden-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .garden-stats div { display: flex; flex-direction: column-reverse; }
-  .garden-stats dd { color: var(--green); font-size: 1.65rem; font-weight: 700; }
+  .calendar-sidebar button { margin-top: .75rem; }
   .calendar-heading, .month-header {
     display: flex;
     justify-content: space-between;
@@ -223,4 +216,116 @@
   }
   @media (max-width: 420px) {
     .appointment-fields, .detail-facts { grid-template-columns: minmax(0, 1fr); }
+  }
+  .calendar-status { display: inline-block; margin-top: .25rem; padding: .1rem .5rem; border-radius: .4rem; font-size: .875rem; background: #edf1eb; color: var(--muted); }
+  .calendar-status.done { background: #d9ebd7; color: var(--green); font-weight: 650; }
+  .calendar-season summary { cursor: pointer; color: var(--green); font-weight: 650; }
+  .calendar-season[open] summary { margin-bottom: .75rem; }
+  .plant-progress { display: grid; list-style: none; padding: 0; margin: 0; }
+  .plant-progress > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .plant-progress dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+  .plant-progress time { display: inline; }
+  .progress-plant { display: flex; align-items: center; gap: .45rem; overflow-wrap: anywhere; }
+  @media (max-width: 1050px) {
+    .plant-progress > li { grid-template-columns: minmax(0, 1fr) auto; }
+    .plant-progress dl { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 480px) {
+    .plant-progress > li { grid-template-columns: minmax(0, 1fr); }
+    .plant-progress .entry-actions { justify-self: start; }
+  }
+  .calendar-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    color: #a62f2f;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .calendar-remove:hover { background: #f9eae6; }
+
+
+  .garden-hero {
+    background: linear-gradient(110deg, #dfebdb 0%, #eff4e3 100%);
+    border: 1px solid #d9e6d4;
+    margin-bottom: 1.2rem;
+  }
+  .garden-hero h1 { color: #203c2c; }
+  .garden-hero p { max-width: 36rem; }
+  .garden-actions { margin-top: 1.2rem; }
+  .garden-illustration {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: clamp(5rem, 14vw, 10rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffffff70;
+    font-size: clamp(2.7rem, 7vw, 5.4rem);
+  }
+  .garden-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .garden-stats .panel { display: flex; flex-direction: column-reverse; padding: .8rem 1rem; }
+  .garden-stats dd { color: var(--green); font-size: 1.75rem; line-height: 1.25; font-weight: 750; }
+  .garden-content, .harvest-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .garden-harvest { background: #fbf4e5; border-color: #e8dfcd; }
+  .garden-harvest button { margin-top: .8rem; }
+  .harvest-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: .7rem;
+    background: #ffffffb0;
+    margin-bottom: .6rem;
+    font-size: 1.4rem;
+  }
+  .harvest-inputs, .harvest-estimate, .yield-plan { padding: clamp(1rem, 2.5vw, 1.45rem); }
+  .harvest-inputs { display: grid; gap: 1rem; }
+  .harvest-inputs h2 { margin: 0; }
+  .harvest-method { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .harvest-method legend { padding: 0; margin-bottom: .3rem; font-weight: 650; }
+  .harvest-method > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .harvest-method label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    padding: .55rem .7rem;
+    cursor: pointer;
+  }
+  .harvest-method label:has(:checked) { background: var(--soft); border-color: #8ca88d; }
+  .harvest-method input { min-height: 0; margin: 0; accent-color: var(--green); }
+  .harvest-hint { color: var(--green); font-size: .9rem; }
+  .harvest-estimate { background: #e8f0e3; border-color: #d2e1ca; }
+  .harvest-value { color: #264d36; font-size: clamp(2rem, 5vw, 3.15rem); font-weight: 750; line-height: 1.1; overflow-wrap: anywhere; }
+  .harvest-live p + p { margin-top: .45rem; }
+  .harvest-assumptions { margin-top: .9rem; color: var(--muted); }
+  .harvest-assumptions summary { cursor: pointer; color: var(--green); font-weight: 650; }
+  .harvest-assumptions p { margin-top: .45rem; }
+  .yield-plan-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .55rem; }
+  .yield-plan-heading h2 { margin: 0; }
+  .yield-plan-heading p { color: var(--green); }
+  @media (max-width: 900px) {
+    .garden-content, .harvest-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .garden-hero { position: relative; }
+    .garden-hero h1, .garden-hero .today { padding-right: 4rem; }
+    .garden-illustration { width: 3.5rem; font-size: 1.9rem; position: absolute; top: .8rem; right: .8rem; }
+    .garden-stats .panel { padding: .65rem .5rem; }
   }

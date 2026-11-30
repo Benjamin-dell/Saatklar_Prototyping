@@ -6,7 +6,7 @@ import type { RequestHandler } from './$types';
 
 const cookie = 'saatklar_calendar';
 const catalog = db.collection<{ _id: ObjectId | string }>('plants');
-const calendars = db.collection<Appointment & { _id: string; owner: string }>('calendarEntries');
+const calendars = db.collection<Appointment & { _id: string; owner: string; completed?: boolean }>('calendarEntries');
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 let index: Promise<string> | undefined;
 
@@ -20,7 +20,7 @@ function ensureIndex() {
 
 async function entries(owner: string) {
   const documents = await calendars.find({ owner }).sort({ date: 1 }).toArray();
-  return documents.map(({ _id, plantId, date, activity }) => ({ id: _id, plantId, date, activity }));
+  return documents.map(({ _id, plantId, date, activity, completed }) => ({ id: _id, plantId, date, activity, completed: completed === true }));
 }
 
 function response(data: object, status = 200) {
@@ -54,6 +54,12 @@ export const POST: RequestHandler = async ({ cookies, request, url }) => {
     if (body.action === 'remove' && typeof body.id === 'string') {
       const result = await calendars.deleteOne({ _id: body.id, owner });
       if (!result.deletedCount) return response({ message: 'Dieser Termin wurde bereits entfernt.' }, 404);
+    } else if (body.action === 'removePlant' && typeof body.plantId === 'string' &&
+      body.plantId.length > 0 && body.plantId.length <= 500) {
+      await calendars.deleteMany({ owner, plantId: body.plantId });
+    } else if (body.action === 'complete' && typeof body.id === 'string' && typeof body.completed === 'boolean') {
+      const result = await calendars.updateOne({ _id: body.id, owner }, { $set: { completed: body.completed } });
+      if (!result.matchedCount) return response({ message: 'Dieser Termin ist nicht mehr vorhanden.' }, 404);
     } else if (body.action === 'save' && validAppointment(body.entry)) {
       const { plantId, date, activity } = body.entry;
       const plant = await catalog.findOne(
