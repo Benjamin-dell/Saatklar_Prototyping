@@ -16,7 +16,7 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 | Projekttitel | Saatklar |
 | Verfasser/in | Benjamin Anderegg, WIN.25HS.VZBISa |
 | GitHub-Repository | [Saatklar_Prototyping](https://github.com/Benjamin-dell/Saatklar_Prototyping) |
-| Aktuelle App | |
+| Aktuelle App | [Saatklar auf Netlify](https://saatklar.netlify.app) |
 | Getestete Version | |
 | Testzugänge | Nicht erforderlich für den aktuellen Prototyp |
 | Figma / Referenz-Mockup | [Saatklar in Figma](https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=3-55&t=rugLDNkTIpfgkwZH-1) |
