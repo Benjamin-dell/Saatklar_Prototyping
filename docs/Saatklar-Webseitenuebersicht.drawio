@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="65bd71144e">
+  <diagram id="saatklar-website" name="Webseitenübersicht">
+    <mxGraphModel dx="959" dy="669" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="877" background="#F6F9F4" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;align=left;fontSize=34;fontColor=#1A3C2A;" value="&lt;b&gt;Saatklar · Webseitenübersicht&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="1160" x="40" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="description" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;align=left;fontSize=17;fontColor=#395644;" value="Saat- und Ernteplanung für Hobbygärtner:innen mit Balkon, Kübeln, Hochbeet oder kleinem Garten.&lt;br&gt;Pflanzen entdecken, Anbautermine festlegen und die saisonale Ernte abschätzen." vertex="1">
+          <mxGeometry height="54" width="1160" x="40" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="nav" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#214E37;strokeColor=none;fontColor=#FFFFFF;fontSize=18;" value="&lt;b&gt;Hauptnavigation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="46" width="1160" x="40" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="home" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Übersicht · Mein Garten&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Eingeplante Pflanzen und erledigte Termine auf einen Blick&lt;br&gt;• Offene Aufgaben bis Sonntag und nächste Aufgaben&lt;br&gt;• Direkteinstieg zu Pflanzen, Kalender und Ertragsrechner" vertex="1">
+          <mxGeometry height="210" width="270" x="40" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="plants" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Pflanzenbibliothek&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Katalog mit 100 importierten Pflanzen und eigenen Einträgen&lt;br&gt;• Suche nach Pflanzenname&lt;br&gt;• Filter für Gemüse, Kräuter, Obst, Beeren und Früchte&lt;br&gt;• Details öffnen oder Pflanze hinzufügen" vertex="1">
+          <mxGeometry height="210" width="270" x="330" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="calendar" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Kalender · Dein Saatkalender&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Eingeplante Pflanzen und nächste Anbauschritte&lt;br&gt;• Saisonfenster im Jahr und konkrete Termine im Monat&lt;br&gt;• Termine bearbeiten, abschliessen oder wieder öffnen&lt;br&gt;• Kalender gehört zum Browserprofil" vertex="1">
+          <mxGeometry height="210" width="270" x="620" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="yield" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#FFFFFF;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Ertragsrechner&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Pflanze wählen und Fläche (m²) oder Pflanzenanzahl angeben&lt;br&gt;• Geschätzte Erntespanne pro Saison anzeigen&lt;br&gt;• Mehrere Schätzungen zum Gesamtertrag zusammenfassen" vertex="1">
+          <mxGeometry height="210" width="290" x="910" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="details" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Pflanzendetails&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Standort, Bewässerung, Balkon-Eignung und Pflege&lt;br&gt;• Ungefähre Monatsfenster für die Anbauschritte&lt;br&gt;• Tätigkeit und Datum für den Kalender wählen&lt;br&gt;• Ertrag pro Pflanze, sofern ein Richtwert vorliegt" vertex="1">
+          <mxGeometry height="170" width="340" x="210" y="504" as="geometry" />
+        </mxCell>
+        <mxCell id="new" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#263D2F;fontSize=14;align=left;verticalAlign=top;spacingTop=15;spacingLeft=14;spacingRight=12;" value="&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Pflanze hinzufügen&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Name, Kategorie, Anbau- und Pflegeangaben erfassen&lt;br&gt;• Saisonfenster für Anbauschritte eintragen&lt;br&gt;• Eigene Pflanze in der Bibliothek speichern" vertex="1">
+          <mxGeometry height="170" width="340" x="590" y="504" as="geometry" />
+        </mxCell>
+        <mxCell id="nav-home" edge="1" parent="1" source="nav" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.11638;exitY=1;entryX=0.5;entryY=0;" target="home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nav-plants" edge="1" parent="1" source="nav" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.36638;exitY=1;entryX=0.5;entryY=0;" target="plants">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nav-calendar" edge="1" parent="1" source="nav" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.61638;exitY=1;entryX=0.5;entryY=0;" target="calendar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nav-yield" edge="1" parent="1" source="nav" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.87500;exitY=1;entryX=0.5;entryY=0;" target="yield">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plants-details" edge="1" parent="1" source="plants" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" target="details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plants-new" edge="1" parent="1" source="plants" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" target="new">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-title" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Arial;align=left;fontSize=18;fontColor=#204631;" value="&lt;b&gt;Von der Pflanzenauswahl zum Kalendertermin&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="1160" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="find" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#204631;fontSize=15;" value="Pflanze auswählen" vertex="1">
+          <mxGeometry height="52" width="260" x="40" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="season" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#204631;fontSize=15;" value="Saisonfenster prüfen" vertex="1">
+          <mxGeometry height="52" width="260" x="335" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#204631;fontSize=15;" value="Tätigkeit und Datum festlegen" vertex="1">
+          <mxGeometry height="52" width="260" x="630" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="track" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontFamily=Arial;fillColor=#EAF3E9;strokeColor=#B2C8B3;fontColor=#204631;fontSize=15;" value="Termin im Kalender verfolgen" vertex="1">
+          <mxGeometry height="52" width="260" x="925" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="find-season" edge="1" parent="1" source="find" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="season">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="season-plan" edge="1" parent="1" source="season" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-track" edge="1" parent="1" source="plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="track">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="saatklar-nutzung" name="Nutzungsmöglichkeiten">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1240" pageHeight="877" background="#F6F9F4">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Was lässt sich mit Saatklar machen?&lt;/b&gt;" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;align=left;fontSize=34;fontColor=#1A3C2A;">
+          <mxGeometry as="geometry" x="40" y="26" width="1160" height="54" />
+        </mxCell>
+        <mxCell id="plan-heading" value="&lt;b&gt;Eine Pflanze finden und ihren Anbau planen&lt;/b&gt;" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;align=left;fontSize=21;fontColor=#214E37;">
+          <mxGeometry as="geometry" x="40" y="102" width="1160" height="32" />
+        </mxCell>
+        <mxCell id="find" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Pflanzenbibliothek&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Pflanze entdecken&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nach «Tomate» suchen und den Filter «Gemüse» wählen. In den Details prüfen, ob die Pflanze zu deinem Balkon oder Beet passt." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="40" y="143" width="270" height="168" />
+        </mxCell>
+        <mxCell id="choose" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Pflanzendetails&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Termin festlegen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Saisonfenster prüfen. Zum Beispiel «Vorzucht» wählen, ein konkretes Datum angeben und zum Kalender hinzufügen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="335" y="143" width="270" height="168" />
+        </mxCell>
+        <mxCell id="follow" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Dein Saatkalender&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Folgeschritte einplanen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Unter «Ablauf ansehen» die nächsten Phasen prüfen. Für ungeplante Schritte wie Auspflanzen oder Ernte ein Datum setzen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="630" y="143" width="270" height="168" />
+        </mxCell>
+        <mxCell id="complete" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Dein Saatkalender&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Aufgaben nachführen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Termine im Monat oder für einen Tag anzeigen. Einen Termin bearbeiten, als erledigt markieren oder wieder öffnen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="925" y="143" width="275" height="168" />
+        </mxCell>
+        <mxCell id="find-choose" source="find" target="choose" edge="1" parent="1" style="endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="choose-follow" source="choose" target="follow" edge="1" parent="1" style="endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="follow-complete" source="follow" target="complete" edge="1" parent="1" style="endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="yield-heading" value="&lt;b&gt;Den möglichen Ertrag für Kübel und Beete abschätzen&lt;/b&gt;" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;align=left;fontSize=21;fontColor=#214E37;">
+          <mxGeometry as="geometry" x="40" y="335" width="1160" height="32" />
+        </mxCell>
+        <mxCell id="measure" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Ertragsrechner&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Anbaumenge eingeben&lt;/b&gt;&lt;br&gt;&lt;br&gt;Eine Pflanze auswählen. Für Kübel nach Pflanzenanzahl rechnen, etwa mit drei Tomatenpflanzen. Für ein Beet die Fläche in m² eingeben." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#F0F6ED;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="40" y="376" width="365" height="145" />
+        </mxCell>
+        <mxCell id="estimate" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Ertragsrechner&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Erntespanne ablesen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Die geschätzte Unter- und Obergrenze in kg pro Saison ablesen. Bei der Flächenschätzung verwendet Saatklar einen typischen Pflanzabstand." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#F0F6ED;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="440" y="376" width="365" height="145" />
+        </mxCell>
+        <mxCell id="sum" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Deine Ertragsplanung&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Schätzungen zusammenfassen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Mehrere Schätzungen zur Ertragsplanung hinzufügen. Saatklar summiert die Erntespannen zu einem Gesamtertrag pro Saison." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#F0F6ED;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="840" y="376" width="360" height="145" />
+        </mxCell>
+        <mxCell id="measure-estimate" source="measure" target="estimate" edge="1" parent="1" style="endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="estimate-sum" source="estimate" target="sum" edge="1" parent="1" style="endArrow=blockThin;endFill=1;strokeColor=#628368;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="manage-heading" value="&lt;b&gt;Den eigenen Gartenplan pflegen&lt;/b&gt;" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;align=left;fontSize=21;fontColor=#214E37;">
+          <mxGeometry as="geometry" x="40" y="545" width="1160" height="32" />
+        </mxCell>
+        <mxCell id="today" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Mein Garten&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Mit den nächsten Aufgaben starten&lt;/b&gt;&lt;br&gt;&lt;br&gt;Offene Aufgaben bis Sonntag, eingeplante Pflanzen und erledigte Termine auf einen Blick sehen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="40" y="586" width="365" height="155" />
+        </mxCell>
+        <mxCell id="custom" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Pflanze hinzufügen&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Die Bibliothek ergänzen&lt;/b&gt;&lt;br&gt;&lt;br&gt;Eigene Pflanzen mit Pflegehinweisen, Balkon-Eignung und optionalen Saisonfenstern speichern. Löschbare eigene Einträge in den Pflanzendetails entfernen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="440" y="586" width="365" height="155" />
+        </mxCell>
+        <mxCell id="manage" value="&lt;span style=&quot;font-size:13px;color:#42624C&quot;&gt;Dein Saatkalender&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:18px;color:#204631&quot;&gt;Termine verwalten&lt;/b&gt;&lt;br&gt;&lt;br&gt;Alle Termine einer Pflanze aus dem Kalender entfernen. Falls ältere lokale Browsertermine vorhanden sind, lassen sie sich einmalig übernehmen." vertex="1" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontFamily=Arial;align=left;verticalAlign=top;spacingTop=13;spacingLeft=14;spacingRight=12;fontColor=#263D2F;fontSize=15;fillColor=#FFFFFF;strokeColor=#B2C8B3;">
+          <mxGeometry as="geometry" x="840" y="586" width="360" height="155" />
+        </mxCell>
+        <mxCell id="note" value="Der Kalender ist ans Browserprofil gebunden. Die Saisonfenster für das Schweizer Mittelland dienen als ungefähre Orientierung." vertex="1" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EAF3E9;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#204631;align=left;spacingLeft=14;">
+          <mxGeometry as="geometry" x="40" y="765" width="1160" height="45" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

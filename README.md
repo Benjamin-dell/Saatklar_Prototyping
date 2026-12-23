@@ -87,6 +87,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 Beschreibt die Gestaltung und Interaktion.
 > **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
 - **Informationsarchitektur:** Die Hauptnavigation führt zu «Übersicht», «Pflanzen», «Kalender» und «Ertragsrechner». In der Pflanzenbibliothek öffnen Nutzende die Details oder das Formular für eine eigene Pflanze. In den Details sehen sie Saisonfenster und können direkt einen Termin planen.
+- **Webseitenübersicht:** Die [Draw.io-Datei](docs/Saatklar-Webseitenuebersicht.drawio) zeigt die Hauptnavigation und die Inhalte der Ansichten. Auf dem zweiten Blatt sind konkrete Nutzungsmöglichkeiten für Pflanzenbibliothek, Saatkalender und Ertragsrechner dokumentiert.
 - **User Interface Design:** «Mein Garten» zeigt Kennzahlen und offene Aufgaben. Die Bibliothek verwendet Suchfeld, Kategoriefilter und Karten mit Pflanzen-Emojis. In den Details stehen Standort, Bewässerung, Balkon-Eignung und Pflege über dem Saisonraster. Der Kalender zeigt alle geplanten Pflanzen mit Status und nächstem Schritt. Der Ertragsrechner stellt Eingaben und Schätzung nebeneinander. Auf kleinen Bildschirmen stehen die Bereiche untereinander.
 - **Designentscheidungen:** Die grüne Farbwelt, klare Karten und die gemeinsame Navigation sind an das Figma-Mockup angelehnt. Saisonfenster werden als Monatsbalken gezeigt. Konkrete Termine und der Status «Offen» oder «Erledigt» erscheinen separat. Der Ertragsrechner zeigt eine Spanne, um die Schätzung verständlich zu machen.
 

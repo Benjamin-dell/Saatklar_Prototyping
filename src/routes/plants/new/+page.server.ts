@@ -1,3 +1,5 @@
+import { isYieldProfile } from '#lib/yield-estimates.ts';
+import jpeg from 'jpeg-js';
 import { fail, redirect } from '@sveltejs/kit';
 import { MongoServerError } from 'mongodb';
 import { customPlants as plants, plantOwnerCookie, plantOwnerPattern } from '#lib/server/custom-plants.ts';
@@ -15,6 +17,7 @@ export const actions: Actions = {
     const fields = {
       name: field('name').replace(/\s+/g, ' '), category: field('category'), emoji: field('emoji'),
       sunlight: field('sunlight'), watering: field('watering'), care: field('care'),
+      lowKg: field('lowKg'), highKg: field('highKg'), areaPerPlant: field('areaPerPlant'),
       balcony: field('balcony'), liters: field('liters')
     };
     const season = Object.fromEntries(phases.map(({ field }) =>
@@ -38,6 +41,32 @@ export const actions: Actions = {
       return invalid('Gib für die Kübelgrösse eine ganze Zahl von 1 bis 1000 Litern ein.');
     }
 
+    const decimal = (value: string) => Number(value.replace(',', '.'));
+    const yieldProfile = fields.lowKg || fields.highKg || fields.areaPerPlant ? {
+      lowKg: decimal(fields.lowKg),
+      highKg: decimal(fields.highKg || fields.lowKg),
+      areaPerPlant: decimal(fields.areaPerPlant)
+    } : undefined;
+    if (yieldProfile && (!fields.lowKg || !isYieldProfile(yieldProfile))) {
+      return invalid('Gib den Ertrag in kg und den Platzbedarf in m² an. Der Platzbedarf und der Höchstertrag müssen positiv sein. Der Ertrag darf nicht negativ oder höher als der Höchstertrag sein.');
+    }
+
+    const file = form.get('photo');
+    let photo: Uint8Array | undefined;
+    if (file instanceof File && file.size) {
+      if (file.size > 420000 || file.type !== 'image/jpeg') {
+        return invalid('Das Bild muss als komprimiertes JPEG vorliegen. Bitte aktiviere JavaScript und wähle es erneut.');
+      }
+      try {
+        const { width, height, data } = jpeg.decode(await file.arrayBuffer(), {
+          maxResolutionInMP: 1, maxMemoryUsageInMB: 48, tolerantDecoding: false
+        });
+        photo = jpeg.encode({ width, height, data }, 87).data;
+      } catch {
+        return invalid('Dieses Bild konnte nicht gelesen werden. Bitte wähle ein anderes.');
+      }
+    }
+
     const key = nameKey(fields.name);
     const currentOwner = cookies.get(plantOwnerCookie);
     const owner = currentOwner && plantOwnerPattern.test(currentOwner) ? currentOwner : crypto.randomUUID();
@@ -47,6 +76,8 @@ export const actions: Actions = {
         return invalid('Eine Pflanze mit diesem Namen ist bereits vorhanden.', 409);
       }
       const plant = {
+        ...(yieldProfile ? { yieldProfile } : {}),
+        ...(photo ? { photo, imageId: crypto.randomUUID() } : {}),
         _id: 'custom:' + key, createdBy: owner, name: fields.name, category: fields.category, emoji,
         sunlight: fields.sunlight, watering: fields.watering, care: fields.care, ...season,
         balcony: { suitable, ...(liters === undefined ? {} : { minimumContainerLiters: liters }) }

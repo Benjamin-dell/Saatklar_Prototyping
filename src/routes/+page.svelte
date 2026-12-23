@@ -5,13 +5,13 @@
   import Shell from '#lib/Shell.svelte';
   import SeasonTable from '#lib/SeasonTable.svelte';
   import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
-  import { calendarProgress, followingWindows, phases, validAppointment, type Activity, type Appointment, type CalendarEntry } from '#lib/calendar.ts';
+  import { calendarProgress, followingWindows, months, monthLabels, phases, validAppointment, type Activity, type Appointment, type CalendarEntry } from '#lib/calendar.ts';
   import { estimateYield, type YieldRange } from '#lib/yield-estimates.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
 
-  type View = 'home' | 'plants' | 'detail' | 'calendar' | 'calculator';
+  type View = 'home' | 'plants' | 'detail' | 'sowing' | 'calendar' | 'calculator';
   const activities = phases.map(({ label }) => label);
   const storageKey = 'saatklar.calendar.v1';
   const dateFormat = new Intl.DateTimeFormat('de-CH', { dateStyle: 'long', timeZone: 'UTC' });
@@ -20,6 +20,64 @@
   let view = $state<View>(untrack(() => sectionFromUrl(page.url)));
   let seasonPlantId = $state('');
   let calendarPlanHeading = $state<HTMLHeadingElement>();
+  let planning = $state(false);
+  let sowingSearch = $state('');
+  let sowingCategory = $state('');
+  let sowingMonth = $state(0);
+  let byCategory = $state(false);
+  type Plant = PageProps['data']['plants'][number];
+  const collator = new Intl.Collator('de-CH', { sensitivity: 'base' });
+  const sowingRows = $derived(data.plants.filter(plant =>
+    (!sowingCategory || plant.category === sowingCategory) &&
+    String(plant.name ?? '').toLowerCase().includes(sowingSearch.trim().toLowerCase()) &&
+    (!sowingMonth || seasonSegments(plant).some(({ start, end }) => start <= sowingMonth && sowingMonth <= end))
+  ).sort((a, b) => (byCategory ? collator.compare(a.category ?? '', b.category ?? '') : 0)
+    || collator.compare(a.name ?? '', b.name ?? '')));
+
+  function monthRanges(values: number[] = []) {
+    const ranges: { start: number; end: number; label: string }[] = [];
+    for (let i = 0; i < values.length; i++) {
+      const start = values[i];
+      while (values[i + 1] === values[i] + 1) i++;
+      const end = values[i];
+      const label = monthLabels[start - 1] + (end === start ? '' : '–' + monthLabels[end - 1]);
+      ranges.push({ start, end, label });
+    }
+    return ranges;
+  }
+
+  function seasonSegments(plant: Plant) {
+    const [indoor, direct, planting, harvest] = phases;
+    const route = plant.sowingIndoorMonths?.length ? [indoor, planting, harvest]
+      : plant.directSowMonths?.length ? [direct, harvest] : [planting, harvest];
+    const segments: { phase: typeof phases[number]; start: number; end: number }[] = [];
+    for (const phase of route) {
+      const previous = segments.at(-1);
+      // Pro Phase nur das erste passende Fenster. Gemeinsame Monate aufteilen.
+      const window = monthRanges(plant[phase.field]).find(range => range.end > (previous?.start ?? 0));
+      if (!window) continue;
+      let { start, end } = window;
+      if (previous && start <= previous.end) {
+        const overlapStart = Math.max(start, previous.start);
+        const overlapEnd = Math.min(previous.end, end);
+        previous.end = Math.floor((overlapStart + overlapEnd) / 2);
+        start = previous.end + 1;
+      }
+      segments.push({ phase, start, end });
+    }
+    return segments;
+  }
+
+  function planFromTable(plant: Plant, phase?: Activity) {
+    selectedId = plant._id;
+    editing = suggestedWindow = undefined;
+    notice = date = '';
+    activity = phase ?? seasonSegments(plant).find(({ start, end }) =>
+      !sowingMonth || (start <= sowingMonth && sowingMonth <= end))?.phase.label ?? 'Vorzucht';
+    planning = true;
+    void navigate('calendar');
+  }
+
   let search = $state('');
   let category = $state('');
   let selectedId = $state('');
@@ -59,9 +117,9 @@
   const yieldQuantity = $derived(yieldUnit === 'area' ? area : plantCount);
   const validQuantity = $derived(yieldQuantity !== undefined && Number.isFinite(yieldQuantity) &&
     yieldQuantity > 0 && (yieldUnit === 'area' || Number.isInteger(yieldQuantity)));
-  const yieldPerPlant = $derived(selected?.yieldSlug ? estimateYield(selected.yieldSlug, 'plant', 1) : undefined);
-  const estimatedYield = $derived(selected?.yieldSlug && validQuantity && yieldQuantity !== undefined
-    ? estimateYield(selected.yieldSlug, yieldUnit, yieldQuantity)
+  const yieldPerPlant = $derived(selected?.yieldSource ? estimateYield(selected.yieldSource, 'plant', 1) : undefined);
+  const estimatedYield = $derived(selected?.yieldSource && validQuantity && yieldQuantity !== undefined
+    ? estimateYield(selected.yieldSource, yieldUnit, yieldQuantity)
     : undefined);
   const totalYield = $derived(yieldLines.reduce((total, { range }) => ({
     lowKg: total.lowKg + range.lowKg,
@@ -132,7 +190,7 @@
 
   function sectionFromUrl(url: { searchParams: Pick<URLSearchParams, 'get'> }) {
     const section = url.searchParams.get('view');
-    return section === 'plants' || section === 'calendar' || section === 'calculator' ? section : 'home';
+    return section === 'sowing' || section === 'plants' || section === 'calendar' || section === 'calculator' ? section : 'home';
   }
 
   async function loadCalendar() {
@@ -225,6 +283,7 @@
   }
 
   async function navigate(next: View) {
+    if (next !== 'calendar') planning = false;
     view = next;
     if (next !== 'detail') {
       const url = next === 'home' ? '/' : '/?view=' + next;
@@ -321,6 +380,7 @@
     }
     const id = editing?.id;
     if (!await calendarChange({ action: 'save', id, entry }, id ? 'Termin geändert.' : 'Termin zum Kalender hinzugefügt.')) return;
+    planning = false;
     editing = undefined;
     seasonPlantId = entry.plantId;
     month = entry.date.slice(0, 7);
@@ -368,6 +428,47 @@
   <meta name="description" content="Pflanzen entdecken und Aussaat, Pflanzung und Ernte planen." />
   <meta name="theme-color" content="#f5f7ef" />
 </svelte:head>
+
+{#snippet appointmentForm()}
+      <form class="panel appointment-panel" onsubmit={addEntry}>
+        <h2>{editing ? 'Termin bearbeiten' : planning ? 'Termin für ' + selected?.name + ' planen' : 'Termin planen'}</h2>
+        <div class="appointment-fields">
+          <label>Tätigkeit
+            <select bind:value={activity}>
+              {#each activities as item}<option value={item}>{item}</option>{/each}
+              {#if editing?.activity === 'Aussaat' || editing?.activity === 'Pflanzung'}
+                <option value={editing.activity}>{editing.activity} (bisherige Tätigkeit)</option>
+              {/if}
+            </select>
+          </label>
+          <label>Datum <input type="date" bind:value={date} required /></label>
+          <div class="entry-actions appointment-actions">
+            <button class="primary" type="submit" disabled={!calendarReady || calendarBusy}>{editing ? 'Änderungen speichern' : 'Zum Kalender hinzufügen'}</button>
+            {#if editing}
+              <button type="button" class="secondary" onclick={() => navigate('calendar')}>Abbrechen</button>
+            {/if}
+          </div>
+        </div>
+        {#if planning && selected}
+          {@const field = phases.find(phase => phase.label === activity)?.field}
+          <p>{field && selected[field]?.length ? 'Empfohlene Monate für ' + activity + ' · ' + monthRanges(selected[field]).map(range => range.label).join(', ') : 'Keine Monate für diese Tätigkeit hinterlegt.'}</p>
+          <button type="button" class="secondary" onclick={() => navigate('sowing')}>Zurück zum Saatkalender</button>
+        {/if}
+        {#if suggestedWindow?.label === activity}
+          <p class="notice">Ungefähres Zeitfenster für {activity}: {formatWindow(suggestedWindow.from, suggestedWindow.to)}.</p>
+        {/if}
+        {#if detailWindows.length}
+          <div class="phase-guidance">
+            <h3>Danach ungefähr</h3>
+            <ul>
+              {#each detailWindows as window}
+                <li>{window.label}: {formatWindow(window.from, window.to)}</li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
+      </form>
+{/snippet}
 
 <Shell active={view === 'detail' ? 'plants' : view}
   onNavigate={(section) => section === 'calculator' ? showCalculator() : void navigate(section)}>
@@ -433,7 +534,13 @@
         <div class="plant-grid">
           {#each visiblePlants as plant (plant._id)}
             <article class="card">
-              <div class="plant-art" aria-hidden="true">{plantSymbol(plant)}</div>
+              <div class="plant-art" aria-hidden="true">
+            {#if plant.image}
+              <img src={plant.image} alt="" loading="lazy" class:photo={plant.image.startsWith('/api/')}
+                onerror={(event) => { event.currentTarget.setAttribute('hidden', ''); }} />
+            {/if}
+            <span>{plantSymbol(plant)}</span>
+          </div>
               <div class="card-body">
                 <span class="tag">{plant.category || 'Pflanze'}</span>
                 <h2>{plant.name || 'Pflanze ohne Namen'}</h2>
@@ -468,7 +575,13 @@
         {/if}
       </header>
       <div class="detail-overview">
-        <div class="plant-art detail-art" aria-hidden="true">{plantSymbol(selected)}</div>
+        <div class="plant-art detail-art" aria-hidden="true">
+            {#if selected.image}
+              <img src={selected.image} alt="" loading="lazy" class:photo={selected.image.startsWith('/api/')}
+                onerror={(event) => { event.currentTarget.setAttribute('hidden', ''); }} />
+            {/if}
+            <span>{plantSymbol(selected)}</span>
+          </div>
         <dl class="facts detail-facts">
           <div><dt>Standort</dt><dd>{selected.sunlight || 'Keine Angabe'}</dd></div>
           <div><dt>Bewässerung</dt><dd>{selected.watering || 'Keine Angabe'}</dd></div>
@@ -483,39 +596,7 @@
         <SeasonTable season={selected} />
       </section>
 
-      <form class="panel appointment-panel" onsubmit={addEntry}>
-        <h2>{editing ? 'Termin bearbeiten' : 'Termin planen'}</h2>
-        <div class="appointment-fields">
-          <label>Tätigkeit
-            <select bind:value={activity}>
-              {#each activities as item}<option value={item}>{item}</option>{/each}
-              {#if editing?.activity === 'Aussaat' || editing?.activity === 'Pflanzung'}
-                <option value={editing.activity}>{editing.activity} (bisherige Tätigkeit)</option>
-              {/if}
-            </select>
-          </label>
-          <label>Datum <input type="date" bind:value={date} required /></label>
-          <div class="entry-actions appointment-actions">
-            <button class="primary" type="submit" disabled={!calendarReady || calendarBusy}>{editing ? 'Änderungen speichern' : 'Zum Kalender hinzufügen'}</button>
-            {#if editing}
-              <button type="button" class="secondary" onclick={() => navigate('calendar')}>Abbrechen</button>
-            {/if}
-          </div>
-        </div>
-        {#if suggestedWindow?.label === activity}
-          <p class="notice">Ungefähres Zeitfenster für {activity}: {formatWindow(suggestedWindow.from, suggestedWindow.to)}.</p>
-        {/if}
-        {#if detailWindows.length}
-          <div class="phase-guidance">
-            <h3>Danach ungefähr</h3>
-            <ul>
-              {#each detailWindows as window}
-                <li>{window.label}: {formatWindow(window.from, window.to)}</li>
-              {/each}
-            </ul>
-          </div>
-        {/if}
-      </form>
+      {@render appointmentForm()}
 
       {#if selected.plantingNote || selected.region || selected.dataNote}
         <div class="notice detail-note">
@@ -533,14 +614,99 @@
           <button class="secondary" onclick={showCalculator}>Ertrag für {selected.name || 'diese Pflanze'} berechnen</button>
         </section>
       {/if}
+    {:else if view === 'sowing'}
+      <header>
+        <h1 bind:this={heading} tabindex="-1">Saatkalender</h1>
+        <p>Jede Zeile zeigt einen möglichen Saisonablauf. Klicke auf einen Farbbalken, um einen Termin zu planen.</p>
+      </header>
+      <div class="filters sowing-filters">
+        <label>Pflanze suchen<input type="search" placeholder="z. B. Tomate" bind:value={sowingSearch} /></label>
+        <label>Kategorie
+          <select bind:value={sowingCategory}>
+            <option value="">Alle Kategorien</option>
+            {#each plantCategories as item}<option value={item}>{item}</option>{/each}
+          </select>
+        </label>
+        <label>Monat
+          <select bind:value={sowingMonth}>
+            <option value={0}>Ganzes Jahr</option>
+            {#each months as m}<option value={m}>{monthLabels[m - 1]}</option>{/each}
+          </select>
+        </label>
+        <label>Sortieren nach
+          <select bind:value={byCategory}>
+            <option value={false}>Name A–Z</option>
+            <option value={true}>Kategorie, dann Name</option>
+          </select>
+        </label>
+      </div>
+      <p class="catalog-count" role="status">{sowingRows.length} von {data.plants.length} Pflanzen</p>
+      <div class="phase-key">
+        {#each phases as phase}
+          <span data-phase={phase.field}>{phase.label}</span>
+        {/each}
+      </div>
+      {#if sowingRows.length}
+        <div class="sowing-scroll">
+          <table class="sowing-table" aria-label="Saisonzeiten aller Pflanzen">
+            <thead><tr>
+              <th scope="col">Pflanze</th>
+              {#each months as m}
+                <th scope="col" class:highlight={m === sowingMonth}>{monthLabels[m - 1]}</th>
+              {/each}
+            </tr></thead>
+            <tbody>
+              {#each sowingRows as plant (plant._id)}
+                {@const segments = seasonSegments(plant)}
+                <tr>
+                  <th scope="row" class="seed-name">
+                    <button onclick={() => planFromTable(plant)}>
+                      <span class="seed-thumb" aria-hidden="true">
+                        {#if plant.image}
+                          <img src={plant.image} alt="" loading="lazy" onerror={(e) => e.currentTarget.setAttribute('hidden','')} />
+                        {/if}
+                        <span>{plantSymbol(plant)}</span>
+                      </span>
+                      <span>{plant.name}<small>{plant.category}</small></span>
+                    </button>
+                  </th>
+                  {#if segments.length}
+                    <td colspan="12">
+                      <div class="month-track">
+                        {#if sowingMonth}
+                          <span class="highlight" style:grid-column={sowingMonth + ' / span 1'}></span>
+                        {/if}
+                        {#each segments as { phase, start, end }}
+                          {@const label = monthLabels[start - 1] + (start === end ? '' : '–' + monthLabels[end - 1])}
+                          {@const description = phase.label + ' · ' + label}
+                          <button data-phase={phase.field} style:grid-column={start + ' / ' + (end + 1)}
+                            class:rounded-start={!segments.some(other => other.end === start - 1)}
+                            class:rounded-end={!segments.some(other => other.start === end + 1)}
+                            aria-label={plant.name + ' · ' + description} title={description}
+                            onclick={() => planFromTable(plant, phase.label)}></button>
+                        {/each}
+                      </div>
+                    </td>
+                  {:else}
+                    <td colspan="12" class="missing-season">Noch keine Saisonmonate</td>
+                  {/if}
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {:else}
+        <p class="panel">Keine passenden Pflanzen gefunden. Versuche einen anderen Filter.</p>
+      {/if}
     {:else if view === 'calendar'}
       <header class="calendar-heading">
         <div>
-          <h1 bind:this={heading} tabindex="-1">Dein Saatkalender</h1>
+          <h1 bind:this={heading} tabindex="-1">Mein Kalender</h1>
           <p>Plane Vorzucht, Direktsaat, Auspflanzen und Ernte. Deine Termine werden für dieses Browserprofil gespeichert.</p>
         </div>
-        <button class="primary" onclick={() => navigate('plants')}>Pflanze auswählen</button>
+        <button class="primary" onclick={() => navigate('sowing')}>Pflanze auswählen</button>
       </header>
+      {#if planning && selected}{@render appointmentForm()}{/if}
       {#if !calendarReady && !calendarBusy}
         <p class="notice">Der Kalender ist nicht verbunden. <button class="secondary" onclick={loadCalendar}>Erneut laden</button></p>
       {/if}
@@ -770,7 +936,11 @@
               disabled={!estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Zur Ertragsplanung hinzufügen</button>
             <details class="harvest-assumptions">
               <summary>Wie wird der Ertrag geschätzt?</summary>
+              {#if typeof selected?.yieldSource === 'object'}
+                <p>Die Rechnung verwendet die beim Anlegen gespeicherten Angaben von {formatYield(selected.yieldSource)} pro Pflanze und Saison und {selected.yieldSource.areaPerPlant} m² pro Pflanze.</p>
+              {:else}
               <p>Für die Flächenschätzung nimmt Saatklar einen typischen Pflanzabstand an. Bei Kübeln kannst du nach Anzahl Pflanzen rechnen. Für Obstgehölze gelten die Richtwerte für etablierte, tragende Pflanzen.</p>
+              {/if}
             </details>
           </section>
         </div>

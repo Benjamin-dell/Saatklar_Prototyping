@@ -329,3 +329,61 @@
     .garden-illustration { width: 3.5rem; font-size: 1.9rem; position: absolute; top: .8rem; right: .8rem; }
     .garden-stats .panel { padding: .65rem .5rem; }
   }
+
+.plant-art { position: relative; overflow: hidden; }
+.plant-art img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.plant-art img.photo { object-fit: cover; }
+.detail-art img.photo { object-fit: contain; }
+.plant-art img:not([hidden]) + span { display: none; }
+
+.sowing-filters label { flex: 1 1 10rem; min-width: 0; }
+.sowing-scroll { max-height: 70vh; overflow: auto; border: 1px solid var(--line); border-radius: .9rem; background: white; }
+.sowing-table {
+  --name-width: 13rem;
+  width: 100%;
+  min-width: calc(var(--name-width) + 37rem);
+  table-layout: fixed;
+  border-spacing: 0 3px;
+  font-size: .875rem;
+}
+.sowing-table th { text-align: left; background: white; }
+.sowing-table thead th { position: sticky; top: 0; z-index: 2; padding: .75rem 0; text-align: center; background: var(--soft); color: var(--green); }
+.sowing-table :is(.seed-name, thead th:first-child) { position: sticky; left: 0; width: var(--name-width); z-index: 1; }
+.sowing-table thead th:first-child { z-index: 3; text-align: left; padding-left: .5rem; }
+.sowing-table .seed-name button { display: flex; align-items: center; gap: .6rem; text-align: left; padding: .35rem; width: 100%; overflow-wrap: anywhere; }
+.sowing-table .seed-name button:hover { background: var(--soft); }
+.sowing-table small { display: block; font-weight: 400; color: var(--muted); }
+.sowing-table td { position: relative; height: 2rem; background: #edf1eb; border-radius: .2rem; }
+.sowing-table .highlight { background: #d6e6d1; }
+[data-phase="sowingIndoorMonths"] { --phase-color: #cc2866; }
+[data-phase="directSowMonths"] { --phase-color: #3784b7; }
+[data-phase="plantingMonths"] { --phase-color: #408458; }
+[data-phase="harvestMonths"] { --phase-color: #df922e; }
+.phase-key { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-bottom: 1rem; font-size: .9rem; }
+.phase-key span { display: flex; align-items: center; gap: .45rem; }
+.phase-key span::before { content: ""; width: 1.5rem; height: .65rem; border-radius: 1rem; background: var(--phase-color); }
+.sowing-table td { padding: 0; }
+.month-track {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  min-height: 3.2rem;
+  background: linear-gradient(to right, white 1px, transparent 1px) 0 0 / calc(100% / 12) 100%;
+}
+.month-track .highlight { position: absolute; inset: 0; }
+.month-track button { grid-row: 1; position: relative; min-width: 0; padding: 0; border: 0; border-radius: 0; display: grid; align-items: center; }
+.month-track button::before { content: ""; height: min(1.4rem, 78%); background: var(--phase-color); }
+.month-track .rounded-start::before { border-top-left-radius: .4rem; border-bottom-left-radius: .4rem; }
+.month-track .rounded-end::before { border-top-right-radius: .4rem; border-bottom-right-radius: .4rem; }
+.month-track button:hover::before, .month-track button:focus-visible::before { filter: brightness(.75); }
+.sowing-table .missing-season { color: var(--muted); padding-left: .75rem; }
+.seed-thumb { flex: none; display: grid; place-items: center; background: var(--cream); border-radius: .6rem; width: 3rem; height: 3rem; overflow: hidden; }
+.seed-thumb img { width: 3rem; height: 3rem; object-fit: cover; }
+.seed-thumb img:not([hidden]) + span { display: none; }
+@media (max-width: 600px) {
+  .sowing-table { --name-width: 7.6rem; font-size: .78rem; }
+  .sowing-table .seed-name button { flex-direction: column; align-items: start; gap: .1rem; }
+  .sowing-table .seed-name button > span { max-width: 100%; }
+  .seed-thumb, .seed-thumb img { width: 2rem; height: 2rem; }
+}

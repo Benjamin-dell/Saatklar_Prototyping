@@ -68,10 +68,18 @@ export function hasYieldProfile(slug: unknown): slug is string {
   return typeof slug === 'string' && Object.hasOwn(profiles, slug);
 }
 
-export function estimateYield(slug: string, unit: 'area' | 'plant', quantity: number): YieldRange | undefined {
-  if (!hasYieldProfile(slug) || !Number.isFinite(quantity) || quantity <= 0 ||
+export function isYieldProfile(value: unknown): value is YieldProfile {
+  if (!value || typeof value !== 'object') return false;
+  const { lowKg, highKg, areaPerPlant } = value as Partial<YieldProfile>;
+  return typeof lowKg === 'number' && Number.isFinite(lowKg) && lowKg >= 0 &&
+    typeof highKg === 'number' && Number.isFinite(highKg) && highKg > 0 && highKg >= lowKg &&
+    typeof areaPerPlant === 'number' && Number.isFinite(areaPerPlant) && areaPerPlant > 0;
+}
+
+export function estimateYield(source: string | YieldProfile, unit: 'area' | 'plant', quantity: number): YieldRange | undefined {
+  const profile = typeof source === 'string' ? (hasYieldProfile(source) ? profiles[source] : undefined) : source;
+  if (!isYieldProfile(profile) || !Number.isFinite(quantity) || quantity <= 0 ||
     (unit === 'plant' && !Number.isInteger(quantity))) return undefined;
-  const profile = profiles[slug];
   const factor = unit === 'area' ? quantity / profile.areaPerPlant : quantity;
   const highKg = profile.highKg * factor;
   return Number.isFinite(highKg) ? { lowKg: profile.lowKg * factor, highKg } : undefined;

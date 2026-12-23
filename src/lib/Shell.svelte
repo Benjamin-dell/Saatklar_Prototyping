@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  type Section = 'home' | 'plants' | 'calendar' | 'calculator';
+  type Section = 'home' | 'plants' | 'sowing' | 'calendar' | 'calculator';
   let { active, onNavigate, children }: {
     active: Section;
     onNavigate?: (section: Section) => void;
@@ -9,7 +9,8 @@
   const sections = [
     { id: 'home', label: 'Übersicht' },
     { id: 'plants', label: 'Pflanzen' },
-    { id: 'calendar', label: 'Kalender' },
+    { id: 'sowing', label: 'Saatkalender' },
+    { id: 'calendar', label: 'Mein Kalender' },
     { id: 'calculator', label: 'Ertragsrechner' }
   ] as const;
 

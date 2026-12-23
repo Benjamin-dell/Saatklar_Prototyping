@@ -1,5 +1,5 @@
 import { plants } from '../lib/server/db';
-import { hasYieldProfile } from '#lib/yield-estimates.ts';
+import { hasYieldProfile, isYieldProfile } from '#lib/yield-estimates.ts';
 import { plantCategory } from '#lib/plant-categories.ts';
 import { canDeleteCustomPlant, plantOwnerCookie } from '#lib/server/custom-plants.ts';
 import type { PageServerLoad } from './$types';
@@ -10,6 +10,14 @@ function catalogName(name: string) {
 }
 
 const slugByName = new Map(catalog.map(({ name, slug }) => [catalogName(name), slug]));
+
+const slugs = new Set(slugByName.values());
+
+function plantImage({ imageId, slug, name }: { imageId?: string; slug?: string; name?: string }) {
+  if (imageId) return '/api/plant-images/' + encodeURIComponent(imageId);
+  const key = slug && slugs.has(slug) ? slug : name && slugByName.get(catalogName(name));
+  return key ? '/plants/' + key + '.svg' : undefined;
+}
 
 function yieldSlug(slug: unknown, name: unknown) {
   if (hasYieldProfile(slug)) return slug;
@@ -25,15 +33,16 @@ function months(value: unknown): number[] | undefined {
 
 export const load: PageServerLoad = async ({ cookies }) => {
   const owner = cookies.get(plantOwnerCookie);
-  const documents = await plants.find().toArray();
+  const documents = await plants.find({}, { projection: { photo: 0 } }).toArray();
 
   return {
     plants: documents.map((plant) => ({
       _id: plant._id.toString(),
       name: plant.name,
-      yieldSlug: yieldSlug(plant.slug, plant.name),
+      yieldSource: isYieldProfile(plant.yieldProfile) ? plant.yieldProfile : yieldSlug(plant.slug, plant.name),
       category: plantCategory(plant.category, yieldSlug(plant.slug, plant.name)),
       canDelete: canDeleteCustomPlant(String(plant._id), plant.slug, plant.createdBy, owner),
+      image: plantImage({ imageId: plant.imageId, slug: plant.slug, name: plant.name }),
       emoji: typeof plant.emoji === 'string' ? plant.emoji : undefined,
       sunlight: plant.sunlight,
       watering: plant.watering,
