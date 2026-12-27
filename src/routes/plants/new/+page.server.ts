@@ -1,8 +1,9 @@
+import { digest } from '#lib/server/account.ts';
 import { isYieldProfile } from '#lib/yield-estimates.ts';
 import jpeg from 'jpeg-js';
 import { fail, redirect } from '@sveltejs/kit';
 import { MongoServerError } from 'mongodb';
-import { customPlants as plants, plantOwnerCookie, plantOwnerPattern } from '#lib/server/custom-plants.ts';
+import { customPlants as plants, plantOwnerCookie, plantOwner, visiblePlants } from '#lib/server/custom-plants.ts';
 import { plantCategories } from '#lib/plant-categories.ts';
 import { phases } from '#lib/calendar.ts';
 import type { Actions } from './$types';
@@ -11,7 +12,7 @@ import type { Actions } from './$types';
 const nameKey = (name: string) => name.trim().replace(/\s+/g, ' ').normalize('NFKC').toLocaleLowerCase('de-CH');
 
 export const actions: Actions = {
-  default: async ({ request, cookies, url }) => {
+  default: async ({ locals, request, cookies, url }) => {
     const form = await request.formData();
     const field = (key: string) => String(form.get(key) ?? '').trim();
     const fields = {
@@ -23,6 +24,9 @@ export const actions: Actions = {
     const season = Object.fromEntries(phases.map(({ field }) =>
       [field, [...new Set(form.getAll(field).map(Number))].sort((a, b) => a - b)]));
     const invalid = (message: string, status = 400) => fail(status, { message, fields, season });
+    if (field('accountName') !== (locals.account?.name ?? '')) {
+      return invalid('Die Anmeldung hat sich geändert. Bitte lade die Seite neu.', 409);
+    }
     if (!fields.name || fields.name.length > 100 || !plantCategories.some((category) => category === fields.category) ||
       !fields.sunlight || fields.sunlight.length > 100 || !fields.watering || fields.watering.length > 100 ||
       !fields.care || fields.care.length > 1500 || !['yes', 'no'].includes(fields.balcony)) {
@@ -68,17 +72,16 @@ export const actions: Actions = {
     }
 
     const key = nameKey(fields.name);
-    const currentOwner = cookies.get(plantOwnerCookie);
-    const owner = currentOwner && plantOwnerPattern.test(currentOwner) ? currentOwner : crypto.randomUUID();
+    const owner = plantOwner(locals, cookies) ?? crypto.randomUUID();
     try {
-      const existing = await plants.find({}, { projection: { name: 1 } }).toArray();
+      const existing = await plants.find(visiblePlants(owner), { projection: { name: 1 } }).toArray();
       if (existing.some(({ name }) => typeof name === 'string' && nameKey(name) === key)) {
         return invalid('Eine Pflanze mit diesem Namen ist bereits vorhanden.', 409);
       }
       const plant = {
         ...(yieldProfile ? { yieldProfile } : {}),
         ...(photo ? { photo, imageId: crypto.randomUUID() } : {}),
-        _id: 'custom:' + key, createdBy: owner, name: fields.name, category: fields.category, emoji,
+        _id: 'custom:' + digest(JSON.stringify([owner, key])), createdBy: owner, name: fields.name, category: fields.category, emoji,
         sunlight: fields.sunlight, watering: fields.watering, care: fields.care, ...season,
         balcony: { suitable, ...(liters === undefined ? {} : { minimumContainerLiters: liters }) }
       };
@@ -90,7 +93,7 @@ export const actions: Actions = {
       return invalid('Die Pflanze konnte nicht gespeichert werden. Bitte versuche es erneut.', 503);
     }
 
-    cookies.set(plantOwnerCookie, owner, {
+    if (!locals.account) cookies.set(plantOwnerCookie, owner, {
       path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 365
     });
     redirect(303, '/?view=plants&added=1');

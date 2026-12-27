@@ -6,7 +6,7 @@
   import { phases, months, monthLabels } from '#lib/calendar.ts';
   import type { PageProps } from './$types';
 
-  let { form }: PageProps = $props();
+  let { form, data }: PageProps = $props();
   let emoji = $state(untrack(() => form?.fields?.emoji ?? '🌱'));
   let balcony = $state(untrack(() => form?.fields?.balcony ?? ''));
   const fields = $state(untrack(() => ({
@@ -79,13 +79,14 @@
   <header>
     <a class="back" href="/?view=plants">Zur Pflanzenbibliothek</a>
     <h1>Pflanze hinzufügen</h1>
-    <p>Ergänze den Katalog um eine Pflanze. Wähle die Monate, die für deinen Anbau ungefähr passen.</p>
+    <p>{data.username ? 'Diese Pflanze und ihr Bild sind nur in deinem Konto sichtbar.' : 'Deine Pflanze und ihr Bild sind nur in diesem Gastbrowser sichtbar. Erstelle ein Konto, um sie auf anderen Geräten zu nutzen.'}</p>
   </header>
   {#if form?.message}<p class="notice form-error" role="alert">{form.message}</p>{/if}
   <form method="POST" enctype="multipart/form-data" use:enhance={({ formData, cancel }) => {
     if (processing) return cancel();
     if (photo) formData.set('photo', photo, 'pflanze.jpg');
   }} class="panel plant-form">
+    <input type="hidden" name="accountName" value={data.username ?? ''} />
     <div class="form-grid">
       <label>Name <input name="name" bind:value={fields.name} required maxlength="100" /></label>
       <label>Kategorie
@@ -100,7 +101,7 @@
     <label>Pflanzenbild (optional)
       <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" bind:this={picker}
         disabled={processing} onchange={preparePhoto} />
-      <small>JPG, PNG oder WebP bis 12 MB. Das Bild ist für alle sichtbar. Verwende nur eigene oder freigegebene Bilder.</small>
+      <small>JPG, PNG oder WebP bis 12 MB. Verwende nur eigene oder freigegebene Bilder.</small>
     </label>
     {#if imageError}<p role="alert">{imageError}</p>{/if}
     {#if preview}

@@ -4,10 +4,12 @@
 
 Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem Terminal öffnen. Der Server verwendet die bestehende private MongoDB-Konfiguration.
 
-- **Pflanzen → Pflanze hinzufügen** öffnet das Formular. Die Suche lässt sich mit Gemüse, Kräutern, Obst, Beeren und Früchten kombinieren. Neu angelegte Pflanzen kannst du im selben Browserprofil in ihren Details löschen. Ältere selbst hinzugefügte Pflanzen ohne Browserzuordnung lassen sich ebenfalls löschen. Importierte Pflanzen sind geschützt. Bestehende Kalendertermine bleiben dabei erhalten.
+- **Pflanzenbibliothek → Pflanze hinzufügen** öffnet das Formular. Die Suche lässt sich mit Gemüse, Kräutern, Obst, Beeren und Früchten kombinieren. Neu angelegte Pflanzen kannst du als Gast im selben Browserprofil oder nach der Registrierung über dein Konto löschen. «Nur eigene Pflanzen» zeigt deine privaten Einträge. Ältere Pflanzen ohne Besitzerzuordnung bleiben ausgeblendet. Importierte Pflanzen sind geschützt. Bestehende Kalendertermine bleiben dabei erhalten.
 - **Pflanzendetails → Saisonablauf** zeigt ungefähre Monatsfenster. Darunter eine Tätigkeit und ein konkretes Datum für den Saatkalender wählen.
-- **Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Einzelne Termine lassen sich bearbeiten. Über das rote × in der Pflanzenübersicht des Kalenders entfernst du sämtliche Termine dieser Pflanze aus deinem Kalender. Die Kalenderauswahl enthält nur eingeplante Pflanzen. Markiere Termine als erledigt oder öffne sie wieder. Saatklar zeigt die nächsten Schritte aus den Saisonfenstern und die konkreten Daten bereits gebuchter Folgetermine. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
-- Pflanzen liegen in `SaatklarDB.plants`, die Termine in `SaatklarDB.calendarEntries`. Ein Browser-Cookie ordnet den Kalender diesem Browserprofil zu. Derzeit gibt es keine Anmeldung oder Synchronisierung zwischen Browserprofilen.
+- **Mein Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Einzelne Termine lassen sich bearbeiten. Über das rote × in der Pflanzenübersicht des Kalenders entfernst du sämtliche Termine dieser Pflanze aus deinem Kalender. Die Kalenderauswahl enthält nur eingeplante Pflanzen. Markiere Termine als erledigt oder öffne sie wieder. Saatklar zeigt die nächsten Schritte aus den Saisonfenstern und die konkreten Daten bereits gebuchter Folgetermine. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
+- Pflanzen liegen in `SaatklarDB.plants`, die Termine in `SaatklarDB.calendarEntries`. Die Ertragsplanung liegt in `SaatklarDB.yieldPlans`.
+- **Anmelden → Neues Konto erstellen** findest du auf jeder Seite unten links. Wähle einen Benutzernamen und ein Passwort mit mindestens zwölf Zeichen. Bei der Registrierung werden Gasttermine, Ertragsplanung und die Verwaltung deiner Pflanzen aus diesem Browser übernommen. Eigene Pflanzen und Fotos sind privat. Die 100 Katalogpflanzen sind für alle verfügbar. Beim Anmelden in ein bestehendes Konto bleiben die Gastdaten getrennt.
+- **Abmelden** erreichst du über deinen Benutzernamen. Nach 30 Tagen endet die Sitzung. Melde dich auch Monate später mit denselben Zugangsdaten an, um deine gespeicherten Daten wieder aufzurufen. Eine Passwortwiederherstellung ist derzeit nicht verfügbar.
 
 ## Projektübersicht & Zugänge
 
@@ -18,7 +20,7 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 | GitHub-Repository | [Saatklar_Prototyping](https://github.com/Benjamin-dell/Saatklar_Prototyping) |
 | Aktuelle App | [Saatklar auf Netlify](https://saatklar.netlify.app) |
 | Getestete Version | |
-| Testzugänge | Nicht erforderlich für den aktuellen Prototyp |
+| Testzugänge | Gastzugang oder selbst erstelltes Testkonto |
 | Figma / Referenz-Mockup | [Saatklar in Figma](https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=3-55&t=rugLDNkTIpfgkwZH-1) |
 | Weitere Artefakte [Optional] | Ideenfindung, Proto-Personas, Crazy-8s-Skizzen, User Journey Map und Happy Path. Siehe Kapitel 3. |
 
@@ -43,6 +45,10 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
 5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
 6. [KI-Deklaration](#6-ki-deklaration)
+    1. [KI-Tools](#61-ki-tools)
+    2. [Vorgehen mit KI](#62-vorgehen-mit-ki)
+    3. [Reflexion](#63-reflexion)
+    4. [Arbeitsprotokoll und Prompts](#64-arbeitsprotokoll-und-prompts)
 7. [Anhang [Optional]](#7-anhang-optional)
 
 > **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
@@ -63,7 +69,7 @@ Kurz beschreiben, welches Problem adressiert wird und welches Ergebnis angestreb
 Beschreibt die Lösungsidee.
 - **Kernfunktionalität:** Pflanzen in einer Bibliothek mit 100 importierten Datensätzen suchen und nach Kategorie filtern, Pflanzendetails ansehen und eigene Pflanzen ergänzen. Im Kalender konkrete Termine planen, bearbeiten und als erledigt markieren. Der Kalender zeigt die nächsten passenden Schritte aus den Saisonfenstern. Der Ertragsrechner schätzt den Ertrag nach Fläche oder Pflanzenanzahl und summiert mehrere Einträge.
 - **Annahmen [Optional]:** Aus der Ideenfindung: Einsteiger:innen profitieren von gebündelten Informationen und einer klaren Abfolge der Arbeitsschritte. Eine Ertragsspanne ist für die Planung voraussichtlich verständlicher als eine einzelne präzise Zahl. Beide Annahmen bleiben in einer Nutzerevaluation zu prüfen.
-- **Abgrenzung [Optional]:** Der aktuelle Prototyp arbeitet mit Richtwerten für das Schweizer Mittelland. Konten, geräteübergreifende Kalendersynchronisierung, Push-Erinnerungen und eine wetterabhängige Terminberechnung sind nicht umgesetzt.
+- **Abgrenzung [Optional]:** Der aktuelle Prototyp arbeitet mit Richtwerten für das Schweizer Mittelland. Push-Erinnerungen und eine wetterabhängige Terminberechnung sind nicht umgesetzt.
 
 ## 3. Vorgehen & Artefakte
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
@@ -86,7 +92,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 #### 3.4.1. Entwurf (Design)
 Beschreibt die Gestaltung und Interaktion.
 > **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
-- **Informationsarchitektur:** Die Hauptnavigation führt zu «Übersicht», «Pflanzen», «Kalender» und «Ertragsrechner». In der Pflanzenbibliothek öffnen Nutzende die Details oder das Formular für eine eigene Pflanze. In den Details sehen sie Saisonfenster und können direkt einen Termin planen.
+- **Informationsarchitektur:** Die Hauptnavigation führt zu «Übersicht», «Saatkalender», «Pflanzenbibliothek», «Mein Kalender» und «Ertragsrechner». In der Pflanzenbibliothek öffnen Nutzende die Details oder das Formular für eine eigene Pflanze. In den Details sehen sie Saisonfenster und können direkt einen Termin planen.
 - **Webseitenübersicht:** Die [Draw.io-Datei](docs/Saatklar-Webseitenuebersicht.drawio) zeigt die Hauptnavigation und die Inhalte der Ansichten. Auf dem zweiten Blatt sind konkrete Nutzungsmöglichkeiten für Pflanzenbibliothek, Saatkalender und Ertragsrechner dokumentiert.
 - **User Interface Design:** «Mein Garten» zeigt Kennzahlen und offene Aufgaben. Die Bibliothek verwendet Suchfeld, Kategoriefilter und Karten mit Pflanzen-Emojis. In den Details stehen Standort, Bewässerung, Balkon-Eignung und Pflege über dem Saisonraster. Der Kalender zeigt alle geplanten Pflanzen mit Status und nächstem Schritt. Der Ertragsrechner stellt Eingaben und Schätzung nebeneinander. Auf kleinen Bildschirmen stehen die Bereiche untereinander.
 - **Designentscheidungen:** Die grüne Farbwelt, klare Karten und die gemeinsame Navigation sind an das Figma-Mockup angelehnt. Saisonfenster werden als Monatsbalken gezeigt. Konkrete Termine und der Status «Offen» oder «Erledigt» erscheinen separat. Der Ertragsrechner zeigt eine Spanne, um die Schätzung verständlich zu machen.
@@ -97,9 +103,9 @@ Fasst die technische Realisierung zusammen.
 - **Tooling:** Visual Studio Code, Git und GitHub. Für technische Prüfungen wurden `svelte-check`, der Vite-Build und isolierte Browsertests mit Testdaten eingesetzt. Der KI-Einsatz ist in Kapitel 6 beschrieben.
 - **Vorgehen bei der Implementierung:** Zuerst entstanden Pflanzenübersicht und MongoDB-Katalog, danach Pflanzendetails, Kalender und Ertragsrechner. Der Kalender wurde von Browser-Speicherung auf MongoDB erweitert. Anschliessend kamen Pflanzenformular, Phasenstatus und die Übersicht der eingeplanten Pflanzen hinzu. Technische Browserprüfungen deckten unter anderem Suche, Terminplanung und Ertragsschätzung ab.
 - **Struktur & Komponenten:** Die Hauptansichten liegen in [`src/routes/+page.svelte`](src/routes/+page.svelte). [`Shell.svelte`](src/lib/Shell.svelte) bündelt die Navigation, [`SeasonTable.svelte`](src/lib/SeasonTable.svelte) das Monatsraster. Das Formular zum Hinzufügen liegt unter [`src/routes/plants/new`](src/routes/plants/new). Die Phasen- und Ertragslogik liegen in [`calendar.ts`](src/lib/calendar.ts) und [`yield-estimates.ts`](src/lib/yield-estimates.ts).
-- **Daten & Schnittstellen:** Der Server liest die Pflanzen aus `SaatklarDB.plants`. Die [Kalender-API](src/routes/api/calendar/+server.ts) speichert Termine und ihren Status in `SaatklarDB.calendarEntries`. Ein Browser-Cookie ordnet die Termine einem Browserprofil zu. Der MongoDB-Zugang wird serverseitig aus der lokalen Umgebung gelesen. Der Importdatensatz und seine Dokumentation liegen unter [`data/plants`](data/plants).
+- **Daten & Schnittstellen:** Der Server liest die Pflanzen aus `SaatklarDB.plants`. Die [Kalender-API](src/routes/api/calendar/+server.ts) speichert Termine und ihren Status in `SaatklarDB.calendarEntries`. Gastdaten sind über Cookies dem Browserprofil zugeordnet. Bei angemeldeten Personen ermittelt der Server das Konto über die Sitzung. Der MongoDB-Zugang wird serverseitig aus der lokalen Umgebung gelesen. Der Importdatensatz und seine Dokumentation liegen unter [`data/plants`](data/plants).
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Besondere Entscheidungen:** Die App ist direkt nutzbar. Der Kalender ist an das Browserprofil gebunden. Alte Browsertermine können ausdrücklich übernommen werden. Eigene Pflanzen lassen sich aus dem Katalog entfernen. Importierte Pflanzen sind gegen Löschen geschützt. Ertragsrichtwerte sind für den importierten Katalog hinterlegt.
+- **Besondere Entscheidungen:** Die App ist direkt nutzbar. Mit einem Konto ist der Kalender geräteübergreifend verfügbar. Alte Browsertermine können ausdrücklich übernommen werden. Eigene Pflanzen lassen sich aus dem Katalog entfernen. Importierte Pflanzen sind gegen Löschen geschützt. Ertragsrichtwerte sind für den importierten Katalog hinterlegt.
 
 ### 3.5 Validate
 
@@ -154,23 +160,29 @@ Beispiele:
 - **Commit-Praxis:** Die Entwicklung wird mit Git versioniert.
 
 ## 6. KI-Deklaration
-Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
-> **Hinweis:** Dokumentiert den KI-Einsatz im gesamten Projekt, einschliesslich der Implementierung und eines allfälligen Einsatzes von KI-Agenten (Agentic Coding). Beschreibt die tatsächlich praktizierte Arbeitsweise. Falls keine KI eingesetzt wurde, gebt dies ausdrücklich an; die Unterkapitel 6.1–6.3 können dann entfallen.
+**Stand 27. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: ChatGPT (GPT-6.1 laut PDFs) für Ideenfindung und Projektunterlagen. OpenAI Codex für die Arbeit am SvelteKit-Projekt und das Ergänzen dieser README.
-- **Zweck & Umfang**: ChatGPT unterstützte die Ausarbeitung der Ideenfindung und der Projektdokumente. Codex half beim Prüfen des bestehenden Codes, bei der Umsetzung und Überarbeitung der Pflanzen-, Kalender- und Rechnerfunktionen sowie bei technischen Prüfungen.
-- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte die Änderungen. Gemäss KI-Hinweis der Projektdokumentation prüfte er die dort festgehaltenen Inhalte und Entscheidungen.
+- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Die frühere Deklaration nennt für ChatGPT «GPT-6.1 laut PDFs». Die genaue Modellversion liess sich bei der Aufarbeitung nicht unabhängig bestätigen.
+- **Zweck & Umfang:** Codex analysierte und änderte den SvelteKit-Code, ergänzte Datenbankzugriffe, Pflanzenformular, Kalender und Ertragsrechner und erstellte 100 SVG-Illustrationen programmatisch. Codex führte technische Prüfungen durch, verglich den Projektstand mit den Bewertungskriterien und formulierte Teile der README einschliesslich dieser Deklaration und des Arbeitsprotokolls.
+- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** Änderungen wurden in einzelnen Schritten beauftragt. Codex prüfte den vorhandenen Stand, änderte die betroffenen Dateien und berichtete über Resultate und offene Punkte. Rückmeldungen führten beispielsweise zur vereinfachten Kalenderübersicht und zur Anpassung der Pflanzendetails an die Mango-Vorlage.
-- **Prompt-Vorgehen & Kontext:** Als Kontext dienten das bestehende Projekt, PDF-Unterlagen, Figma, ein Konzeptvideo und Screenshots. Die Aufträge beschrieben konkrete Abläufe und Grenzen, etwa den Schutz der MongoDB-Zugangsdaten und der importierten Pflanzen.
-- **Konfiguration & Werkzeuge:** Codex arbeitete im geöffneten lokalen Projekt mit lesendem Zugriff auf die bereitgestellten Unterlagen, Terminal für Typprüfung und Build sowie isolierten Browserprofilen für technische Tests.
-- **Prüfung & Überarbeitung:** Typprüfung, Build und ausgewählte Browserabläufe wurden technisch geprüft. Der Code für die Ertragsschätzung wurde für beide Eingabearten mit den 100 importierten Pflanzen getestet. Die Richtwerte bleiben als Planungsannahmen gekennzeichnet und ihre Quellen stehen in [`QUELLEN.md`](data/plants/QUELLEN.md).
+- **Arbeitsablauf & Aufgabenverteilung:** Benjamin beschrieb gewünschte Funktionen und gab Rückmeldungen zu Zwischenständen. Codex untersuchte die betroffenen Dateien, implementierte Änderungen direkt im Projekt und prüfte ausgewählte Abläufe. Beim Saatkalender führten mehrere Rückmeldungen zur Vereinfachung der Zeitachse.
+- **Prompt-Vorgehen & Kontext:** Die Aufträge beschrieben konkrete Nutzungssituationen, etwa eine eigene Pflanze mit Bild anzulegen und ihren Ertrag später zu berechnen. Als Kontext dienten das bestehende Repository, PDF-Unterlagen und gemäss früherer Deklaration Figma, ein Konzeptvideo und Screenshots. Das Arbeitsprotokoll kennzeichnet wörtliche Auszüge und sinngemässe Zusammenfassungen.
+- **Konfiguration & Werkzeuge:** Codex arbeitete im lokalen Projekt mit Dateizugriff, Terminal und Git-Historie. Für die technischen Browserprüfungen im Dezember steuerte Codex Chrome über Playwright in einem separaten Testprofil. Die temporären Testskripte und Bildschirmaufnahmen sind im geprüften Git-Stand nicht enthalten.
+- **Prüfung & Überarbeitung:** Codex führte `npm run check`, `npm run build` und ausgewählte Browserabläufe aus. Ein Test zeigte, dass die Bildauswahl zuvor ausgefüllte Felder leerte. Nach einer Korrektur der Feldbindungen gelang der Speichervorgang. Die Berechnung für vier Pflanzen und für 1 m² lieferte bei identischen Annahmen jeweils 2–4,8 kg. Weitere Beispiele und Grenzen stehen im Arbeitsprotokoll.
 
 ### 6.3 Reflexion
-KI-Unterstützung half, Ideen, Designreferenzen und konkrete Änderungswünsche zügig in einen testbaren Prototyp zu überführen. Bei Ertragswerten und Saisonhinweisen bleibt fachliche Prüfung wichtig. Technische Tests sichern die Programmlogik und ausgewählte Abläufe ab. Ob die Oberfläche für die Zielgruppe verständlich ist, lässt sich durch eine Nutzerevaluation prüfen.
+
+Der Saatkalender zeigt, wie eine technisch vollständige Darstellung die Orientierung erschweren kann. Bei mehreren Tätigkeiten pro Monat wechselten die Farben so häufig, dass die einzelnen Phasen schwer zu verfolgen waren. Auf Benjamins Rückmeldung hin zeigt die Übersicht einen möglichen Ablauf. Wer eine alternative Aussaatzeit sucht, findet die vollständigen Zeitfenster in den Pflanzendetails.
+
+Der Fehler beim Bild-Upload wurde erst beim Ausfüllen des Formulars in Chrome sichtbar. Für vergleichbare Änderungen ist es deshalb sinnvoll, auch die Kombination mehrerer Eingaben und den Zustand nach dem Neuladen zu prüfen. Die Rechentests belegen die Umrechnung der hinterlegten Werte. Die [Ertragsannahmen](data/plants/QUELLEN.md) erfordern weiterhin eine fachliche Prüfung. Wie verständlich die Oberfläche für Gartenanfängerinnen und Gartenanfänger ist, bleibt durch eine Nutzerevaluation zu klären.
+
+### 6.4 Arbeitsprotokoll und Prompts
+
+Das [KI-Arbeitsprotokoll](docs/KI/KI-Arbeitsprotokoll.md) enthält die Chronologie der Entwicklung, Originalprompts, Entscheidungen, Fehlerkorrekturen und Testergebnisse. Weitere KI-gestützte Arbeiten werden dort dokumentiert.
 
 ## 7. Anhang [Optional]
 
@@ -180,4 +192,3 @@ Beispiele:
 - **Quellen:** Pflanzendaten und Ertragsannahmen siehe [`QUELLEN.md`](data/plants/QUELLEN.md). Die Quellen der frühen Konzeptrecherche sind in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» aufgeführt.
 - **Testskript & Materialien:**
 - **Rohdaten/Auswertung:**
-

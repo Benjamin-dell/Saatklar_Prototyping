@@ -387,3 +387,53 @@
   .sowing-table .seed-name button > span { max-width: 100%; }
   .seed-thumb, .seed-thumb img { width: 2rem; height: 2rem; }
 }
+
+.shell aside { padding-bottom: 5rem; }
+@media (max-width: 760px) {
+  .shell aside { padding-bottom: .6rem; }
+}
+
+/* Navigationsziele behalten den Fokus für Screenreader. */
+main :is(h1,h2)[tabindex="-1"]:focus { outline: none; }
+.garden-illustration { padding: .4rem; }
+.garden-content .panel { min-width: 0; padding: 1.25rem; }
+.garden-content .tasks { grid-row: span 2; }
+.suggestions button:not(.secondary), .task-info { display: flex; gap: .8rem; align-items: center; overflow-wrap: anywhere; }
+.suggestions button:not(.secondary) { width: 100%; text-align: left; padding: .5rem 0; border-top: 1px solid var(--line); border-radius: 0; }
+.suggestions button:not(.secondary):hover { background: var(--cream); }
+.suggestions button > span:last-child { margin-left: auto; font-size: 1.3rem; }
+.suggestions small { display: block; color: var(--muted); font-weight: 400; }
+.suggestions .secondary, .day-add { margin-top: .75rem; }
+.calendar-layout, .plan-choice, .calendar-filter { margin-bottom: 1rem; }
+.calendar-filter { max-width: 21rem; }
+.calendar-overview summary { color: var(--green); font-weight: 700; cursor: pointer; }
+.calendar-overview[open] summary { margin-bottom: 1rem; }
+.calendar-layout .panel { min-width: 0; overflow-wrap: anywhere; }
+.calendar-layout .phase-key { font-size: .8rem; margin: .75rem 0 0; }
+.calendar-layout .phase-key span::before { width: .6rem; height: .6rem; }
+.calendar-layout .entry-actions button, .tasks .entry-actions button { font-size: .88rem; padding: .45rem .65rem; }
+.calendar-day { color: var(--ink); font-weight: 500; min-height: 2.85rem; }
+.calendar-day:hover { background: var(--soft); }
+.calendar-day.current-day { color: var(--green); background: var(--soft); font-weight: 750; }
+.calendar-day[aria-pressed=true] { background: var(--green); color: white; }
+.date-dots { display: flex; gap: 2px; position: absolute; bottom: .27rem; }
+.date-dots i { width: .42rem; height: .42rem; background: var(--phase-color); border-radius: 50%; box-shadow: 0 0 0 1px white; }
+@media (max-width: 560px) {
+  .garden-stats dt { font-size: .79rem; }
+  .calendar-layout .panel { padding: .85rem; }
+  .garden-actions button { width: 100%; }
+  .garden-hero .today { padding-right: 3rem; }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    min-height: 0;
+    height: calc(100dvh - 4.25rem - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .shell main { padding-bottom: 1rem; }
+  .shell .account-trigger { bottom: calc(.7rem + env(safe-area-inset-bottom)); }
+}
+.own-filter { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+.own-filter input { min-height: 0; width: 1rem; height: 1rem; accent-color: var(--green); }

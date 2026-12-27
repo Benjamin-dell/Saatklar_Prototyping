@@ -1,7 +1,9 @@
+import { plans } from '#lib/server/yield-plan.ts';
+import { calendarCookie } from '#lib/server/account.ts';
 import { plants } from '../lib/server/db';
 import { hasYieldProfile, isYieldProfile } from '#lib/yield-estimates.ts';
 import { plantCategory } from '#lib/plant-categories.ts';
-import { canDeleteCustomPlant, plantOwnerCookie } from '#lib/server/custom-plants.ts';
+import { plantOwner, visiblePlants, plantOwnerPattern } from '#lib/server/custom-plants.ts';
 import type { PageServerLoad } from './$types';
 import catalog from '../../data/plants/Saatklar_Pflanzen_100.json';
 
@@ -31,17 +33,20 @@ function months(value: unknown): number[] | undefined {
   ))].sort((a, b) => a - b);
 }
 
-export const load: PageServerLoad = async ({ cookies }) => {
-  const owner = cookies.get(plantOwnerCookie);
-  const documents = await plants.find({}, { projection: { photo: 0 } }).toArray();
+export const load: PageServerLoad = async ({ locals, cookies }) => {
+  const owner = plantOwner(locals, cookies);
+  const guest = cookies.get(calendarCookie);
+  const planOwner = locals.account?.owner ?? (guest && plantOwnerPattern.test(guest) ? guest : undefined);
+  const documents = await plants.find(visiblePlants(owner), { projection: { photo: 0 } }).toArray();
 
   return {
+    yieldLines: planOwner ? (await plans.findOne({ _id: planOwner }))?.lines ?? [] : [],
     plants: documents.map((plant) => ({
       _id: plant._id.toString(),
       name: plant.name,
       yieldSource: isYieldProfile(plant.yieldProfile) ? plant.yieldProfile : yieldSlug(plant.slug, plant.name),
       category: plantCategory(plant.category, yieldSlug(plant.slug, plant.name)),
-      canDelete: canDeleteCustomPlant(String(plant._id), plant.slug, plant.createdBy, owner),
+      canDelete: !!owner && plant.createdBy === owner && !plant.slug && String(plant._id).startsWith('custom:'),
       image: plantImage({ imageId: plant.imageId, slug: plant.slug, name: plant.name }),
       emoji: typeof plant.emoji === 'string' ? plant.emoji : undefined,
       sunlight: plant.sunlight,

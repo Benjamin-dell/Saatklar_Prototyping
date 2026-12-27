@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Account from './Account.svelte';
   import type { Snippet } from 'svelte';
   type Section = 'home' | 'plants' | 'sowing' | 'calendar' | 'calculator';
   let { active, onNavigate, children }: {
@@ -8,8 +9,8 @@
   } = $props();
   const sections = [
     { id: 'home', label: 'Übersicht' },
-    { id: 'plants', label: 'Pflanzen' },
     { id: 'sowing', label: 'Saatkalender' },
+    { id: 'plants', label: 'Pflanzenbibliothek' },
     { id: 'calendar', label: 'Mein Kalender' },
     { id: 'calculator', label: 'Ertragsrechner' }
   ] as const;
@@ -30,6 +31,7 @@
           aria-current={id === active ? 'page' : undefined} onclick={(event) => follow(event, id)}>{label}</a>
       {/each}
     </nav>
+    <Account />
   </aside>
   <main>{@render children()}</main>
 </div>

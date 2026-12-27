@@ -1,10 +1,11 @@
+import { plantOwner, visiblePlants } from '#lib/server/custom-plants.ts';
 import { MongoServerError, ObjectId } from 'mongodb';
 import { json } from '@sveltejs/kit';
 import { db } from '#lib/server/db.ts';
 import { validAppointment, type Appointment } from '#lib/calendar.ts';
 import type { RequestHandler } from './$types';
 
-const cookie = 'saatklar_calendar';
+import { calendarCookie as cookie } from '#lib/server/account.ts';
 const catalog = db.collection<{ _id: ObjectId | string }>('plants');
 const calendars = db.collection<Appointment & { _id: string; owner: string; completed?: boolean }>('calendarEntries');
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -27,12 +28,12 @@ function response(data: object, status = 200) {
   return json(data, { status, headers: { 'cache-control': 'no-store' } });
 }
 
-export const GET: RequestHandler = async ({ cookies, url }) => {
+export const GET: RequestHandler = async ({ locals, cookies, url }) => {
   const existing = cookies.get(cookie);
-  const owner = existing && uuidPattern.test(existing) ? existing : crypto.randomUUID();
+  const owner = locals.account?.owner ?? (existing && uuidPattern.test(existing) ? existing : crypto.randomUUID());
   try {
     const result = await entries(owner);
-    if (existing !== owner) {
+    if (!locals.account && existing !== owner) {
       cookies.set(cookie, owner, { path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 365 });
     }
     return response({ entries: result });
@@ -41,15 +42,20 @@ export const GET: RequestHandler = async ({ cookies, url }) => {
   }
 };
 
-export const POST: RequestHandler = async ({ cookies, request, url }) => {
-  const owner = cookies.get(cookie);
-  if (!owner || !uuidPattern.test(owner) || request.headers.get('origin') !== url.origin) {
+export const POST: RequestHandler = async ({ locals, cookies, request, url }) => {
+  const owner = locals.account?.owner ?? cookies.get(cookie);
+  if (!owner || (!locals.account && !uuidPattern.test(owner)) || request.headers.get('origin') !== url.origin) {
     return response({ message: 'Der Kalender ist noch nicht verbunden. Lade die Seite neu.' }, 403);
   }
 
   try {
+    const visibility = visiblePlants(plantOwner(locals, cookies));
     const body = await request.json();
     if (!body || typeof body !== 'object') return response({ message: 'Ungültige Kalenderanfrage.' }, 400);
+
+    if ((body.username ?? null) !== (locals.account?.name ?? null)) {
+      return response({ message: 'Die Anmeldung hat sich geändert. Bitte lade die Seite neu.' }, 409);
+    }
 
     if (body.action === 'remove' && typeof body.id === 'string') {
       const result = await calendars.deleteOne({ _id: body.id, owner });
@@ -63,7 +69,7 @@ export const POST: RequestHandler = async ({ cookies, request, url }) => {
     } else if (body.action === 'save' && validAppointment(body.entry)) {
       const { plantId, date, activity } = body.entry;
       const plant = await catalog.findOne(
-        { _id: ObjectId.isValid(plantId) ? new ObjectId(plantId) : plantId },
+        { ...visibility, _id: ObjectId.isValid(plantId) ? new ObjectId(plantId) : plantId },
         { projection: { _id: 1 } }
       );
       if (!plant) return response({ message: 'Diese Pflanze ist im Katalog nicht mehr vorhanden.' }, 404);
@@ -77,6 +83,11 @@ export const POST: RequestHandler = async ({ cookies, request, url }) => {
     } else if (body.action === 'import' && Array.isArray(body.entries) &&
       body.entries.length > 0 && body.entries.length <= 10000 && body.entries.every(validAppointment)) {
       const appointments: Appointment[] = body.entries;
+      const allowed = new Set((await catalog.find(visibility, { projection: { _id: 1 } }).toArray())
+        .map(plant => String(plant._id)));
+      if (appointments.some(entry => !allowed.has(entry.plantId))) {
+        return response({ message: 'Ein Termin gehört zu einer nicht verfügbaren Pflanze. Der Import wurde abgebrochen.' }, 400);
+      }
       await ensureIndex();
       const unique = new Map(appointments.map(({ plantId, date, activity }) =>
         [JSON.stringify([plantId, date, activity]), { plantId, date, activity }]));
