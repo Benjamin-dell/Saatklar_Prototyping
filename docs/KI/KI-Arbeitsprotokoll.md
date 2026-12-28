@@ -4,7 +4,7 @@
 
 Die Einträge bilden den jeweiligen Entwicklungsstand ab. Für die aktuelle Bedienung siehe [Kapitel 7](../../README.md#7-anhang-optional). Die [Prompt-Sammlung](prompts/README.md) ist ein Archiv von Vorschlägen.
 
-Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die zitierten Prompts sind wörtliche Auszüge aus Benjamins Nachrichten, einschliesslich der ursprünglichen Schreibweise.
+Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die Zitate behalten die ursprüngliche Schreibweise. Für den Auszug aus dem externen Dokumentationspaket in Abschnitt 6.4.11 ist die persönliche Urheberschaft nicht belegt.
 
 ## 6.4.1 Konzept und Projektunterlagen
 
@@ -142,7 +142,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 
 ## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
 
-**Werkzeug.** Claude. Benjamin erhielt die Ergebnisse als ZIP-Datei.
+**Werkzeug.** Claude. Benjamin erhielt den Anforderungsabgleich und die Dokumentationsentwürfe als extern erstelltes ZIP-Paket. Der folgende Auftrag stammt aus diesem Paket.
 
 **Auftrag, auszugsweise im Original**
 
@@ -233,3 +233,11 @@ Codex verbreiterte auf Benjamins Wunsch das Formular für eigene Pflanzen, ordne
 ### 28. Dezember 2026 · Prüfung vor der Veröffentlichung
 
 Auf Benjamins Auftrag zur Fehlersuche, Dokumentation und Veröffentlichung korrigierte Codex die Vorauswahl der Tätigkeit bei gefilterten Kalenderterminen, den Rückweg, Meldungen beim Ansichtswechsel und die serverseitige Prüfung ganzer Pflanzenzahlen. Der erweiterte Chrome-Test prüft auch das Bearbeiten, Abschliessen, Wiederöffnen und Löschen eines Termins. Bei 40 Radieschen erwartete der erste Test Gramm. Die App zeigt denselben Wert in Kilogramm. Codex korrigierte die Erwartung und den Leitfaden der Folgerunde. Die historischen Antworten blieben erhalten. Der wiederholte Lauf mit temporärer MongoDB war erfolgreich.
+
+### 28. Dezember 2026 · Abgleich mit dem Bewertungsraster
+
+Benjamin bat um die Überprüfung der Pflichtfelder und nachvollziehbare Belege zu allen Kriterien. Codex verglich die README mit der bereitgestellten Vorlage, ergänzte die [Bewertungsnachweise](../Bewertungsnachweise.md), prüfte die Codestellen am Stand 0817cd1 und führte die 15 Fachtests erneut aus. Für Kapitel 4.2.2 und 4.2.3 wurden Ausschnitte aus den Testdateien und aus der Konsolenausgabe zusammen in Chrome dargestellt und aufgenommen. Die Zahlen stammen aus diesem Lauf. Die Bilder sind für die Dokumentation zusammengestellte Auszüge. Für den historischen Commit ergab die Abfrage der öffentlichen GitHub-Status- und Deploymentdaten keinen eigenen Link zur damaligen App.
+
+### 28. Dezember 2026 · Review-Stand zugänglich machen
+
+Nach der Suche nach dem damaligen Link beauftragte Benjamin Codex mit der Bereitstellung des Teststands. Codex erstellte aus Git eine [statische Rekonstruktion](../Pruefbericht.md#rekonstruktion-des-review-stands) mit eigenem Browser-Speicheradapter. Die Ergänzungen betreffen Archivhinweis, Navigation, Speicherung, Build und technischen Browserlauf. Die Aufnahmen in `docs/evaluation/version-2026-11-30` blieben unverändert. Das Archiv ist keine weitere Evaluation.

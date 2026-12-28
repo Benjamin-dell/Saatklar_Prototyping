@@ -4,6 +4,11 @@
 
 ## Vor dem Hochladen
 
+[Prüfwege für alle neun Kriterien](Bewertungsnachweise.md)
+
+- [x] [Rekonstruktion des Review-Stands](https://saatklar.netlify.app/review-717a0247/) in der Projektübersicht und in Kapitel 3.5 mit Commit und technischen Abweichungen verlinkt.
+- [ ] KI-Deklaration, Herkunft zugelieferter Materialien und Quellen mit der tatsächlich geleisteten Arbeit abgleichen.
+
 - [ ] Die endgültige Version einschliesslich README, Bildern, Artefakten und Tests auf GitHub bereitstellen. Keine Zugangsdaten oder lokale Umgebungsdateien veröffentlichen.
 - [ ] Die App auf Netlify mit der abgegebenen Version vergleichen. Repository, Figma und App in einem abgemeldeten Browser öffnen. Das Repository war am 28.12.2026 öffentlich. Bei privater Sichtbarkeit benötigen beide Dozierenden Zugriff.
 - [ ] Auf GitHub den endgültigen Branch öffnen und über «Code → Download ZIP» herunterladen. Im entpackten Projekt prüfen, ob README.md im Projektstamm liegt und die verlinkten Bilder und PDFs enthalten sind.
@@ -24,6 +29,14 @@ Vorbereitung für die Aufnahme in einem eigenen Testprofil mit einem Beispielter
 | 4:30–5:00 | Testposition entfernen. Mein Kalender → Meine Pflanzen → Radieschen über × entfernen. Eigene Terrassentomate löschen, Übersicht öffnen. | «Ich räume meine Testdaten auf. Hier entferne ich alle Termine der Radieschen zusammen. In der Bibliothek lösche ich meine eigene Tomate. Zurück auf der Übersicht sehe ich, welche Aufgaben noch anstehen.» |
 
 Der Rundgang zeigt die Bedienung. Code und Entwicklungsgeschichte bleiben ausserhalb des Videos.
+
+## Kontrolle der Aufnahme
+
+- [ ] Beim Wechsel vom Saatkalender in die Details den Rückweg mit erhaltener Auswahl zeigen. In der Bibliothek zusätzlich die Suche und einen Kategoriefilter verwenden.
+- [ ] Im persönlichen Kalender den Filter, einen festen Termin und ein ungefähres Folgefenster zeigen. Das Ergebnis nach Bearbeiten, Abschliessen, Wiederöffnen und Einzellöschung kurz stehen lassen.
+- [ ] Bei der eigenen Pflanze das Foto und die Saisonmonate zeigen. Für ein Rechenbeispiel können 1–2 kg und 0,5 m² pro Pflanze als ausdrücklich fiktive Werte dienen.
+- [ ] Für den Gesamtertrag zwei Positionen hinzufügen und eine wieder entfernen. Die Übernahme der verbleibenden Position nach der Registrierung sichtbar prüfen.
+- [ ] Ton, Lesbarkeit, verdeckte Zugangsdaten und Laufzeit kontrollieren. Bei Bedarf die Klickfolge auf bis zu zehn Minuten verteilen.
 
 ## In Moodle
 

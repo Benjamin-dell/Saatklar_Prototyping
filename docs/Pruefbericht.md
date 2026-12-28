@@ -56,3 +56,17 @@ Nach der Korrektur meldete axe in 13 dargestellten Zuständen mit den Regeln fü
 Der Browserlauf prüft bei 375, 820 und 1440 Pixeln die gleiche Höhe aller fünf Such- und Filterfelder im Saatkalender. Die Prüfung der April-Auswahl nach der Rückkehr aus den Details ist im [Walkthrough](evaluation/Walkthrough.md) beschrieben.
 
 Im Pflanzenformular prüft Chrome die vier Saisonphasen bei 1440 und 1280 Pixeln in einer Reihe, bei 1024 Pixeln in zwei Reihen und bei 375 Pixeln untereinander. Alle 48 Monatsbeschriftungen passen in ihre Felder.
+
+## Rekonstruktion des Review-Stands
+
+Die [Archivfassung](https://saatklar.netlify.app/review-717a0247/) ist eine eigenständige statische Anwendung unter einem eigenen Pfad desselben Netlify-Projekts. Der ursprüngliche öffentliche Deploy vom November ist unbekannt. Die Archivfassung wurde am 28. Dezember 2026 für den Vergleich mit dem Onsite-Review erstellt.
+
+- **Quelle.** Das [Buildskript](../tools/review/build.mjs) liest über Git die damaligen Svelte-Komponenten, CSS, den Katalog sowie die Kalender- und Ertragslogik aus [717a0247](https://github.com/Benjamin-dell/Saatklar_Prototyping/tree/717a0247c9d9bbf80ab3f85d061166aafc902db7). Die Kompilierung nutzt die aktuell installierten Projektwerkzeuge.
+- **Unterschiede.** Navigation und Formularversand sind für den eigenen Pfad angepasst. Ein Archivhinweis wurde ergänzt. Der [lokale Speicheradapter](../tools/review/local.js) verwendet `sessionStorage` für Termine und eigene Pflanzen. Nach einem Neuladen im selben Tab bleiben diese Daten erhalten. Historische Servervalidierung, MongoDB, Gäste-Cookies, Import und damalige Nutzerdaten werden nicht reproduziert. Der Katalog liefert die Startdaten. Das Datum richtet sich nach dem Browser.
+- **Prüfung.** Der [Chrome-Test](../tests/review.cjs) prüft 100 Pflanzen, die Direktsaat im April bei Karotte und Radieschen, den 8-Liter-Hinweis, den ersten Erntemonat Juni, eine Terminbuchung mit Neuladen, beide Ertragswerte und eine eigene Pflanze. Er kontrolliert den Speicher in einem neuen Tab und prüft, dass beim Ablauf nur GET-Anfragen unter dem Archivpfad erfolgen. Das ist eine technische Prüfung.
+
+Zum Wiederholen im Projektstamm mit den optionalen Werkzeugen aus [Wiederholung](#wiederholung) ausführen. Das fertige Archiv liegt in `static/review-717a0247`. Für einen Neubau mit `node tools/review/build.mjs` benötigt man einen Git-Klon mit der November-Historie. Der normale App-Build verwendet direkt die ausgelieferten Dateien.
+
+```sh
+NODE_PATH="$tools_dir/node_modules" node tests/review.cjs https://saatklar.netlify.app
+```
