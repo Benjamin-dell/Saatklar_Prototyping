@@ -4,7 +4,6 @@
   import { page } from '$app/state';
   import { monthRanges, seasonSegments, type PhaseFilter } from '#lib/season.ts';
   import SowingTable from '#lib/SowingTable.svelte';
-  import YieldComparison from '#lib/YieldComparison.svelte';
   import Shell from '#lib/Shell.svelte';
   import SeasonTable from '#lib/SeasonTable.svelte';
   import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
@@ -291,11 +290,12 @@
 
   async function navigate(next: View) {
     if (next !== 'calendar') planning = false;
+    const fromSowing = next === 'detail' && view === 'sowing';
     view = next;
     const url = next === 'home' ? '/' : next === 'detail'
       ? '/?view=detail&plant=' + encodeURIComponent(selectedId)
       : '/?view=' + next;
-    if (page.url.pathname + page.url.search !== url) await goto(url, { state: page.state });
+    if (page.url.pathname + page.url.search !== url) await goto(url, { state: { ...page.state, fromSowing } });
     await tick();
     heading?.focus();
     heading?.closest('.shell')?.scrollTo(0, 0);
@@ -519,7 +519,7 @@
       </form>
 {/snippet}
 
-<Shell active={view === 'detail' ? 'plants' : view}
+<Shell active={view === 'detail' ? (page.state.fromSowing ? 'sowing' : 'plants') : view}
   onNavigate={(section) => section === 'calculator' ? showCalculator() : void navigate(section)}>
     {#if notice}
       <p class="notice" role="status">{notice}</p>
@@ -637,7 +637,11 @@
       <p>Die Pflanze wurde entfernt oder ist in diesem Profil nicht sichtbar.</p>
       <button class="primary" onclick={() => navigate('plants')}>Zur Pflanzenbibliothek</button>
     {:else if view === 'detail' && selected}
-      <button class="back" onclick={() => navigate('plants')}>Zur Pflanzenbibliothek</button>
+      {#if page.state.fromSowing}
+        <button class="back" onclick={() => navigate('sowing')}>Zurück zum Saatkalender</button>
+      {:else}
+        <button class="back" onclick={() => navigate('plants')}>Zur Pflanzenbibliothek</button>
+      {/if}
       <header class="plant-detail-heading">
         <div>
           <span class="tag">{selected.category || 'Pflanze'}</span>
@@ -969,11 +973,8 @@
                 <p>Für diese Pflanze oder Eingabemenge ist keine Schätzung verfügbar.</p>
               {/if}
             </div>
-            {#if estimatedYield && selected?.yieldSource && yieldQuantity}
-              <YieldComparison source={selected.yieldSource} quantity={yieldQuantity} unit={yieldUnit} {formatYield} />
-            {/if}
             <button class="primary add-yield" onclick={addYieldLine}
-              disabled={savingPlan || !calendarReady || !estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Eingabe zur Ertragsplanung hinzufügen</button>
+              disabled={savingPlan || !calendarReady || !estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Zur Planung hinzufügen</button>
             <details class="harvest-assumptions">
               <summary>Wie wird der Ertrag geschätzt?</summary>
               {#if typeof selected?.yieldSource === 'object'}

@@ -29,6 +29,10 @@ async function exercise(browser, base) {
       await document.fonts.ready;
     });
     await wait(200);
+    if (await p.locator('.sowing-filters').count()) {
+      const heights = await p.locator('.sowing-filters input, .sowing-filters select').evaluateAll(fields => fields.map(f => f.offsetHeight));
+      assert.deepEqual(heights, Array(5).fill(heights[0]));
+    }
     if (process.env.AXE) {
       if (!await p.evaluate(() => !!window.axe)) await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       const violations = await p.evaluate(async () => {
@@ -57,10 +61,22 @@ async function exercise(browser, base) {
   const sept = await p.locator('thead th.highlight').boundingBox();
   assert(sept.x > 120 && sept.x + sept.width < 375);
   await filters.nth(1).selectOption({ label: 'Apr' });
+  const checkApril = async () => {
+    await p.waitForURL('**/?view=sowing');
+    await filters.last().waitFor();
+    assert.deepEqual(await filters.locator('option:checked').allTextContents(), ['Gemüse', 'Apr', 'Direktsaat', 'Name A–Z']);
+    assert.deepEqual(await p.locator('.seed-name').allTextContents(), names);
+  };
+  await p.locator('.seed-name').filter({hasText:'Radieschen'}).locator('button').click();
+  assert.match(await p.locator('.harvest-start').innerText(), /Juni/);
+  await shot('17-mobil-ernte', 375, 1290);
+  await button('Zurück zum Saatkalender').click();
+  await checkApril();
   await shot('tablet', 820, 1100);
   await p.locator('.seed-name').filter({hasText:'Radieschen'}).locator('button').click();
   await p.locator('.harvest-start').waitFor();
   await p.goBack();
+  await checkApril();
   await p.locator('button[aria-label^="Radieschen · Direktsaat"]').first().click();
   await p.locator('.appointment-fields').waitFor();
   assert.equal(await p.locator('.appointment-fields select').inputValue(), 'Direktsaat');
@@ -77,8 +93,9 @@ async function exercise(browser, base) {
   await go('?view=plants');
   await open('Radieschen');
   assert.match(await p.locator('.harvest-start').innerText(), /Juni/);
-  await shot('17-mobil-ernte', 375, 1290);
-  await p.locator('.season-scroll').focus();
+  await button('Zur Pflanzenbibliothek').waitFor();
+  await p.setViewportSize({ width: 375, height: 1290 });
+  await p.locator('.season-scroll[tabindex="0"]').focus();
   await p.keyboard.press('ArrowRight');
   await p.waitForFunction(() => document.querySelector('.season-scroll').scrollLeft > 0, null, { timeout: 2000 });
   console.log('OK · Monatsfilter, Planung, Verlauf, Ernte, drei Breiten');
@@ -87,18 +104,17 @@ async function exercise(browser, base) {
   await p.locator('.harvest-inputs select').selectOption({label:'Radieschen'});
   await field('yieldUnit').last().check();
   await p.locator('.harvest-inputs input[type=number]').fill('20');
-  const comparison = await p.locator('.comparison').innerText();
-  assert.match(comparison, /300–700 g/);
-  assert.match(comparison, /600–1.?400 g/);
+  assert.match(await p.locator('.harvest-value').innerText(), /300–700 g/);
+  assert.doesNotMatch(await p.locator('.harvest-estimate').innerText(), /Doppelte Menge|Beetfläche|600–1.?400 g/);
   await shot('06-ertragsrechner', 1440, 900);
-  await shot('18-mobil-vergleich', 375, 1530);
+  await shot('18-mobil-ertrag', 375, 1150);
   await p.locator('.add-yield').click();
   await p.locator('.yield-plan').waitFor();
   await p.reload({waitUntil:'networkidle'});
   assert.equal(await p.locator('.yield-plan li').count(), 1);
   await p.locator('.account-trigger').click();
   await shot('19-gastzugang', 1440, 920);
-  console.log('OK · Radieschenvergleich, eine gespeicherte Position');
+  console.log('OK · Einzelschätzung, eine gespeicherte Position');
 
   await go('plants/new');
   const fill = async (name, value) => field(name).fill(value);

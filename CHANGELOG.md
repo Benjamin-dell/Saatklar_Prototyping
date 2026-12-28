@@ -3,7 +3,8 @@
 ## 28. Dezember 2026
 
 - Monats- und Tätigkeitsfilter kombinieren, von der Jahresansicht direkt zu den Pflanzendetails wechseln und frühesten Erntemonat prüfen ([#1](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/1)).
-- Ertrag und Flächenbedarf vergleichen. Die doppelte Menge beeinflusst die gespeicherte Summe nicht ([#2](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/2)).
+- Suchfeld und Auswahlfelder im Saatkalender sind gleich hoch. Der Rückweg aus den Details erhält die April-Auswahl im laufenden Kalender.
+- Der Ertragsrechner zeigt eine Spanne pro Eingabe. Die automatische Verdopplung und die separate Flächenrechnung aus [#2](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/2) wurden wieder entfernt.
 - Private Pflanzen bearbeiten und Fotos austauschen. Die Kennung für Kalendertermine bleibt beim Umbenennen erhalten ([#3](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/3)).
 - [Prüfbericht](docs/Pruefbericht.md), automatisierte Tests und CI ergänzt ([#4](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/4)).
 - Browserhistorie, Detailadressen, Löschen einzelner Termine und deutsche Fehlerseiten ergänzt.

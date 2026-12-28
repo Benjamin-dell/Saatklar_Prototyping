@@ -25,7 +25,7 @@ Chrome mit Playwright, Datumsbeispiel 12. April 2027, lokale MongoDB 7.0.24 als 
 | [April und Direktsaat](screenshots/04-saatkalender.png) | Karotten und Radieschen gefunden. Der Pflanzenname öffnet die Details, der Balken übernimmt Direktsaat in die Terminplanung. |
 | [375 Pixel](screenshots/16-mobil-aussaat.png), [820 Pixel](screenshots/tablet.png) und 1440 Pixel | Kalender ohne Überbreite der Gesamtseite. September rückt bei schmalem Fenster in den sichtbaren Bereich. Die Zeitleiste bleibt horizontal scrollbar. |
 | [Erntebeginn](screenshots/17-mobil-ernte.png) | Für Radieschen erscheint Juni. Die Tomatendetails bleiben nach Neuladen erhalten. |
-| [Vergleich](screenshots/18-mobil-vergleich.png) | 20 und 40 Radieschen ergeben 300–700 und 600–1’400 g. Nach Hinzufügen und Neuladen ist genau eine Position gespeichert. |
+| [Einzelschätzung](screenshots/18-mobil-ertrag.png) | 20 Radieschen ergeben 300–700 g ohne zusätzliche Vergleichskarte. Nach Hinzufügen und Neuladen ist genau eine Position gespeichert. |
 | [Bearbeiten](screenshots/20-pflanze-bearbeiten.png) | Ein doppelter Name ergibt HTTP 409. Nach Umbenennen bleiben Kennung, Bild und Termin erhalten. Ein Ersatzbild erhält eine neue Bildkennung. Leere Ertragsfelder entfernen das alte Profil. |
 | Zugriff und Konto | Ein zweites Gastprofil erhält beim Aufruf des privaten Formulars und Bilds HTTP 404. Registrierung übernimmt Pflanze, Termin und Ertragsplan. Nach Abmeldung fehlt der Zugriff. Nach erneutem Login sind Termin und Planung wieder sichtbar. Die Kontoschritte laufen über die API. |
 
@@ -51,3 +51,5 @@ Der [GitHub-Workflow](../.github/workflows/quality.yml) führt Katalogprüfung, 
 Der erste Lauf mit axe-core 4.14.1 meldete in der gefilterten Tabelle 29 Schaltflächen, deren zugänglicher Name den sichtbaren Text unvollständig wiedergab. Ausserdem war das horizontal scrollbare Saisonraster auf kleinen Bildschirmen mit der Tastatur nicht erreichbar. Die Schaltflächen verwenden jetzt ihren sichtbaren Namen mit einem Zusatz für Screenreader. Das Saisonraster wird bei Überbreite fokussierbar. Die lokale Ausnahme von der Svelte-Warnung zu tabindex ist direkt am scrollbaren Bereich begründet. Der Browserlauf prüft das Scrollen mit der rechten Pfeiltaste.
 
 Nach der Korrektur meldete axe in zehn dargestellten Zuständen mit den Regeln für WCAG 2.0 und 2.1 A/AA keine automatisiert erkennbaren Verstösse. Die Auswahl umfasst drei Kalenderbreiten, zwei Pflanzendetails, zwei Rechneransichten, Anmeldung, Bearbeitung und die aktualisierte eigene Pflanze. Eine vollständige Konformitätsprüfung oder ein Test mit Screenreader steht aus.
+
+Der Browserlauf prüft bei 375, 820 und 1440 Pixeln die gleiche Höhe aller fünf Such- und Filterfelder im Saatkalender. Die Prüfung der April-Auswahl nach der Rückkehr aus den Details ist im [Walkthrough](evaluation/Walkthrough.md) beschrieben.

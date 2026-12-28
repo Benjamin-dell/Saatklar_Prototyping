@@ -18,6 +18,6 @@ Die Karte ordnet [P1s Aufgaben und Rückmeldungen](SW14-P1.md) und [P2s Aufgaben
 - **I5:** [Folgeschritte](../screenshots/15-folgeschritte.png) zeigen feste Termine und ungefähre Erntefenster. Prüfen, ob die Person beim Tomatenbeispiel Juli als frühesten angezeigten Erntemonat erkennt.
 
 - **I4 und I6:** Die [Details](../screenshots/03-pflanzendetail.png) erklären das Auspflanzen. Der [Anmeldedialog](../screenshots/19-gastzugang.png) beschreibt den Gastzugriff.
-- **I7 und I8:** Der [Vergleich](../screenshots/06-ertragsrechner.png) zeigt zwei Spannen und den Flächenbedarf. Im nächsten Test die Person den Platzbedarf erklären lassen.
+- **I7 und I8:** Der [Rechner](../screenshots/06-ertragsrechner.png) zeigt eine Spanne je Eingabe. Im [Folgetest](Testprotokoll-Vorlage.md) die Menge von 20 auf 40 ändern lassen. Die Umrechnung in den benötigten Platz bleibt offen.
 
-**Konzeptentscheid.** Pflanzenauswahl, Kalender und Ertragsvergleich bleiben verbunden. Der wichtigste Änderungsbedarf liegt beim Übergang von der Monatswahl zur passenden Kultur und zum Erntefenster. Ob die überarbeitete Oberfläche diese Hürden beseitigt, ist noch offen.
+**Konzeptentscheid.** Pflanzenauswahl, Kalender und Ertragsschätzung bleiben verbunden. Der wichtigste Änderungsbedarf liegt beim Übergang von der Monatswahl zur passenden Kultur und zum Erntefenster. Ob die überarbeitete Oberfläche diese Hürden beseitigt, ist noch offen.

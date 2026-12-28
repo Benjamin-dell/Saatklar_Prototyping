@@ -5,7 +5,7 @@ declare global {
 		// interface Error {}
 		interface Locals { account?: { name: string; owner: string } }
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState { fromSowing?: boolean }
 		// interface Platform {}
 	}
 }

@@ -336,6 +336,15 @@
 .detail-art img.photo { object-fit: contain; }
 .plant-art img:not([hidden]) + span { display: none; }
 
+.sowing-filters :is(input, select) { width: 100%; height: 2.7rem; }
+.sowing-filters select {
+  appearance: none;
+  padding-right: 2rem;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23264032' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .6rem center;
+}
+@media (forced-colors: active) {
+  .sowing-filters select { appearance: auto; background-image: none; }
+}
 .sowing-filters label { flex: 1 1 10rem; min-width: 0; }
 .sowing-scroll { max-height: 70vh; overflow: auto; border: 1px solid var(--line); border-radius: .9rem; background: white; }
 .sowing-table {

@@ -136,7 +136,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 
   ![Pflanzendetails](docs/screenshots/03-pflanzendetail.png)
 
-  **Saatkalender.** Die Abbildung zeigt Direktsaat im April für die Kategorie Gemüse. Der Pflanzenname öffnet die Details. Ein Balken startet die Terminplanung für die entsprechende Tätigkeit.
+  **Saatkalender.** Suchfeld und vier gleich hohe Auswahlfelder stehen über der Direktsaat im April für Gemüse. Der Pflanzenname öffnet die Details. Ein Balken startet die Terminplanung für die entsprechende Tätigkeit.
 
   ![Saatkalender](docs/screenshots/04-saatkalender.png)
 
@@ -144,7 +144,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 
   ![Mein Kalender](docs/screenshots/05-mein-kalender.png)
 
-  **Ertragsrechner.** Der Rechner vergleicht die Ernte für 20 und 40 Radieschen und schätzt den Platzbedarf für die eingegebene Menge.
+  **Ertragsrechner.** Für 20 Radieschen zeigt die Ergebniskarte eine saisonale Erntespanne von 300–700 g.
 
   ![Ertragsrechner](docs/screenshots/06-ertragsrechner.png)
 
@@ -167,7 +167,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 - **Technologie-Stack:** SvelteKit 3, Svelte 5, TypeScript, CSS, Vite, npm und der MongoDB-Node.js-Treiber für MongoDB Atlas.
 - **Tooling:** Visual Studio Code, Git und GitHub. Für technische Prüfungen wurden `svelte-check`, der Vite-Build und isolierte Browsertests mit Testdaten eingesetzt. Der KI-Einsatz ist in Kapitel 6 beschrieben.
 - **Vorgehen bei der Implementierung:** Zuerst entstanden Pflanzenübersicht und MongoDB-Katalog, danach Pflanzendetails, Kalender und Ertragsrechner. Der Kalender wurde von Browser-Speicherung auf MongoDB erweitert. Anschliessend kamen Pflanzenformular, Phasenstatus und die Übersicht der eingeplanten Pflanzen hinzu. Technische Browserprüfungen deckten unter anderem Suche, Terminplanung und Ertragsschätzung ab.
-- **Struktur & Komponenten:** Die Hauptansichten liegen in [`src/routes/+page.svelte`](src/routes/+page.svelte). [`Shell.svelte`](src/lib/Shell.svelte) bündelt die Navigation, [`SeasonTable.svelte`](src/lib/SeasonTable.svelte) das Monatsraster. [SowingTable](src/lib/SowingTable.svelte) stellt die Jahresansicht dar, [YieldComparison](src/lib/YieldComparison.svelte) den Mengenvergleich. Das gemeinsame Formular zum Hinzufügen und Bearbeiten liegt unter [`src/routes/plants/new`](src/routes/plants/new). Die Phasen- und Ertragslogik liegen in [`calendar.ts`](src/lib/calendar.ts) und [`yield-estimates.ts`](src/lib/yield-estimates.ts).
+- **Struktur & Komponenten:** Die Hauptansichten liegen in [`src/routes/+page.svelte`](src/routes/+page.svelte). [`Shell.svelte`](src/lib/Shell.svelte) bündelt die Navigation, [`SeasonTable.svelte`](src/lib/SeasonTable.svelte) das Monatsraster. [SowingTable](src/lib/SowingTable.svelte) stellt die Jahresansicht dar. Das gemeinsame Formular zum Hinzufügen und Bearbeiten liegt unter [`src/routes/plants/new`](src/routes/plants/new). Die Phasen- und Ertragslogik liegen in [`calendar.ts`](src/lib/calendar.ts) und [`yield-estimates.ts`](src/lib/yield-estimates.ts).
 - **Daten & Schnittstellen:** Der Server liest die Pflanzen aus `SaatklarDB.plants`. Die [Kalender-API](src/routes/api/calendar/+server.ts) speichert Termine und ihren Status in `SaatklarDB.calendarEntries`. Gastdaten sind über Cookies dem Browserprofil zugeordnet. Bei angemeldeten Personen ermittelt der Server das Konto über die Sitzung. Der MongoDB-Zugang wird serverseitig aus der lokalen Umgebung gelesen. Der Importdatensatz und seine Dokumentation liegen unter [`data/plants`](data/plants).
 
   ```mermaid
@@ -240,10 +240,12 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 |---|---|---|
 | Hoch · A1–A2 | Im April gezielt Gemüse mit Vorzucht oder Direktsaat finden. Davon hängt die gesamte Beetwahl ab. | § 4.1.4 kombiniert den Monat mit Vorzucht oder Direktsaat. Im nächsten Nutzertest A1 mit dem neuen Filter wiederholen. |
 | Hoch · A3, R1, R2, R5 | Von der Übersicht zum Kalender führen und den ersten Erntemonat beim geplanten Gemüse sichtbar machen. P2 musste einzelne Pflanzen öffnen. | Die Details heben den frühesten Erntemonat hervor. §§ 4.1.4–4.1.6 zeigen Saisonfenster und Folgeschritte. Prüfen, ob der erste Erntemonat ohne Umweg auffindbar ist. Mit P1 klären, welche Daten hervorgehoben werden sollen. |
-| Mittel · A4–A5, Abschluss P1 | Anhand einer Beispielkultur zeigen, wie viele Pflanzen auf die verfügbare Fläche passen. | § 4.1.1 rechnet Fläche und Anzahl ineinander um. Als nächsten Schritt das Verständnis der Umrechnung prüfen. |
-| Mittel · A4–A5 | Ausgangsfläche und zweite Schätzung nebeneinander zeigen. So lässt sich die Verdopplung überprüfen. | § 4.1.1 zeigt die einfache und doppelte Menge gemeinsam. Die Einzelwerte wurden mit Beispieldaten geprüft. |
+| Mittel · A4–A5 | P1 wünschte Beispiele zum Flächenbedarf. | Die Fläche kann direkt eingegeben werden. Eine Umrechnung in Stückzahlen bleibt offen. |
+| Mittel · A4–A5 | Die Wirkung einer Mengenänderung verstehen. | Der vereinfachte Rechner zeigt jeweils eine Spanne. Im Folgetest die Menge manuell ändern lassen. |
 | Mittel · R3–R4 | Gast- und Kontospeicherung erklären und «Auspflanzen» mit «vorgezogene Pflanze ins Freie setzen» erläutern. Beide Begriffe beeinflussen die Planung. | Der Anmeldedialog erklärt den Gastzugriff, die Pflanzendetails erläutern das Auspflanzen. Verständlichkeit von Hinweisen und Begriffen erneut prüfen. |
 | Niedrig · R6 | Bilder zur Wiedererkennung einsetzen. Für eine konkrete Aufgabe ist keine Blockade durch fehlende Bilder belegt. | § 4.1.3 und die Bibliothek zeigen Fotos bzw. Illustrationen. Den gewünschten Einsatzort mit P1 klären. |
+
+Der [kognitive Walkthrough](docs/evaluation/Walkthrough.md) ergänzt das Review durch eine KI-gestützte Prüfung der fünf Aufgaben. Das [Protokoll für Runde 2](docs/evaluation/Testprotokoll-Vorlage.md) enthält Erfolgskriterien und abgestufte Hilfen.
 
 ## 4. Erweiterungen [Optional]
 Übung 11 verlangt einen vollständigen Hauptablauf, eine datenbankgestützte Übersicht und eine Ansicht zur Erfassung oder Bearbeitung. In Saatklar führt dieser Ablauf von der Pflanzenbibliothek über die Terminplanung bis zum abgeschlossenen Termin in «Mein Kalender». SvelteKit-Komponenten, MongoDB, GitHub und Deployment sind Teil der technischen Basis.
@@ -260,14 +262,14 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 #### 4.1.1 Ertragsrechner und Ertragsplanung
 - **Beschreibung & Nutzen:** Der Ertragsrechner schätzt die saisonale Ernte für eine ausgewählte Pflanze. Als Eingabe dienen die Fläche oder die Pflanzenanzahl. Mehrere Schätzungen können zu einer Ertragsplanung mit Gesamtertrag zusammengestellt werden.
 - **Abgrenzung zum Mindestumfang:** Im Saatklar-Konzept ist der Rechner als optionale Ergänzung zum Kernablauf der Pflanzen- und Terminplanung vorgesehen.
-- **Umsetzung:** Richtwerte je Pflanze werden auf die eingegebene Anbaufläche oder Pflanzenanzahl umgerechnet. Bei Flächeneingaben verwendet Saatklar einen angenommenen Platzbedarf. Die Vergleichsansicht rechnet zusätzlich die doppelte Menge aus. Nur die Eingabe wird beim Hinzufügen gespeichert. Die Ertragsplanung summiert die gespeicherten Unter- und Obergrenzen.
-- **Nachweise:** Vergleich in [YieldComparison.svelte](src/lib/YieldComparison.svelte), Platzbedarf und Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md). Relevante Funktionen: `estimateYield`, `savePlan` und `POST` in [`api/yield-plan`](src/routes/api/yield-plan/+server.ts).
+- **Umsetzung:** Richtwerte je Pflanze werden auf die eingegebene Anbaufläche oder Pflanzenanzahl umgerechnet. Bei Flächeneingaben verwendet Saatklar einen angenommenen Platzbedarf. Die Ertragsplanung summiert die gespeicherten Unter- und Obergrenzen.
+- **Nachweise:** Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md). Relevante Funktionen: `estimateYield`, `savePlan` und `POST` in [`api/yield-plan`](src/routes/api/yield-plan/+server.ts).
 
   <img src="docs/screenshots/06-ertragsrechner.png" alt="Ertragsrechner mit Ertragsplanung" width="480">
 
-  Für 20 Radieschen rechnet die App mit 20 × 0,006 m² = 0,12 m². Die Spanne von 300–700 g steigt für 40 Pflanzen auf 600–1’400 g. [Mobile Ansicht](docs/screenshots/18-mobil-vergleich.png).
+  Für 20 Radieschen zeigt der Rechner 300–700 g pro Saison. «Zur Planung hinzufügen» speichert diese Schätzung. [Mobile Ansicht](docs/screenshots/18-mobil-ertrag.png).
 
-- **Bezug zur Evaluation:** Ja, für die zusätzliche Flächenhilfe und den Vergleich (I7–I8). Der Grundrechner bestand bereits beim Review. P1 verglich 20 und 40 Pflanzen und wünschte sich Flächenbeispiele. P2 verglich zwei Flächen, blieb bei der Interpretation unsicher.
+- **Bezug zur Evaluation:** Der Grundrechner bestand beim Review. P1 wünschte Flächenbeispiele, P2 war beim Mengenvergleich unsicher. Die zwischenzeitlich ergänzte Vergleichsansicht wurde zugunsten einer einzelnen Schätzung entfernt. Ob die reduzierte Anzeige verständlicher ist, bleibt im [Folgetest](docs/evaluation/Testprotokoll-Vorlage.md) zu prüfen.
 
 #### 4.1.2 Benutzerkonto mit Übernahme der Gastdaten
 - **Beschreibung & Nutzen:** Gartenplanung läuft über Monate und auf mehreren Geräten. Mit einem Konto bleiben Termine, Ertragsplanung und eigene Pflanzen verfügbar. Die App ist weiterhin ohne Anmeldung nutzbar, damit der Einstieg einfach bleibt.
@@ -301,7 +303,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 
   <img src="docs/screenshots/04-saatkalender.png" alt="Saatkalender als Jahresübersicht" width="480">
 
-  Der markierte April grenzt die Ergebnisse auf 29 Gemüse mit Direktsaat ein. [Ansicht bei 375 Pixeln](docs/screenshots/16-mobil-aussaat.png).
+  Nach dem Öffnen einer Pflanze führt «Zurück zum Saatkalender» zur gefilterten Liste. Der markierte April grenzt die Ergebnisse auf 29 Gemüse mit Direktsaat ein. [Ansicht bei 375 Pixeln](docs/screenshots/16-mobil-aussaat.png).
 
 - **Bezug zur Evaluation:** Ja. Der Filter beantwortet die Frage nach einem bestimmten Aussaatmonat (A1–A2). Ein Klick auf den Namen führt zum [Erntebeginn](docs/screenshots/17-mobil-ernte.png) aus A3.
 
@@ -386,7 +388,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 **Stand 28. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Der [KI-Hinweis auf Seite 6](docs/artefakte/06-happy-path.png) nennt ChatGPT (GPT-6.1) als Unterstützung bei der Ausarbeitung der Konzeptdokumentation und hält die Prüfung durch den Verfasser fest. Claude (Modell Claude Opus 5.6) wurde am 28.12.2026 über einen Studienkollegen für Anforderungsabgleich, Überarbeitung der README, den [Agentenentwurf](docs/KI/Agentenentwurf.md), Prompts und Screenshots eingesetzt.
+- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Der [KI-Hinweis auf Seite 6](docs/artefakte/06-happy-path.png) nennt ChatGPT (GPT-6.1) als Unterstützung bei der Ausarbeitung der Konzeptdokumentation und hält die Prüfung durch den Verfasser fest. Am 28.12.2026 kam Claude für den Anforderungsabgleich, die Überarbeitung der README, den [Agentenentwurf](docs/KI/Agentenentwurf.md), Prompts und Screenshots zum Einsatz.
 - **Zweck & Umfang:** Codex analysierte und änderte den SvelteKit-Code, ergänzte Datenbankzugriffe, Pflanzenformular, Kalender und Ertragsrechner und erstellte 100 SVG-Illustrationen programmatisch. Codex führte technische Prüfungen durch, verglich den Projektstand mit den Bewertungskriterien und formulierte Teile der README einschliesslich dieser Deklaration und des Arbeitsprotokolls.
 - **Eigene Leistung (Abgrenzung):** Benjamin Anderegg erarbeitete die Workflows und die visuelle Gestaltung des Figma-Mockups eigenständig und ohne KI. Er stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
 

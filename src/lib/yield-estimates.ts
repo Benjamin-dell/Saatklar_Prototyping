@@ -81,15 +81,6 @@ function resolveProfile(source: string | YieldProfile) {
   return isYieldProfile(profile) ? profile : undefined;
 }
 
-export function spaceEstimate(source: string | YieldProfile, unit: 'area' | 'plant', quantity: number) {
-  const profile = resolveProfile(source);
-  if (!profile || !estimateYield(profile, unit, quantity)) return;
-  const area = unit === 'area' ? quantity : quantity * profile.areaPerPlant;
-  const count = unit === 'plant' ? quantity : area / profile.areaPerPlant;
-  if (!Number.isFinite(area) || !Number.isFinite(count)) return;
-  return { area, count, perPlant: profile.areaPerPlant };
-}
-
 export function estimateYield(source: string | YieldProfile, unit: 'area' | 'plant', quantity: number): YieldRange | undefined {
   const profile = resolveProfile(source);
   if (!profile || !Number.isFinite(quantity) || quantity <= 0 ||

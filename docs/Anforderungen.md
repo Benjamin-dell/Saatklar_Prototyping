@@ -30,4 +30,4 @@ Die User Stories folgen der in Vorlesung 12 «Weitere Tools und Methoden» bespr
 
 ## Ergänzung zum Flächenbedarf
 
-P1 konnte für 20 und 40 Radieschen die Ertragsspannen angeben, war aber beim Flächenbedarf unsicher ([Abschlussgespräch](evaluation/SW14-P1.md), [I8](evaluation/SW14-Issue-Map.md)). Für eine erneute Prüfung erhält die Person eine feste Beetfläche und soll mithilfe eines Beispiels die mögliche Pflanzenzahl erklären. Diese Aufgabe prüft die Wahl der Eingabemenge getrennt von der Verdopplung des Ertrags.
+P1 konnte für 20 und 40 Radieschen die Ertragsspannen angeben, war aber beim Flächenbedarf unsicher ([Abschlussgespräch](evaluation/SW14-P1.md), [I8](evaluation/SW14-Issue-Map.md)). Der vereinfachte Rechner akzeptiert Fläche oder Anzahl und zeigt die Erntespanne. Der Platzbedarf für eine vorgegebene Pflanzenzahl bleibt eine offene Anforderung. In [Runde 2](evaluation/Testprotokoll-Vorlage.md) wird die Anzahl manuell geändert.

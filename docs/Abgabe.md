@@ -11,15 +11,17 @@
 
 ## Vorschlag für einen fünfminütigen Rundgang
 
-| Zeit | Was in der App zu zeigen ist |
-|---|---|
-| 0:00–0:35 | Als Gast starten und die aktuellen Aufgaben auf «Mein Garten» erklären. |
-| 0:35–1:15 | Im Saatkalender Gemüse, April und Direktsaat wählen. Vorzucht, Direktsaat und Ernte unterscheiden. In der Bibliothek eine Pflanze suchen, Gefäss und Pflege prüfen. |
-| 1:15–2:25 | Termin anlegen, bearbeiten, abschliessen und wieder öffnen. Die Pflanze filtern, Folgeschritt planen und einen Testtermin einzeln löschen. |
-| 2:25–3:10 | Eigene Pflanze mit Foto, Saison und Ertragswerten anlegen, über «Nur eigene Pflanzen» finden und umbenennen. |
-| 3:10–3:55 | Im Rechner Fläche und Pflanzenanzahl zeigen. 20 und 40 Radieschen vergleichen, Position hinzufügen, Gesamtertrag erläutern und Position entfernen. |
-| 3:55–4:30 | Mit einem Testkonto die Gastdaten übernehmen. Abmelden und erneut anmelden. Keine Zugangsdaten im Video zeigen. |
-| 4:30–5:00 | Im Testprofil alle Termine einer Beispielpflanze entfernen, die eigene Testpflanze löschen und zur Übersicht zurückkehren. |
+Vorbereitung für die Aufnahme in einem eigenen Testprofil mit einem Beispieltermin und einem eigenen Pflanzenfoto. Zugangsdaten und Passwortmanager aus dem Bild halten. Die Texte sind Vorschläge für den persönlich gesprochenen Kommentar. Beim Probelauf Zeit für Eingaben und sichtbare Ergebnisse lassen.
+
+| Zeit | Klickfolge | Sprechertext |
+|---|---|---|
+| 0:00–0:30 | Übersicht öffnen, auf die nächste Aufgabe zeigen. | «Ich habe auf meinem Balkon Platz für einen kleinen Kübel. Heute möchte ich entscheiden, was ich im April säen kann und wie viel ich ungefähr ernten werde. Auf der Übersicht sehe ich meine anstehenden Aufgaben. Für die Planung kann ich gleich als Gast loslegen.» |
+| 0:30–1:15 | Saatkalender → Gemüse → Apr → Direktsaat → Radieschen. Zum Saisonablauf scrollen, zurück zum Saatkalender. | «Ich möchte direkt draussen säen. Deshalb wähle ich Direktsaat. Der markierte April zeigt mir passende Kulturen, darunter Karotten und Radieschen. Ich öffne die Radieschen über den Namen. Die App empfiehlt einen Kübel ab acht Litern. Mein Zehn-Liter-Kübel reicht also aus. Die Ernte beginnt frühestens im Juni. Je nach Wetter und Sorte kann es länger dauern. Zurück im Kalender sehe ich wieder meine Auswahl.» |
+| 1:15–2:25 | Radieschen-Balken → Direktsaat am 12.04.2027 → Zum Kalender hinzufügen. In «Mein Kalender» auf den 13. April verschieben, als erledigt markieren und wieder öffnen. Unter «Meine Pflanzen» den Ablauf ansehen, Ernte am 15. Juni planen und diesen Termin einzeln löschen. | «Aus dem Zeitfenster mache ich jetzt einen konkreten Termin. Am zwölften April habe ich doch keine Zeit, also verschiebe ich die Aussaat um einen Tag. Wenn ich fertig bin, hake ich sie ab. Einen versehentlichen Klick kann ich rückgängig machen. Im Ablauf sehe ich, was als Nächstes kommt. Für die Ernte schlage ich mir den fünfzehnten Juni vor. Wenn mir der Termin noch zu unsicher ist, lösche ich ihn wieder. Die Aussaat bleibt im Kalender.» |
+| 2:25–3:10 | Pflanzenbibliothek → Pflanze hinzufügen. Balkontomate, Gemüse, sonnig, regelmässig giessen, Foto, Auspflanzen im Mai und Ernte im Juli eintragen. Speichern → Nur eigene Pflanzen → Details ansehen → Bearbeiten → Terrassentomate. | «Für meine eigene Tomatensorte ergänze ich den Katalog. Das Foto hilft mir, die Pflanze wiederzuerkennen. Hier erfasse ich die Pflege und die Monate für das Auspflanzen und die Ernte. Mit diesem Filter finde ich meine eigenen Einträge. Den Namen kann ich später noch präzisieren.» |
+| 3:10–3:55 | Ertragsrechner → Radieschen → Anbaufläche → 1 m². Auf Anzahl Pflanzen wechseln, 20 eingeben → Zur Planung hinzufügen. | «Bei einem Beet kann ich die Fläche eingeben. Heute kenne ich die Stückzahl und wechsle deshalb die Einheit. Für zwanzig Radieschen schätzt Saatklar zwischen dreihundert und siebenhundert Gramm pro Saison. Die Spanne ist ein Richtwert. Ich übernehme die Schätzung in meine Planung. Wenn ich weitere Kulturen hinzufüge, sehe ich unten den Gesamtertrag.» |
+| 3:55–4:30 | Anmelden → Neues Konto erstellen. Aufnahme bei der Eingabe pausieren. Nach Registrierung den Plan zeigen, abmelden und mit einer Schnittpause wieder anmelden. | «Als Gast ist meine Planung an dieses Browserprofil gebunden. Beim Erstellen eines neuen Kontos werden meine Termine, meine Pflanzen und die Ertragsplanung übernommen. Nach dem erneuten Anmelden sehe ich die Radieschen wieder in meiner Planung.» |
+| 4:30–5:00 | Testposition entfernen. Mein Kalender → Meine Pflanzen → Radieschen über × entfernen. Eigene Terrassentomate löschen, Übersicht öffnen. | «Ich räume meine Testdaten auf. Hier entferne ich alle Termine der Radieschen zusammen. In der Bibliothek lösche ich meine eigene Tomate. Zurück auf der Übersicht sehe ich, welche Aufgaben noch anstehen.» |
 
 Der Rundgang zeigt die Bedienung. Code und Entwicklungsgeschichte bleiben ausserhalb des Videos.
 

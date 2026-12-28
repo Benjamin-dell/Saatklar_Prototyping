@@ -142,7 +142,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 
 ## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
 
-**Werkzeug.** Claude (Modell Claude Opus 5.6), eingesetzt über einen Studienkollegen, der Benjamin die Ergebnisse als ZIP-Datei übergab.
+**Werkzeug.** Claude. Benjamin erhielt die Ergebnisse als ZIP-Datei.
 
 **Auftrag, auszugsweise im Original**
 
@@ -221,3 +221,9 @@ Benjamin ergänzte die fünf Antworten, die Abschlussfragen und den Gesamteindru
 **Prüfung und Korrekturen.** Ein Abgleich von 4’800 Kombinationen erklärte die Grenzen der kompakten Jahresansicht. Der erste mobile Durchgang zeigte ausserhalb des Ausschnitts liegende Monate. Der gewählte Monat wird nun im sichtbaren Bereich positioniert. Die Tastatur- und Labelbefunde von axe wurden korrigiert. Bei der Sichtprüfung fiel zusätzlich der Einheitenwechsel zwischen den Spannen für 20 und 40 Radieschen auf. Der direkte Vergleich verwendet nun für beide Werte Gramm. Die [Prüfungen](../Pruefbericht.md) liefen mit einem lokalen MongoDB Replica Set und eigenen Testbildern auf Basis der vorhandenen Illustrationen. Codex aktualisierte die Bildnachweise, den Übungsabgleich und die Projektdokumentation.
 
 **Grenzen.** Die Messwerte betreffen den Datenabgleich und technische Abläufe. Sie ersetzen keine zweite Nutzerevaluation. Eine solche wurde nicht durchgeführt. Die Note wird durch die Dozierenden festgelegt.
+
+## 28. Dezember 2026 – Rückweg, Filter und Ernteschätzung
+
+Codex prüfte die fünf Aufgaben in einem [Walkthrough](../evaluation/Walkthrough.md) und ergänzte den Rückweg zur gefilterten Liste sowie die Vorlage für eine weitere Evaluation. Benjamin wünschte gleich hohe Filter und eine einfachere Ergebnisanzeige. Codex entfernte die automatische Verdopplung und die Platzbedarfsrechnung aus der Ergebniskarte, passte die Tests an und erneuerte die betroffenen Browseraufnahmen mit isolierten Beispieldaten. Die Ertragsschätzung nach Fläche oder Anzahl und das Speichern einzelner Positionen bleiben erhalten. 15 Fachtests, Typprüfung, Build und Chrome-Lauf mit axe waren erfolgreich.
+
+Codex glich die Issue Map, Anforderungen und das Änderungsprotokoll mit der vereinfachten Ansicht ab und ergänzte die Klickfolge und einen Textvorschlag für die persönliche Videoaufnahme in der [Abgabecheckliste](../Abgabe.md).
