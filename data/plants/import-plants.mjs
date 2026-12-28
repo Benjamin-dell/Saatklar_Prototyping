@@ -31,7 +31,7 @@ try {
   await client.connect();
   const collection = client.db('SaatklarDB').collection('plants');
   const result = await collection.bulkWrite(plants.map((plant) => ({
-    updateOne: { filter: { name: plant.name }, update: { $set: plant }, upsert: true }
+    updateOne: { filter: { name: plant.name, createdBy: { $exists: false } }, update: { $set: plant }, upsert: true }
   })), { ordered: false });
   console.log(`Fertig: ${plants.length} Pflanzen verarbeitet; ${result.upsertedCount} neu angelegt, ${result.modifiedCount} aktualisiert.`);
 } catch {

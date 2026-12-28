@@ -69,7 +69,7 @@
   let calendarReady = $state(false);
   let calendarBusy = $state(false);
   let deletingPlant = $state(false);
-  let notice = $state(untrack(() => page.url.searchParams.has('added') ? 'Die Pflanze wurde hinzugefügt.' : ''));
+  let notice = $state(untrack(() => page.url.searchParams.has('updated') ? 'Änderungen gespeichert.' : page.url.searchParams.has('added') ? 'Die Pflanze wurde hinzugefügt.' : ''));
   let heading = $state<HTMLHeadingElement>();
   let editing = $state<CalendarEntry>();
   let area = $state<number | undefined>(1);
@@ -192,6 +192,7 @@
       void tick().then(() => heading?.focus({ preventScroll: true }));
     }
     if (view === 'calculator' && !selected) selectedId = data.plants[0]?._id ?? '';
+    if (to.url.searchParams.has('updated')) notice = 'Änderungen gespeichert.';
     if (to.url.searchParams.has('added')) notice = 'Die Pflanze wurde hinzugefügt.';
   });
 
@@ -645,7 +646,10 @@
           <h1 bind:this={heading} tabindex="-1">{selected.name || 'Pflanze ohne Namen'}</h1>
         </div>
         {#if selected.canDelete}
-          <button class="primary remove-plant" disabled={deletingPlant} onclick={() => removePlant(selected)}>Pflanze löschen</button>
+          <div class="entry-actions">
+            <a class="secondary button-link" href={'/plants/new?edit=' + encodeURIComponent(selected._id)}>Bearbeiten</a>
+            <button class="primary remove-plant" disabled={deletingPlant} onclick={() => removePlant(selected)}>Pflanze löschen</button>
+          </div>
         {/if}
       </header>
       <div class="detail-overview">

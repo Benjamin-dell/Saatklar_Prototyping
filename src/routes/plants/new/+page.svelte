@@ -7,19 +7,23 @@
   import type { PageProps } from './$types';
 
   let { form, data }: PageProps = $props();
-  let emoji = $state(untrack(() => form?.fields?.emoji ?? '🌱'));
-  let balcony = $state(untrack(() => form?.fields?.balcony ?? ''));
-  const fields = $state(untrack(() => ({
-    name: form?.fields?.name ?? '',
-    category: form?.fields?.category ?? '',
-    sunlight: form?.fields?.sunlight ?? '',
-    watering: form?.fields?.watering ?? '',
-    care: form?.fields?.care ?? '',
-    lowKg: form?.fields?.lowKg ?? '',
-    highKg: form?.fields?.highKg ?? '',
-    areaPerPlant: form?.fields?.areaPerPlant ?? '',
-    liters: form?.fields?.liters ?? ''
-  })));
+  const plant = untrack(() => data.plant);
+  const title = plant ? 'Pflanze bearbeiten' : 'Pflanze hinzufügen';
+  const back = plant ? '/?view=detail&plant=' + encodeURIComponent(plant._id) : '/?view=plants';
+  const initial = untrack(() => form?.fields);
+  let emoji = $state(initial?.emoji ?? plant?.emoji ?? '🌱');
+  let balcony = $state(initial?.balcony ?? (plant ? (plant.balcony?.suitable ? 'yes' : 'no') : ''));
+  const fields = $state({
+    name: initial?.name ?? plant?.name ?? '',
+    category: initial?.category ?? plant?.category ?? '',
+    sunlight: initial?.sunlight ?? plant?.sunlight ?? '',
+    watering: initial?.watering ?? plant?.watering ?? '',
+    care: initial?.care ?? plant?.care ?? '',
+    lowKg: initial?.lowKg ?? plant?.yieldProfile?.lowKg ?? '',
+    highKg: initial?.highKg ?? plant?.yieldProfile?.highKg ?? '',
+    areaPerPlant: initial?.areaPerPlant ?? plant?.yieldProfile?.areaPerPlant ?? '',
+    liters: initial?.liters ?? plant?.balcony?.minimumContainerLiters ?? ''
+  });
   let preview = $state('');
   let photo = $state<Blob>();
   let processing = $state(false);
@@ -73,12 +77,12 @@
   });
 </script>
 
-<svelte:head><title>Pflanze hinzufügen · Saatklar</title></svelte:head>
+<svelte:head><title>{title} · Saatklar</title></svelte:head>
 
 <Shell active="plants">
   <header>
     <a class="back" href="/?view=plants">Zur Pflanzenbibliothek</a>
-    <h1>Pflanze hinzufügen</h1>
+    <h1>{title}</h1>
     <p>{data.username ? 'Diese Pflanze und ihr Bild sind nur in deinem Konto sichtbar.' : 'Deine Pflanze und ihr Bild sind nur in diesem Gastbrowser sichtbar. Erstelle ein Konto, um sie auf anderen Geräten zu nutzen.'}</p>
   </header>
   {#if form?.message}<p class="notice form-error" role="alert">{form.message}</p>{/if}
@@ -104,6 +108,10 @@
       <small>JPG, PNG oder WebP bis 12 MB. Verwende nur eigene oder freigegebene Bilder.</small>
     </label>
     {#if imageError}<p role="alert">{imageError}</p>{/if}
+    {#if plant?.imageId && !preview}
+      <img src={'/api/plant-images/' + plant.imageId} alt="Aktuelles Pflanzenbild" width="120" height="100" style="object-fit: contain" />
+      <small>Ohne neues Foto bleibt das bisherige Bild erhalten.</small>
+    {/if}
     {#if preview}
       <div class="entry-actions">
         <img src={preview} alt="Bildvorschau" width="120" height="100" style="object-fit: contain" />
@@ -127,7 +135,7 @@
           <div class="month-options">
             {#each months as month}
               <label>
-                <input type="checkbox" name={field} value={month} checked={form?.season?.[field]?.includes(month) ?? false} />
+                <input type="checkbox" name={field} value={month} checked={(form?.season?.[field] ?? plant?.[field])?.includes(month) ?? false} />
                 {monthLabels[month - 1]}
               </label>
             {/each}
@@ -166,8 +174,8 @@
       {/if}
     </div>
     <div class="entry-actions">
-      <button type="submit" disabled={processing} class="primary">Pflanze speichern</button>
-      <a class="secondary button-link" href="/?view=plants">Abbrechen</a>
+      <button type="submit" disabled={processing} class="primary">{plant ? 'Änderungen speichern' : 'Pflanze speichern'}</button>
+      <a class="secondary button-link" href={back}>Abbrechen</a>
     </div>
   </form>
 </Shell>

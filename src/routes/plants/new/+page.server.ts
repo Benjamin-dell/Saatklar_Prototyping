@@ -1,15 +1,26 @@
-import { digest } from '#lib/server/account.ts';
 import { isYieldProfile } from '#lib/yield-estimates.ts';
 import jpeg from 'jpeg-js';
-import { fail, redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { MongoServerError } from 'mongodb';
-import { customPlants as plants, plantOwnerCookie, plantOwner, visiblePlants } from '#lib/server/custom-plants.ts';
+import { customPlants as plants, plantOwnerCookie, plantOwner, visiblePlants, editablePlant, ensurePlantNameIndex } from '#lib/server/custom-plants.ts';
 import { plantCategories } from '#lib/plant-categories.ts';
 import { phases } from '#lib/calendar.ts';
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 
 const nameKey = (name: string) => name.trim().replace(/\s+/g, ' ').normalize('NFKC').toLocaleLowerCase('de-CH');
+
+export const load: PageServerLoad = async ({ url, cookies, locals }) => {
+  const id = url.searchParams.get('edit');
+  if (id === null) return { plant: null };
+  const owner = plantOwner(locals, cookies);
+  if (!owner || !id.startsWith('custom:')) error(404, 'Pflanze nicht verfügbar.');
+  const plant = await plants.findOne(editablePlant(id, owner), {
+    projection: { photo: 0, createdBy: 0, nameKey: 0 }
+  }).catch(() => error(503, 'Pflanze momentan nicht verfügbar.'));
+  if (!plant) error(404, 'Pflanze nicht verfügbar.');
+  return { plant };
+};
 
 export const actions: Actions = {
   default: async ({ locals, request, cookies, url }) => {
@@ -71,21 +82,34 @@ export const actions: Actions = {
       }
     }
 
+    const id = url.searchParams.get('edit');
+    if (id !== null && (!id.startsWith('custom:') || !plantOwner(locals, cookies))) {
+      return invalid('Pflanze nicht verfügbar.', 404);
+    }
     const key = nameKey(fields.name);
     const owner = plantOwner(locals, cookies) ?? crypto.randomUUID();
     try {
       const existing = await plants.find(visiblePlants(owner), { projection: { name: 1 } }).toArray();
-      if (existing.some(({ name }) => typeof name === 'string' && nameKey(name) === key)) {
+      if (existing.some(({ name, _id }) => _id !== id && typeof name === 'string' && nameKey(name) === key)) {
         return invalid('Eine Pflanze mit diesem Namen ist bereits vorhanden.', 409);
       }
       const plant = {
         ...(yieldProfile ? { yieldProfile } : {}),
         ...(photo ? { photo, imageId: crypto.randomUUID() } : {}),
-        _id: 'custom:' + digest(JSON.stringify([owner, key])), createdBy: owner, name: fields.name, category: fields.category, emoji,
+        nameKey: key, name: fields.name, category: fields.category, emoji,
         sunlight: fields.sunlight, watering: fields.watering, care: fields.care, ...season,
         balcony: { suitable, ...(liters === undefined ? {} : { minimumContainerLiters: liters }) }
       };
-      await plants.insertOne(plant);
+      await ensurePlantNameIndex();
+      if (id === null) {
+        await plants.insertOne({ ...plant, _id: 'custom:' + crypto.randomUUID(), createdBy: owner });
+      } else {
+        // Keep identity and existing photos unless a replacement is supplied.
+        const result = await plants.updateOne(editablePlant(id, owner), {
+          $set: plant, ...(!yieldProfile ? { $unset: { yieldProfile: '' as const } } : {})
+        });
+        if (!result.matchedCount) return invalid('Pflanze nicht verfügbar.', 404);
+      }
     } catch (error) {
       if (error instanceof MongoServerError && error.code === 11000) {
         return invalid('Eine Pflanze mit diesem Namen ist bereits vorhanden.', 409);
@@ -96,6 +120,6 @@ export const actions: Actions = {
     if (!locals.account) cookies.set(plantOwnerCookie, owner, {
       path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 365
     });
-    redirect(303, '/?view=plants&added=1');
+    redirect(303, id === null ? '/?view=plants&added=1' : '/?view=detail&plant=' + encodeURIComponent(id) + '&updated=1');
   }
 };
