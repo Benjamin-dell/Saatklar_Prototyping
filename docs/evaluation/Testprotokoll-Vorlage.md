@@ -34,4 +34,3 @@ Geschafft: **ja**, **mit Hilfe** oder **nein**. Bei fehlenden Angaben «nicht do
 | | |
 
 ## Gesamteindruck nach dem Test
-

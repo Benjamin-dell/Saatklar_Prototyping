@@ -14,7 +14,10 @@ Die Karte ordnet [P1s Aufgaben und Rückmeldungen](SW14-P1.md) und [P2s Aufgaben
 ## Änderungen und nächste Prüfung
 
 - **I1:** Die [Übersicht](../screenshots/01-uebersicht.png) führt zum Saatkalender. Prüfen, ob Teilnehmende von dort auch ihren persönlichen Plan finden.
-- **I2:** Der [Monatsfilter](../screenshots/04-saatkalender.png) hebt April hervor, erfasst aber auch andere Phasen. Eine Auswahl für Vorzucht und Direktsaat ergänzen. A1 wiederholen und erst danach Hilfestellung für A2 anbieten.
+- **I2:** Der [Monatsfilter](../screenshots/04-saatkalender.png) lässt sich jetzt mit Vorzucht oder Direktsaat kombinieren. A1 wiederholen und erst danach Hilfestellung für A2 anbieten.
 - **I5:** [Folgeschritte](../screenshots/15-folgeschritte.png) zeigen feste Termine und ungefähre Erntefenster. Prüfen, ob die Person beim Tomatenbeispiel Juli als frühesten angezeigten Erntemonat erkennt.
+
+- **I4 und I6:** Die [Details](../screenshots/03-pflanzendetail.png) erklären das Auspflanzen. Der [Anmeldedialog](../screenshots/19-gastzugang.png) beschreibt den Gastzugriff.
+- **I7 und I8:** Der [Vergleich](../screenshots/06-ertragsrechner.png) zeigt zwei Spannen und den Flächenbedarf. Im nächsten Test die Person den Platzbedarf erklären lassen.
 
 **Konzeptentscheid.** Pflanzenauswahl, Kalender und Ertragsvergleich bleiben verbunden. Der wichtigste Änderungsbedarf liegt beim Übergang von der Monatswahl zur passenden Kultur und zum Erntefenster. Ob die überarbeitete Oberfläche diese Hürden beseitigt, ist noch offen.

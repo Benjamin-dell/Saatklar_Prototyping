@@ -211,3 +211,13 @@ Benjamin bestätigte, dass er die Workflows und die visuelle Gestaltung des Figm
 ## 6.4.21 Nachgereichte Antworten zu SW 14
 
 Benjamin ergänzte die fünf Antworten, die Abschlussfragen und den Gesamteindruck von P1 sowie den Gesamteindruck von P2. Codex führte die Angaben anonymisiert zusammen, verglich die Angaben von P1 mit dem Katalog und den Ertragswerten im Commit 717a0247 und ergänzte I8 zum Flächenbedarf. Die Ergänzung gehört zum bestehenden Review. Aus den Antworten wurden keine Bearbeitungszeiten oder selbstständigen Erfolgsquoten abgeleitet.
+
+## 6.4.22 Überarbeitung und Abnahme am 28. Dezember 2026
+
+**Auftrag.** Benjamin bat um Verbesserungen mit Blick auf die Maximalbewertung und autorisierte GitHub-Issues, Commits und die Veröffentlichung auf main. Die folgenden Entscheidungen und Prioritäten stammen aus der technischen Auswertung durch Codex.
+
+**Umsetzung.** Codex erstellte vier Issues, trennte die bisherigen lokalen Änderungen in thematische Commits und bearbeitete anschliessend die offenen Punkte. Die Tätigkeitsfilter greifen auf vollständige Monatslisten zu. Der Ertragsvergleich zeigt Fläche und doppelte Menge, ohne den Vergleichswert mitzuzählen. Eigene Pflanzen lassen sich mit demselben Formular ändern. Neue Kennungen sind unabhängig vom Namen. Bestehende Kennungen bleiben erhalten. Der Import berücksichtigt ausschliesslich Einträge ohne Besitzerkennung.
+
+**Prüfung und Korrekturen.** Ein Abgleich von 4’800 Kombinationen erklärte die Grenzen der kompakten Jahresansicht. Der erste mobile Durchgang zeigte ausserhalb des Ausschnitts liegende Monate. Der gewählte Monat wird nun im sichtbaren Bereich positioniert. Die Tastatur- und Labelbefunde von axe wurden korrigiert. Bei der Sichtprüfung fiel zusätzlich der Einheitenwechsel zwischen den Spannen für 20 und 40 Radieschen auf. Der direkte Vergleich verwendet nun für beide Werte Gramm. Die [Prüfungen](../Pruefbericht.md) liefen mit einem lokalen MongoDB Replica Set und eigenen Testbildern auf Basis der vorhandenen Illustrationen. Codex aktualisierte die Bildnachweise, den Übungsabgleich und die Projektdokumentation.
+
+**Grenzen.** Die Messwerte betreffen den Datenabgleich und technische Abläufe. Sie ersetzen keine zweite Nutzerevaluation. Eine solche wurde nicht durchgeführt. Die Note wird durch die Dozierenden festgelegt.

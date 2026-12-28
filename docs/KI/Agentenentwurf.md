@@ -99,6 +99,5 @@ Die Hauptansichten erzeugen Verlaufseinträge. Pflanzendetails nutzen `?view=det
 
 ## Offene Punkte
 
-- Eigene Pflanzen lassen sich anlegen und löschen. Eine Bearbeitungsfunktion fehlt.
-- Der Monatsfilter im Saatkalender umfasst mehrere Phasen. Die gezielte Suche nach Aussaat bleibt offen.
+- Bei Änderungen an Pflanzenbearbeitung oder Saisonfilter den [Browserlauf](../Pruefbericht.md) wiederholen.
 - Die Wirkung der Überarbeitung aus dem Dezember wurde noch nicht mit Testpersonen überprüft. Siehe [Evaluation](../../README.md#35-validate).

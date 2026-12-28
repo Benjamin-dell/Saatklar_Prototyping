@@ -20,10 +20,10 @@ Die User Stories folgen der in Vorlesung 12 «Weitere Tools und Methoden» bespr
 
 | Bezug | Umsetzung und Beleg | Abnahmekriterium für den nächsten Test |
 |---|---|---|
-| [P2, A1](evaluation/SW14-P2.md) | [Monatsfilter](screenshots/04-saatkalender.png) und [sowingRows](../src/routes/+page.svelte) berücksichtigen alle dargestellten Phasen. | Zwei im April aussäbare Kulturen nennen und je die passende Phase zeigen. Eine reine Erntezeile als Gegenbeispiel vorlegen. |
+| [P2, A1](evaluation/SW14-P2.md) | [Monatsfilter](screenshots/04-saatkalender.png) und [sowingRows](../src/routes/+page.svelte) kombinieren Monat und Tätigkeit. Der Direktsaatfilter berücksichtigt auch alternative Zeitfenster. | Zwei im April aussäbare Kulturen nennen und je die passende Phase zeigen. Eine reine Erntezeile als Gegenbeispiel vorlegen. |
 | P2, A2 | [Details](screenshots/03-pflanzendetail.png) zeigen Gefässbedarf und Standort. | Bei vorgegebenen Kandidaten die Wahl anhand eines Merkmals begründen. Festhalten, ob die Vorgabe nach A1 nötig war. |
 | P2, A3 | [Folgeschritte](screenshots/15-folgeschritte.png) unterscheiden feste Termine von ungefähren Zeitfenstern. | Beim Tomatenbeispiel Juli als frühesten angezeigten Erntemonat erkennen und vom Auspflanztermin im Mai unterscheiden. |
-| P2, A4–A5 | [Rechner](screenshots/06-ertragsrechner.png) und [Test zur Verdopplung](../tests/planning.test.mjs). | Bei Tomaten beide Grenzen für 1 und 2 m² nennen und die Differenz zwischen Einzelwert und Summe erklären. |
+| P2, A4–A5 | [Rechner](screenshots/06-ertragsrechner.png) und [Test zur Verdopplung](../tests/planning.test.mjs). | Bei Radieschen beide Grenzen für 20 und 40 Pflanzen nennen und die Differenz zwischen Einzelwert und Summe erklären. |
 | [P1, R3](evaluation/SW14-P1.md) | [Registrierung](screenshots/08-konto.png) erklärt die Übernahme der Gastdaten. | Vor der Registrierung beschreiben, welche Daten auf einem zweiten Gerät erreichbar sein werden. |
 
 **Konsequenz für die Reihenfolge.** A1 und A2 werden zunächst zusammen geprüft. Falls die Suche scheitert, erlauben vorgegebene Kandidaten einen zweiten, getrennt protokollierten Versuch von A2. So lässt sich ein Problem beim Filtern von einem Problem beim Vergleichen unterscheiden.

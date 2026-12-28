@@ -14,10 +14,10 @@
 | Zeit | Was in der App zu zeigen ist |
 |---|---|
 | 0:00–0:35 | Als Gast starten und die aktuellen Aufgaben auf «Mein Garten» erklären. |
-| 0:35–1:15 | Im Saatkalender Gemüse und April wählen. Vorzucht, Direktsaat und Ernte unterscheiden. In der Bibliothek eine Pflanze suchen, Gefäss und Pflege prüfen. |
+| 0:35–1:15 | Im Saatkalender Gemüse, April und Direktsaat wählen. Vorzucht, Direktsaat und Ernte unterscheiden. In der Bibliothek eine Pflanze suchen, Gefäss und Pflege prüfen. |
 | 1:15–2:25 | Termin anlegen, bearbeiten, abschliessen und wieder öffnen. Die Pflanze filtern, Folgeschritt planen und einen Testtermin einzeln löschen. |
-| 2:25–3:10 | Eigene Pflanze mit Foto, Saison und Ertragswerten anlegen und über «Nur eigene Pflanzen» finden. |
-| 3:10–3:55 | Im Rechner Fläche und Pflanzenanzahl zeigen. 1 und 2 m² vergleichen, Position hinzufügen, Gesamtertrag erläutern und Position entfernen. |
+| 2:25–3:10 | Eigene Pflanze mit Foto, Saison und Ertragswerten anlegen, über «Nur eigene Pflanzen» finden und umbenennen. |
+| 3:10–3:55 | Im Rechner Fläche und Pflanzenanzahl zeigen. 20 und 40 Radieschen vergleichen, Position hinzufügen, Gesamtertrag erläutern und Position entfernen. |
 | 3:55–4:30 | Mit einem Testkonto die Gastdaten übernehmen. Abmelden und erneut anmelden. Keine Zugangsdaten im Video zeigen. |
 | 4:30–5:00 | Im Testprofil alle Termine einer Beispielpflanze entfernen, die eigene Testpflanze löschen und zur Übersicht zurückkehren. |
 

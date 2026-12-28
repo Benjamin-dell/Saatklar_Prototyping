@@ -1,0 +1,53 @@
+# Technischer Prüfbericht · 28. Dezember 2026
+
+Die Prüfungen verwenden den Projektkatalog und eigene Testdaten. Sie beantworten technische Fragen aus dem [Review](evaluation/SW14-Issue-Map.md). Wie gut Gartenanfänger die überarbeiteten Ansichten verstehen, muss eine weitere Nutzungsbeobachtung zeigen.
+
+## Abdeckung der Saisonfenster
+
+**Frage.** Wie viele der hinterlegten Aussaatmöglichkeiten sind über den Kalender auffindbar? Eine Beobachtungseinheit ist eine Kombination aus Pflanze, Monat und Tätigkeit. Der Test prüft für 100 Pflanzen × 12 Monate × 4 Tätigkeiten sowohl belegte als auch unbelegte Monate. Als Referenz dienen die einzelnen Monatslisten des [Katalogs](../data/plants/Saatklar_Pflanzen_100.json).
+
+| Tätigkeit | Hinterlegte Kombinationen | Im Beispielablauf sichtbar | Mit Tätigkeitsfilter sichtbar |
+|---|---:|---:|---:|
+| Vorzucht | 165 | 132 | 165 |
+| Direktsaat | 227 | 61 | 227 |
+| Auspflanzen | 343 | 168 | 343 |
+| Ernte | 519 | 427 | 519 |
+| **Summe** | **1’254** | **788** | **1’254** |
+
+**Entscheid.** Die Jahresübersicht wählt einen möglichen Ablauf, bevorzugt Vorzucht und verteilt Überlappungen auf benachbarte Monate. So bleibt jede Zeile lesbar. Als Grundlage für die gezielte Suche würde sie 166 Direktsaat-Kombinationen auslassen. Deshalb heisst diese Ansicht «Beispielablauf». Eine ausgewählte Tätigkeit verwendet stattdessen die vollständigen Monatslisten, einschliesslich getrennter Zeitfenster. Der [Katalogtest](../tests/catalog.test.mjs) prüft, dass im Filter jede hinterlegte Kombination genau einmal und keine weitere angezeigt wird. Er prüft die Übereinstimmung mit den Daten, keine agronomische Richtigkeit.
+
+## Browser und Datenbank
+
+Chrome mit Playwright, Datumsbeispiel 12. April 2027, lokale MongoDB 7.0.24 als temporäres Replica Set. Die [Prüfroutine](../tests/browser.cjs) importiert 100 Pflanzen in eine frische Datenbank. Die Beispielbilder für die eigene Pflanze stammen aus den Projektillustrationen. Der Test beendet den Server und die Datenbank nach dem Durchlauf.
+
+| Prüfung | Ergebnis |
+|---|---|
+| [April und Direktsaat](screenshots/04-saatkalender.png) | Karotten und Radieschen gefunden. Der Pflanzenname öffnet die Details, der Balken übernimmt Direktsaat in die Terminplanung. |
+| [375 Pixel](screenshots/16-mobil-aussaat.png), [820 Pixel](screenshots/tablet.png) und 1440 Pixel | Kalender ohne Überbreite der Gesamtseite. September rückt bei schmalem Fenster in den sichtbaren Bereich. Die Zeitleiste bleibt horizontal scrollbar. |
+| [Erntebeginn](screenshots/17-mobil-ernte.png) | Für Radieschen erscheint Juni. Die Tomatendetails bleiben nach Neuladen erhalten. |
+| [Vergleich](screenshots/18-mobil-vergleich.png) | 20 und 40 Radieschen ergeben 300–700 und 600–1’400 g. Nach Hinzufügen und Neuladen ist genau eine Position gespeichert. |
+| [Bearbeiten](screenshots/20-pflanze-bearbeiten.png) | Ein doppelter Name ergibt HTTP 409. Nach Umbenennen bleiben Kennung, Bild und Termin erhalten. Ein Ersatzbild erhält eine neue Bildkennung. Leere Ertragsfelder entfernen das alte Profil. |
+| Zugriff und Konto | Ein zweites Gastprofil erhält beim Aufruf des privaten Formulars und Bilds HTTP 404. Registrierung übernimmt Pflanze, Termin und Ertragsplan. Nach Abmeldung fehlt der Zugriff. Nach erneutem Login sind Termin und Planung wieder sichtbar. Die Kontoschritte laufen über die API. |
+
+## Wiederholung
+
+Im Projektstamm mit Node.js 24 und installiertem Chrome ausführen. Die optionalen Testwerkzeuge liegen ausserhalb der App. Beim ersten Start lädt das Testwerkzeug MongoDB herunter. Port 5187 muss frei sein.
+
+```sh
+npm ci
+npm test
+node data/plants/import-plants.mjs --dry-run
+npm run check
+DB_URI=mongodb://127.0.0.1:27017 npm run build
+tools_dir=$(mktemp -d)
+npm install --prefix "$tools_dir" --ignore-scripts playwright-core@1.66.1 mongodb-memory-server-core@10.4.3 axe-core@4.14.1
+NODE_PATH="$tools_dir/node_modules" AXE=1 SHOT_DIR="$tools_dir/screenshots" node tests/browser.cjs
+```
+
+Der [GitHub-Workflow](../.github/workflows/quality.yml) führt Katalogprüfung, Fachtests, Typprüfung und Build aus. Der Chrome-Test mit eigener Datenbank läuft separat.
+
+## Tastatur und automatisierte Barrierefreiheitsprüfung
+
+Der erste Lauf mit axe-core 4.14.1 meldete in der gefilterten Tabelle 29 Schaltflächen, deren zugänglicher Name den sichtbaren Text unvollständig wiedergab. Ausserdem war das horizontal scrollbare Saisonraster auf kleinen Bildschirmen mit der Tastatur nicht erreichbar. Die Schaltflächen verwenden jetzt ihren sichtbaren Namen mit einem Zusatz für Screenreader. Das Saisonraster wird bei Überbreite fokussierbar. Die lokale Ausnahme von der Svelte-Warnung zu tabindex ist direkt am scrollbaren Bereich begründet. Der Browserlauf prüft das Scrollen mit der rechten Pfeiltaste.
+
+Nach der Korrektur meldete axe in zehn dargestellten Zuständen mit den Regeln für WCAG 2.0 und 2.1 A/AA keine automatisiert erkennbaren Verstösse. Die Auswahl umfasst drei Kalenderbreiten, zwei Pflanzendetails, zwei Rechneransichten, Anmeldung, Bearbeitung und die aktualisierte eigene Pflanze. Eine vollständige Konformitätsprüfung oder ein Test mit Screenreader steht aus.
