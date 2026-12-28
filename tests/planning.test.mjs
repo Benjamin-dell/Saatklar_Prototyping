@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validAppointment, followingWindows, calendarProgress } from '../src/lib/calendar.ts';
-import { estimateYield } from '../src/lib/yield-estimates.ts';
+import { estimateYield, spaceEstimate } from '../src/lib/yield-estimates.ts';
 
 const entry = { id: '1', plantId: 'p', date: '2026-12-01', activity: 'Direktsaat', completed: true };
 test('Ungültige Kalendertage und Schaltjahre', () => {
@@ -26,4 +26,19 @@ test('A5 – Doppelte Fläche verdoppelt beide Grenzen', () => {
 });
 test('Keine Schätzung für ungültige Mengen', () => {
   for (const n of [0, -1, 1.5, Infinity, NaN]) assert.equal(estimateYield(profile, 'plant', n), undefined);
+});
+
+test('Radieschen: 20 und 40 Pflanzen mit Platzbedarf und Ertragsvergleich', () => {
+  for (const count of [20, 40]) {
+    const { area } = spaceEstimate('radieschen', 'plant', count);
+    assert.equal(area, count === 20 ? 0.12 : 0.24);
+    assert.equal(spaceEstimate('radieschen', 'area', area).count, count);
+    const range = estimateYield('radieschen', 'plant', count);
+    assert.deepEqual([range.lowKg, range.highKg].map(kg => Math.round(kg * 1000)), [count * 15, count * 35]);
+  }
+});
+test('Kein Platzbedarf für unvollständige Profile oder halbe Pflanzen', () => {
+  assert.equal(spaceEstimate('unbekannt', 'area', 1), undefined);
+  assert.equal(spaceEstimate(profile, 'plant', 0.5), undefined);
+  assert.equal(spaceEstimate({ ...profile, areaPerPlant: 0 }, 'area', 1), undefined);
 });

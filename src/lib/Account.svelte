@@ -67,7 +67,7 @@
     {:else}
       <p>{register
         ? 'Deine Gasttermine, deine Ertragsplanung und deine eigenen Pflanzen aus diesem Browser werden in dein Konto übernommen.'
-        : 'Öffne deinen Kalender und deine Ertragsplanung auf jedem Gerät. Gastdaten bleiben beim Anmelden separat.'}</p>
+        : 'Als Gast siehst du deine Daten nur in diesem Browserprofil. Wenn du die Cookies löschst, verlierst du den Zugriff. Ein neues Konto übernimmt deine Gastdaten. Bei der Anmeldung in ein bestehendes Konto bleiben sie getrennt.'}</p>
       <label>Benutzername
         <input name="username" required minlength="3" maxlength="32" autocomplete="username" bind:value={name} />
       </label>

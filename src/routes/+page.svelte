@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { monthRanges, seasonSegments, type PhaseFilter } from '#lib/season.ts';
   import SowingTable from '#lib/SowingTable.svelte';
+  import YieldComparison from '#lib/YieldComparison.svelte';
   import Shell from '#lib/Shell.svelte';
   import SeasonTable from '#lib/SeasonTable.svelte';
   import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
@@ -966,8 +967,11 @@
                 <p>Für diese Pflanze oder Eingabemenge ist keine Schätzung verfügbar.</p>
               {/if}
             </div>
+            {#if estimatedYield && selected?.yieldSource && yieldQuantity}
+              <YieldComparison source={selected.yieldSource} quantity={yieldQuantity} unit={yieldUnit} {formatYield} />
+            {/if}
             <button class="primary add-yield" onclick={addYieldLine}
-              disabled={savingPlan || !calendarReady || !estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Zur Ertragsplanung hinzufügen</button>
+              disabled={savingPlan || !calendarReady || !estimatedYield || !Number.isFinite(totalYield.highKg + estimatedYield.highKg)}>Eingabe zur Ertragsplanung hinzufügen</button>
             <details class="harvest-assumptions">
               <summary>Wie wird der Ertrag geschätzt?</summary>
               {#if typeof selected?.yieldSource === 'object'}

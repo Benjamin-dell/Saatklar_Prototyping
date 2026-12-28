@@ -1,4 +1,4 @@
-type YieldProfile = { lowKg: number; highKg: number; areaPerPlant: number };
+export type YieldProfile = { lowKg: number; highKg: number; areaPerPlant: number };
 export type YieldRange = { lowKg: number; highKg: number };
 
 // Grobe Planungsannahmen pro erntereifer Pflanze und Saison.
@@ -76,9 +76,23 @@ export function isYieldProfile(value: unknown): value is YieldProfile {
     typeof areaPerPlant === 'number' && Number.isFinite(areaPerPlant) && areaPerPlant > 0;
 }
 
+function resolveProfile(source: string | YieldProfile) {
+  const profile = typeof source === 'string' ? profiles[source] : source;
+  return isYieldProfile(profile) ? profile : undefined;
+}
+
+export function spaceEstimate(source: string | YieldProfile, unit: 'area' | 'plant', quantity: number) {
+  const profile = resolveProfile(source);
+  if (!profile || !estimateYield(profile, unit, quantity)) return;
+  const area = unit === 'area' ? quantity : quantity * profile.areaPerPlant;
+  const count = unit === 'plant' ? quantity : area / profile.areaPerPlant;
+  if (!Number.isFinite(area) || !Number.isFinite(count)) return;
+  return { area, count, perPlant: profile.areaPerPlant };
+}
+
 export function estimateYield(source: string | YieldProfile, unit: 'area' | 'plant', quantity: number): YieldRange | undefined {
-  const profile = typeof source === 'string' ? (hasYieldProfile(source) ? profiles[source] : undefined) : source;
-  if (!isYieldProfile(profile) || !Number.isFinite(quantity) || quantity <= 0 ||
+  const profile = resolveProfile(source);
+  if (!profile || !Number.isFinite(quantity) || quantity <= 0 ||
     (unit === 'plant' && !Number.isInteger(quantity))) return undefined;
   const factor = unit === 'area' ? quantity / profile.areaPerPlant : quantity;
   const highKg = profile.highKg * factor;
