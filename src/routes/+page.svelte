@@ -81,8 +81,8 @@
   let ownOnly = $state(false);
   let search = $state('');
   let category = $state('');
-  let selectedId = $state('');
-  let activity = $state<Activity>('Vorzucht');
+  let selectedId = $state(untrack(() => page.url.searchParams.get('plant') ?? ''));
+  let activity = $state<Activity>(untrack(() => firstActivity(selectedId)));
   let date = $state('');
   let suggestedWindow = $state<ReturnType<typeof followingWindows>[number]>();
   let month = $state('');
@@ -207,16 +207,26 @@
     }
   });
 
-  afterNavigate(({ to, from }) => {
+  afterNavigate(({ to, from, type }) => {
     if (!from || !to) return;
     view = sectionFromUrl(to.url);
+    if (type === 'popstate') {
+      planning = false;
+      editing = suggestedWindow = undefined;
+      notice = date = '';
+      if (view === 'detail') {
+        selectedId = to.url.searchParams.get('plant') ?? '';
+        activity = firstActivity(selectedId);
+      }
+      void tick().then(() => heading?.focus({ preventScroll: true }));
+    }
     if (view === 'calculator' && !selected) selectedId = data.plants[0]?._id ?? '';
     if (to.url.searchParams.has('added')) notice = 'Die Pflanze wurde hinzugefügt.';
   });
 
   function sectionFromUrl(url: { searchParams: Pick<URLSearchParams, 'get'> }) {
     const section = url.searchParams.get('view');
-    return section === 'sowing' || section === 'plants' || section === 'calendar' || section === 'calculator' ? section : 'home';
+    return section === 'detail' || section === 'sowing' || section === 'plants' || section === 'calendar' || section === 'calculator' ? section : 'home';
   }
 
   async function loadCalendar() {
@@ -311,21 +321,25 @@
   async function navigate(next: View) {
     if (next !== 'calendar') planning = false;
     view = next;
-    if (next !== 'detail') {
-      const url = next === 'home' ? '/' : '/?view=' + next;
-      if (page.url.pathname + page.url.search !== url) await goto(url, { state: page.state, shallow: true, replace: true });
-    }
+    const url = next === 'home' ? '/' : next === 'detail'
+      ? '/?view=detail&plant=' + encodeURIComponent(selectedId)
+      : '/?view=' + next;
+    if (page.url.pathname + page.url.search !== url) await goto(url, { state: page.state });
     await tick();
     heading?.focus();
     heading?.closest('.shell')?.scrollTo(0, 0);
+  }
+
+  function firstActivity(id: string): Activity {
+    const plant = data.plants.find((item) => item._id === id);
+    return phases.find(({ field }) => plant?.[field]?.length)?.label ?? 'Vorzucht';
   }
 
   function showPlant(id: string) {
     selectedId = id;
     suggestedWindow = undefined;
     editing = undefined;
-    const plant = data.plants.find((item) => item._id === id);
-    activity = phases.find(({ field }) => plant?.[field]?.length)?.label ?? 'Vorzucht';
+    activity = firstActivity(id);
     date = '';
     notice = '';
     void navigate('detail');
@@ -384,6 +398,11 @@
   function formatWindow(from: number, to: number) {
     const dateFor = (slot: number) => new Date(Date.UTC(Math.floor(slot / 12), slot % 12, 1));
     return from === to ? monthFormat.format(dateFor(from)) : monthFormat.formatRange(dateFor(from), dateFor(to));
+  }
+
+  async function removeEntry(entry: CalendarEntry, label: string) {
+    if (!confirm(`Termin «${label}» löschen? Alle anderen Termine bleiben erhalten.`)) return;
+    await calendarChange({ action: 'remove', id: entry.id }, 'Der Termin wurde gelöscht.');
   }
 
   function editEntry(entry: CalendarEntry) {
@@ -643,6 +662,10 @@
           {/each}
         </div>
       {/if}
+    {:else if view === 'detail' && !selected}
+      <h1 tabindex="-1" bind:this={heading}>Pflanze nicht verfügbar</h1>
+      <p>Die Pflanze wurde entfernt oder ist in diesem Profil nicht sichtbar.</p>
+      <button class="primary" onclick={() => navigate('plants')}>Zur Pflanzenbibliothek</button>
     {:else if view === 'detail' && selected}
       <button class="back" onclick={() => navigate('plants')}>Zur Pflanzenbibliothek</button>
       <header class="plant-detail-heading">
@@ -856,6 +879,7 @@
             <ul class="entries">
               {#each scheduled as entry (entry.id)}
                 {@const plant = data.plants.find((item) => item._id === entry.plantId)}
+                {@const label = [entry.activity, plant?.name, dateFormat.format(new Date(entry.date))].filter(Boolean).join(' · ')}
                 <li>
                   <div>
                     <strong>{entry.activity} · {plant?.name || 'Pflanze nicht im Katalog'}</strong>
@@ -868,6 +892,8 @@
                     {#if plant}
                       <button class="secondary" onclick={() => editEntry(entry)}>Bearbeiten</button>
                     {/if}
+                    <button class="secondary" disabled={calendarBusy} aria-label={`Termin löschen: ${label}`}
+                      onclick={() => removeEntry(entry, label)}>Löschen</button>
                   </div>
                 </li>
               {/each}

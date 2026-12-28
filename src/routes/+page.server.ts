@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import { plans } from '#lib/server/yield-plan.ts';
 import { calendarCookie } from '#lib/server/account.ts';
 import { plants } from '../lib/server/db';
@@ -37,10 +38,13 @@ export const load: PageServerLoad = async ({ locals, cookies }) => {
   const owner = plantOwner(locals, cookies);
   const guest = cookies.get(calendarCookie);
   const planOwner = locals.account?.owner ?? (guest && plantOwnerPattern.test(guest) ? guest : undefined);
-  const documents = await plants.find(visiblePlants(owner), { projection: { photo: 0 } }).toArray();
+  const [documents, plan] = await Promise.all([
+    plants.find(visiblePlants(owner), { projection: { photo: 0 } }).toArray(),
+    planOwner ? plans.findOne({ _id: planOwner }) : null
+  ]).catch(() => error(503, 'Die Gartendaten sind momentan nicht verfügbar.'));
 
   return {
-    yieldLines: planOwner ? (await plans.findOne({ _id: planOwner }))?.lines ?? [] : [],
+    yieldLines: plan?.lines ?? [],
     plants: documents.map((plant) => ({
       _id: plant._id.toString(),
       name: plant.name,
