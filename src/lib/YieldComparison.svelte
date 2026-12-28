@@ -5,7 +5,7 @@
     source: string | YieldProfile;
     quantity: number;
     unit: 'plant' | 'area';
-    formatYield: (range: YieldRange) => string;
+    formatYield: (range: YieldRange, grams: boolean) => string;
   } = $props();
 
   const decimal = new Intl.NumberFormat('de-CH', { maximumSignificantDigits: 5 });
@@ -27,14 +27,14 @@
       {/if}
     {/if}
   {/if}
-  {#if comparison[1].range}
+  {#if comparison[0].range && comparison[1].range}
     <dl>
       {#each comparison as item, i}
         {#if item.range}
           <div>
             <dt>{i ? 'Doppelte Menge' : 'Deine Eingabe'}<br />
               {decimal.format(item.amount)} {unit === 'area' ? 'm²' : item.amount === 1 ? 'Pflanze' : 'Pflanzen'}</dt>
-            <dd>{formatYield(item.range)}</dd>
+            <dd>{formatYield(item.range, comparison[0].range.highKg < 1)}</dd>
           </div>
         {/if}
       {/each}

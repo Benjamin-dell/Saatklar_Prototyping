@@ -39,12 +39,11 @@
   ).sort((a, b) => (byCategory ? collator.compare(a.category ?? '', b.category ?? '') : 0)
     || collator.compare(a.name ?? '', b.name ?? '')));
 
-  function planFromTable(plant: Plant, phase?: Activity) {
+  function planFromTable(plant: Plant, phase: Activity) {
     selectedId = plant._id;
     editing = suggestedWindow = undefined;
     notice = date = '';
-    activity = phase ?? seasonSegments(plant, sowingPhase).find(({ start, end }) =>
-      !sowingMonth || (start <= sowingMonth && sowingMonth <= end))?.phase.label ?? 'Vorzucht';
+    activity = phase;
     planning = true;
     void navigate('calendar');
   }
@@ -412,8 +411,7 @@
     day = '';
   }
 
-  function formatYield(range: YieldRange) {
-    const grams = range.highKg < 1;
+  function formatYield(range: YieldRange, grams = range.highKg < 1) {
     const multiplier = grams ? 1000 : 1;
     const low = numberFormat.format(range.lowKg * multiplier);
     const high = numberFormat.format(range.highKg * multiplier);
@@ -701,7 +699,7 @@
     {:else if view === 'sowing'}
       <header>
         <h1 bind:this={heading} tabindex="-1">Saatkalender</h1>
-        <p>Wähle Monat und Tätigkeit, um passende Pflanzen zu finden. Ein Klick auf einen Balken startet die Terminplanung.</p>
+        <p>Wähle einen Pflanzennamen für Details oder einen Balken für die Terminplanung.</p>
       </header>
       <div class="filters sowing-filters">
         <label>Pflanze suchen<input type="search" placeholder="z. B. Tomate" bind:value={sowingSearch} /></label>
@@ -719,7 +717,7 @@
         </label>
         <label>Tätigkeit
           <select bind:value={sowingPhase}>
-            <option value="">Alle Tätigkeiten</option>
+            <option value="">Beispielablauf</option>
             {#each phases as phase}<option value={phase.field}>{phase.label}</option>{/each}
           </select>
         </label>
@@ -731,7 +729,7 @@
         </label>
       </div>
       <p class="catalog-count" role="status">{sowingRows.length} von {data.plants.length} Pflanzen · {sowingPhase ? 'Alle Zeitfenster der gewählten Tätigkeit' : 'Ein möglicher Ablauf pro Pflanze'}</p>
-      <SowingTable {sowingRows} {sowingPhase} {sowingMonth} {planFromTable} {plantSymbol} />
+      <SowingTable {sowingRows} {sowingPhase} {sowingMonth} {planFromTable} {showPlant} {plantSymbol} />
     {:else if view === 'calendar'}
       <header class="calendar-heading">
         <div>

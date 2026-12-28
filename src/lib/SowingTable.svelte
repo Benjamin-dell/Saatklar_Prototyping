@@ -2,13 +2,24 @@
   import { seasonSegments, type PhaseFilter } from './season.ts';
   import { months, monthLabels, phases, type Activity, type Season } from './calendar.ts';
 
-  let { sowingRows, sowingMonth, sowingPhase, planFromTable, plantSymbol }: {
+  let { sowingRows, sowingMonth, sowingPhase, planFromTable, showPlant, plantSymbol }: {
     sowingRows: Plant[];
     sowingMonth: number;
     sowingPhase: PhaseFilter;
-    planFromTable: (plant: Plant, phase?: Activity) => void;
+    planFromTable: (plant: Plant, phase: Activity) => void;
+    showPlant: (id: string) => void;
     plantSymbol: (plant: Plant) => string;
   } = $props();
+
+  let scroller = $state<HTMLDivElement>();
+  let width = $state(0);
+  $effect(() => {
+    if (!scroller || !width) return;
+    const sticky = scroller.querySelector('thead th');
+    const month = scroller.querySelector('thead th.highlight');
+    const available = width - (sticky?.clientWidth ?? 0);
+    scroller.scrollLeft = month ? (sowingMonth - .5) * month.getBoundingClientRect().width - available / 2 : 0;
+  });
 </script>
 
 <div class="phase-key">
@@ -17,7 +28,7 @@
   {/each}
 </div>
 {#if sowingRows.length}
-  <div class="sowing-scroll">
+  <div class="sowing-scroll" bind:this={scroller} bind:clientWidth={width}>
     <table class="sowing-table" aria-label="Saisonzeiten aller Pflanzen">
       <thead><tr>
         <th scope="col">Pflanze</th>
@@ -30,14 +41,14 @@
           {@const segments = seasonSegments(plant, sowingPhase)}
           <tr>
             <th scope="row" class="seed-name">
-              <button onclick={() => planFromTable(plant)}>
+              <button onclick={() => showPlant(plant._id)}>
                 <span class="seed-thumb" aria-hidden="true">
                   {#if plant.image}
                     <img src={plant.image} alt="" loading="lazy" onerror={(e) => e.currentTarget.setAttribute('hidden','')} />
                   {/if}
                   <span>{plantSymbol(plant)}</span>
                 </span>
-                <span>{plant.name}<small>{plant.category}</small></span>
+                <span><span class="visually-hidden">Details zu </span>{plant.name}<small>{plant.category}</small></span>
               </button>
             </th>
             {#if segments.length}

@@ -5,11 +5,14 @@
     selectedMonth?: number;
     onMonth?: (month: number) => void;
   } = $props();
+  let viewport = $state(0);
+  let tableWidth = $state(0);
   const rows = $derived(phases.filter(({ field }) => season[field]?.length));
 </script>
 
-<div class="season-scroll" role="region" aria-label="Saisonmonate">
-  <table class="season-table" aria-label="Ungefähre Saisonfenster">
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (Nur bei Überbreite zum Scrollen mit Pfeiltasten fokussierbar.) -->
+<div class="season-scroll" bind:clientWidth={viewport} tabindex={tableWidth > viewport ? 0 : undefined} role="region" aria-label="Saisonmonate">
+  <table bind:offsetWidth={tableWidth} class="season-table" aria-label="Ungefähre Saisonfenster">
     <thead>
       <tr>
         <th scope="col">Phase</th>

@@ -12,6 +12,9 @@
 </main>
 
 <style>
-  main { max-width: 34rem; margin: 12vh auto; padding: 2rem; }
+  main { max-width: 34rem; margin: 12vh auto; padding: 2rem; font: 1rem/1.5 system-ui, sans-serif; color: #23312a; }
+  strong { color: #315d45; }
+  main h1 { margin: .65rem 0; }
+  main a { display: inline-block; background: #315d45; color: white; border-radius: .6rem; padding: .7rem 1rem; text-decoration: none; }
   a { color: inherit; font-weight: bold; }
 </style>

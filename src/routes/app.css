@@ -445,3 +445,5 @@ main :is(h1,h2)[tabindex="-1"]:focus { outline: none; }
   border-left: .25rem solid var(--green);
   border-radius: .35rem;
 }
+
+.season-scroll:focus-visible { outline: 3px solid #46774f; outline-offset: 2px; }
