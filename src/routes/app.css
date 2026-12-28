@@ -437,3 +437,11 @@ main :is(h1,h2)[tabindex="-1"]:focus { outline: none; }
 }
 .own-filter { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
 .own-filter input { min-height: 0; width: 1rem; height: 1rem; accent-color: var(--green); }
+
+.season-panel .harvest-start {
+  background: #e8f0e3;
+  color: #244731;
+  padding: .65rem .85rem;
+  border-left: .25rem solid var(--green);
+  border-radius: .35rem;
+}

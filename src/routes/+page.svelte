@@ -2,6 +2,8 @@
   import { onMount, tick, untrack } from 'svelte';
   import { afterNavigate, goto, invalidateAll } from '$app/navigation';
   import { page } from '$app/state';
+  import { monthRanges, seasonSegments, type PhaseFilter } from '#lib/season.ts';
+  import SowingTable from '#lib/SowingTable.svelte';
   import Shell from '#lib/Shell.svelte';
   import SeasonTable from '#lib/SeasonTable.svelte';
   import { categoryEmoji, plantCategories } from '#lib/plant-categories.ts';
@@ -23,6 +25,7 @@
   let planning = $state(false);
   let sowingSearch = $state('');
   let sowingCategory = $state('');
+  let sowingPhase = $state<PhaseFilter>('');
   let sowingMonth = $state(0);
   let byCategory = $state(false);
   type Plant = PageProps['data']['plants'][number];
@@ -30,49 +33,16 @@
   const sowingRows = $derived(data.plants.filter(plant =>
     (!sowingCategory || plant.category === sowingCategory) &&
     String(plant.name ?? '').toLowerCase().includes(sowingSearch.trim().toLowerCase()) &&
-    (!sowingMonth || seasonSegments(plant).some(({ start, end }) => start <= sowingMonth && sowingMonth <= end))
+    ((!sowingMonth && !sowingPhase) || seasonSegments(plant, sowingPhase).some(({ start, end }) =>
+      !sowingMonth || (start <= sowingMonth && sowingMonth <= end)))
   ).sort((a, b) => (byCategory ? collator.compare(a.category ?? '', b.category ?? '') : 0)
     || collator.compare(a.name ?? '', b.name ?? '')));
-
-  function monthRanges(values: number[] = []) {
-    const ranges: { start: number; end: number; label: string }[] = [];
-    for (let i = 0; i < values.length; i++) {
-      const start = values[i];
-      while (values[i + 1] === values[i] + 1) i++;
-      const end = values[i];
-      const label = monthLabels[start - 1] + (end === start ? '' : '–' + monthLabels[end - 1]);
-      ranges.push({ start, end, label });
-    }
-    return ranges;
-  }
-
-  function seasonSegments(plant: Plant) {
-    const [indoor, direct, planting, harvest] = phases;
-    const route = plant.sowingIndoorMonths?.length ? [indoor, planting, harvest]
-      : plant.directSowMonths?.length ? [direct, harvest] : [planting, harvest];
-    const segments: { phase: typeof phases[number]; start: number; end: number }[] = [];
-    for (const phase of route) {
-      const previous = segments.at(-1);
-      // Pro Phase nur das erste passende Fenster. Gemeinsame Monate aufteilen.
-      const window = monthRanges(plant[phase.field]).find(range => range.end > (previous?.start ?? 0));
-      if (!window) continue;
-      let { start, end } = window;
-      if (previous && start <= previous.end) {
-        const overlapStart = Math.max(start, previous.start);
-        const overlapEnd = Math.min(previous.end, end);
-        previous.end = Math.floor((overlapStart + overlapEnd) / 2);
-        start = previous.end + 1;
-      }
-      segments.push({ phase, start, end });
-    }
-    return segments;
-  }
 
   function planFromTable(plant: Plant, phase?: Activity) {
     selectedId = plant._id;
     editing = suggestedWindow = undefined;
     notice = date = '';
-    activity = phase ?? seasonSegments(plant).find(({ start, end }) =>
+    activity = phase ?? seasonSegments(plant, sowingPhase).find(({ start, end }) =>
       !sowingMonth || (start <= sowingMonth && sowingMonth <= end))?.phase.label ?? 'Vorzucht';
     planning = true;
     void navigate('calendar');
@@ -592,7 +562,7 @@
                 <span aria-hidden="true">＋</span>
               </button>
             {/each}
-            <button class="secondary" onclick={() => { sowingMonth = seasonal?.m ?? 0; sowingCategory = sowingSearch = ''; void navigate('sowing'); }}>Alle im Saatkalender ansehen</button>
+            <button class="secondary" onclick={() => { sowingMonth = seasonal?.m ?? 0; sowingPhase = ''; sowingCategory = sowingSearch = ''; void navigate('sowing'); }}>Alle im Saatkalender ansehen</button>
           </section>
         {/if}
         <section class="panel garden-harvest">
@@ -695,6 +665,12 @@
 
       <section class="panel detail-panel season-panel">
         <h2>Saisonablauf</h2>
+        {#if selected.harvestMonths?.length}
+          <p class="harvest-start"><strong>Ernte frühestens im {monthNames([selected.harvestMonths[0]])}</strong> · Richtwert je nach Aussaat, Sorte und Wetter</p>
+        {/if}
+        {#if selected.plantingMonths?.length}
+          <p>Auspflanzen bedeutet, vorgezogene Jungpflanzen ins Freie zu setzen.</p>
+        {/if}
         <p>Die grünen Balken zeigen ungefähre Zeitfenster. Das konkrete Datum wählst du bei der Terminplanung.</p>
         <SeasonTable season={selected} />
       </section>
@@ -720,7 +696,7 @@
     {:else if view === 'sowing'}
       <header>
         <h1 bind:this={heading} tabindex="-1">Saatkalender</h1>
-        <p>Jede Zeile zeigt einen möglichen Saisonablauf. Klicke auf einen Farbbalken, um einen Termin zu planen.</p>
+        <p>Wähle Monat und Tätigkeit, um passende Pflanzen zu finden. Ein Klick auf einen Balken startet die Terminplanung.</p>
       </header>
       <div class="filters sowing-filters">
         <label>Pflanze suchen<input type="search" placeholder="z. B. Tomate" bind:value={sowingSearch} /></label>
@@ -736,6 +712,12 @@
             {#each months as m}<option value={m}>{monthLabels[m - 1]}</option>{/each}
           </select>
         </label>
+        <label>Tätigkeit
+          <select bind:value={sowingPhase}>
+            <option value="">Alle Tätigkeiten</option>
+            {#each phases as phase}<option value={phase.field}>{phase.label}</option>{/each}
+          </select>
+        </label>
         <label>Sortieren nach
           <select bind:value={byCategory}>
             <option value={false}>Name A–Z</option>
@@ -743,64 +725,8 @@
           </select>
         </label>
       </div>
-      <p class="catalog-count" role="status">{sowingRows.length} von {data.plants.length} Pflanzen</p>
-      <div class="phase-key">
-        {#each phases as phase}
-          <span data-phase={phase.field}>{phase.label}</span>
-        {/each}
-      </div>
-      {#if sowingRows.length}
-        <div class="sowing-scroll">
-          <table class="sowing-table" aria-label="Saisonzeiten aller Pflanzen">
-            <thead><tr>
-              <th scope="col">Pflanze</th>
-              {#each months as m}
-                <th scope="col" class:highlight={m === sowingMonth}>{monthLabels[m - 1]}</th>
-              {/each}
-            </tr></thead>
-            <tbody>
-              {#each sowingRows as plant (plant._id)}
-                {@const segments = seasonSegments(plant)}
-                <tr>
-                  <th scope="row" class="seed-name">
-                    <button onclick={() => planFromTable(plant)}>
-                      <span class="seed-thumb" aria-hidden="true">
-                        {#if plant.image}
-                          <img src={plant.image} alt="" loading="lazy" onerror={(e) => e.currentTarget.setAttribute('hidden','')} />
-                        {/if}
-                        <span>{plantSymbol(plant)}</span>
-                      </span>
-                      <span>{plant.name}<small>{plant.category}</small></span>
-                    </button>
-                  </th>
-                  {#if segments.length}
-                    <td colspan="12">
-                      <div class="month-track">
-                        {#if sowingMonth}
-                          <span class="highlight" style:grid-column={sowingMonth + ' / span 1'}></span>
-                        {/if}
-                        {#each segments as { phase, start, end }}
-                          {@const label = monthLabels[start - 1] + (start === end ? '' : '–' + monthLabels[end - 1])}
-                          {@const description = phase.label + ' · ' + label}
-                          <button data-phase={phase.field} style:grid-column={start + ' / ' + (end + 1)}
-                            class:rounded-start={!segments.some(other => other.end === start - 1)}
-                            class:rounded-end={!segments.some(other => other.start === end + 1)}
-                            aria-label={plant.name + ' · ' + description} title={description}
-                            onclick={() => planFromTable(plant, phase.label)}></button>
-                        {/each}
-                      </div>
-                    </td>
-                  {:else}
-                    <td colspan="12" class="missing-season">Noch keine Saisonmonate</td>
-                  {/if}
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      {:else}
-        <p class="panel">Keine passenden Pflanzen gefunden. Versuche einen anderen Filter.</p>
-      {/if}
+      <p class="catalog-count" role="status">{sowingRows.length} von {data.plants.length} Pflanzen · {sowingPhase ? 'Alle Zeitfenster der gewählten Tätigkeit' : 'Ein möglicher Ablauf pro Pflanze'}</p>
+      <SowingTable {sowingRows} {sowingPhase} {sowingMonth} {planFromTable} {plantSymbol} />
     {:else if view === 'calendar'}
       <header class="calendar-heading">
         <div>
