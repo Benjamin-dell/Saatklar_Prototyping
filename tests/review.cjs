@@ -8,10 +8,18 @@ const { chromium } = require('playwright-core'), assert = require('node:assert/s
         p.setDefaultTimeout(12000);
         const errors = [];
         p.on('pageerror', e => { console.log(e.message); errors.push(e.message); });
-        p.on('request', r => { if (!r.url().startsWith(base) || r.method() !== 'GET')
-            errors.push(r.url()); });
-        p.on('console', m => { if (m.type() === 'error')
-            console.log(m.text().slice(0, 200)); });
+        // Netlify injects its toolbar into hosted HTML after the build.
+        const toolbar = new URL('/.netlify/scripts/hud?variant=public', base).href;
+        p.on('request', request => {
+            const url = request.url();
+            const platformScript = url === toolbar && request.resourceType() === 'script';
+            if (request.method() !== 'GET' || (!url.startsWith(base) && !platformScript)) {
+                errors.push(url);
+            }
+        });
+        p.on('console', message => {
+            if (message.type() === 'error') console.warn(message.text().slice(0, 140));
+        });
         await p.goto(base);
         await p.locator('#archive').waitFor();
         const nav = label => p.locator('nav').getByText(label, { exact: true }).click();
