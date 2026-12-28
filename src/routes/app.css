@@ -126,13 +126,23 @@
   .season-table td { background: #f4f6f2; border-radius: .2rem; }
   .season-table .chosen { box-shadow: inset 0 0 0 1px var(--green); border-radius: .2rem; }
   .season-table button { padding: .15rem; font-size: inherit; }
-  .plant-form { display: grid; gap: 1rem; max-width: 54rem; }
+  .plant-form { display: grid; gap: 1rem; container-type: inline-size; }
+  .plant-form .season-fields { grid-template-columns: 1fr; gap: .75rem; }
+  .season-fields fieldset { margin: 0; padding: .5rem; }
+  @container (min-width: 27rem) {
+    .plant-form .season-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (min-width: 53rem) {
+    .plant-form .season-fields, .plant-form > .form-grid:first-of-type {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
   .plant-form fieldset { min-width: 0; border: 1px solid var(--line); border-radius: .65rem; }
   .plant-form legend { font-weight: 650; }
-  .month-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); gap: .25rem; }
+  .month-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
   .month-options label { display: flex; flex-direction: row; align-items: center; min-height: 2rem; }
-  .month-options input { min-height: 0; accent-color: var(--green); }
+  .month-options input { margin: 0; min-height: 0; accent-color: var(--green); }
   .emoji-settings, .emoji-options { display: flex; align-items: end; gap: .5rem; flex-wrap: wrap; }
   .emoji-settings input { width: 8rem; }
   .emoji-options button { padding: .35rem .55rem; }

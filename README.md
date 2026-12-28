@@ -140,7 +140,9 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 
   ![Saatkalender](docs/screenshots/04-saatkalender.png)
 
-  **Mein Kalender.** Die drei Apriltermine lassen sich einzeln bearbeiten, abschliessen oder löschen.
+  **Mein Kalender.** Bei aktivem Pflanzenfilter übernimmt «Termin hinzufügen» die gewählte Kultur. Für Radieschen im April schlägt die App [Direktsaat](docs/screenshots/23-terminvorschlag.png) vor. In der [mobilen Ansicht](docs/screenshots/24-mobil-termin.png) stehen Tätigkeit und Datum untereinander.
+
+  Die drei Apriltermine lassen sich einzeln bearbeiten, abschliessen oder löschen.
 
   ![Mein Kalender](docs/screenshots/05-mein-kalender.png)
 
@@ -148,7 +150,7 @@ Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-un
 
   ![Ertragsrechner](docs/screenshots/06-ertragsrechner.png)
 
-  **Pflanze hinzufügen.** Formular für eigene Pflanzen mit Foto, Saisonmonaten und optionalen Ertragswerten.
+  **Pflanze hinzufügen.** Im breiten Formular stehen Vorzucht, Direktsaat, Auspflanzen und Ernte in einer Zeile. Bei [375 Pixeln](docs/screenshots/22-mobil-saison.png) stehen die vier Monatsgruppen untereinander.
 
   ![Pflanze hinzufügen](docs/screenshots/07-pflanze-hinzufuegen.png)
 
@@ -267,7 +269,7 @@ Der [kognitive Walkthrough](docs/evaluation/Walkthrough.md) ergänzt das Review 
 
   <img src="docs/screenshots/06-ertragsrechner.png" alt="Ertragsrechner mit Ertragsplanung" width="480">
 
-  Für 20 Radieschen zeigt der Rechner 300–700 g pro Saison. «Zur Planung hinzufügen» speichert diese Schätzung. [Mobile Ansicht](docs/screenshots/18-mobil-ertrag.png).
+  Für 20 Radieschen zeigt der Rechner 300–700 g pro Saison. Ändert man die Anzahl auf 40, wechselt die Anzeige auf 0.6–1.4 kg. Bruchteile sind nur bei Flächen zulässig. «Zur Planung hinzufügen» speichert diese Schätzung. [Mobile Ansicht](docs/screenshots/18-mobil-ertrag.png).
 
 - **Bezug zur Evaluation:** Der Grundrechner bestand beim Review. P1 wünschte Flächenbeispiele, P2 war beim Mengenvergleich unsicher. Die zwischenzeitlich ergänzte Vergleichsansicht wurde zugunsten einer einzelnen Schätzung entfernt. Ob die reduzierte Anzeige verständlicher ist, bleibt im [Folgetest](docs/evaluation/Testprotokoll-Vorlage.md) zu prüfen.
 
@@ -291,7 +293,7 @@ Der [kognitive Walkthrough](docs/evaluation/Walkthrough.md) ergänzt das Review 
 
   <img src="docs/screenshots/07-pflanze-hinzufuegen.png" alt="Private Pflanzen anlegen und bearbeiten" width="480">
 
-  Das Formular bündelt Fotoauswahl, Saisonmonate und optionale Ertragsangaben. Im [Bearbeitungsformular](docs/screenshots/20-pflanze-bearbeiten.png) sind die bisherigen Werte und das Foto sichtbar. Die [mobile Ansicht nach dem Speichern](docs/screenshots/21-mobil-bearbeitet.png) zeigt den geänderten Namen und das Ersatzbild.
+  Das Formular bündelt Fotoauswahl, Saisonmonate und optionale Ertragsangaben. Im [Bearbeitungsformular](docs/screenshots/20-pflanze-bearbeiten.png) sind das Foto und die ausgewählten Monate für Auspflanzen und Ernte sichtbar. Die [mobile Ansicht nach dem Speichern](docs/screenshots/21-mobil-bearbeitet.png) zeigt den geänderten Namen und das Ersatzbild.
 
 - **Bezug zur Evaluation:** Nein. Auf R6 reagierte ich mit Illustrationen für die Katalogpflanzen. Der Foto-Upload für eigene Pflanzen ist eine separate Funktion.
 
@@ -376,6 +378,13 @@ Der [kognitive Walkthrough](docs/evaluation/Walkthrough.md) ergänzt das Review 
 - **Umsetzung:** Die Commits verweisen auf die zugehörigen Issues. GitHub Actions installiert die Abhängigkeiten aus der Sperrdatei und prüft Katalog, Fachlogik, Typen und Netlify-Build ohne produktive Datenbank.
 - **Nachweise:** [Beispiel für Abnahmekriterien](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/1), [Workflow](.github/workflows/quality.yml) und [Laufprotokolle](https://github.com/Benjamin-dell/Saatklar_Prototyping/actions/workflows/quality.yml). Die Protokolle zeigen jeden Schritt je Commit und bleiben bei weiteren Änderungen nachvollziehbar. Eine einzelne Aufnahme würde nur einen Lauf abbilden.
 - **Bezug zur Evaluation:** Nein. Der Prozess dient der technischen Qualitätssicherung.
+
+#### 4.2.5 Kognitiver Walkthrough der fünf Aufgaben
+- **Beschreibung & Nutzen:** Die Prüfung folgt der Entscheidung vom Aussaatmonat bis zur Ertragsschätzung. Sie deckte einen Umweg beim Vergleich zweier Kulturen auf.
+- **Abgrenzung zum Mindestumfang:** Ergänzend zum moderierten Review untersuchte Codex die überarbeitete Version auf verständliche Aktionen und Rückmeldungen. Die Inspektion liefert Hypothesen für die nächste Evaluation.
+- **Umsetzung:** Für jede Aufgabe wurden Ziel, erkennbare Aktion und Rückmeldung festgehalten. Beim Einstieg über den Saatkalender führte die Schaltfläche in den Details zur Bibliothek. Jetzt berücksichtigt `navigate` in [der Hauptansicht](src/routes/+page.svelte) die Herkunft. Der [Browsertest](tests/browser.cjs) prüft Filter und Trefferliste nach der Rückkehr.
+- **Nachweise:** Der [Walkthrough](docs/evaluation/Walkthrough.md) beschreibt alle fünf Prüfschritte. Die [Radieschendetails](docs/screenshots/17-mobil-ernte.png) zeigen den Rückweg zum weiterhin markierten Saatkalender.
+- **Bezug zur Evaluation:** Die Aufgaben stammen aus SW 14. Der Umweg bei A2 wurde erst bei der Inspektion erkannt. Ob die Änderung den Vergleich erleichtert, prüft [Runde 2](docs/evaluation/Testprotokoll-Vorlage.md).
 
 ## 5. Projektorganisation [Optional]
 

@@ -23,6 +23,7 @@
   let seasonPlantId = $state('');
   let calendarPlanHeading = $state<HTMLHeadingElement>();
   let planning = $state(false);
+  let planningFromSowing = $state(false);
   let sowingSearch = $state('');
   let sowingCategory = $state('');
   let sowingPhase = $state<PhaseFilter>('');
@@ -43,6 +44,7 @@
     editing = suggestedWindow = undefined;
     notice = date = '';
     activity = phase;
+    planningFromSowing = true;
     planning = true;
     void navigate('calendar');
   }
@@ -140,11 +142,20 @@
     }
   });
 
+  function suggestedActivity(id: string, forDate: string): Activity {
+    const plant = data.plants.find(item => item._id === id);
+    if (!plant) return 'Vorzucht';
+    const m = Number(forDate.slice(5, 7));
+    const current = seasonSegments(plant).find(step => step.start <= m && m <= step.end);
+    return current?.phase.label ?? phases.find(({ field }) => plant[field]?.includes(m))?.label ?? firstActivity(id);
+  }
+
   function newAppointment() {
-    selectedId = selectedCalendarId;
+    selectedId = data.plants.some(item => item._id === selectedCalendarId) ? selectedCalendarId : '';
     editing = suggestedWindow = undefined;
     date = day || (month === today.slice(0, 7) ? today : month + '-01');
-    activity = 'Vorzucht';
+    activity = suggestedActivity(selectedId, date);
+    planningFromSowing = false;
     planning = true;
     notice = '';
     void navigate('calendar');
@@ -450,6 +461,7 @@
   }
 
   function showCalculator() {
+    notice = '';
     if (!selected) selectedId = data.plants[0]?._id ?? '';
     void navigate('calculator');
   }
@@ -467,12 +479,7 @@
         {#if planning}
           <label class="plan-choice">Pflanze
             <select required bind:value={selectedId} onchange={(event) => {
-              const plant = choices.find(item => item._id === event.currentTarget.value);
-              const m = Number(date.slice(5, 7));
-              if (plant) {
-                const steps = seasonSegments(plant);
-                activity = (steps.find(step => step.start <= m && m <= step.end) ?? steps[0])?.phase.label ?? 'Vorzucht';
-              }
+              activity = suggestedActivity(event.currentTarget.value, date);
             }}>
               <option value="" disabled>Pflanze wählen</option>
               {#each choices as plant}<option value={plant._id}>{plant.name}</option>{/each}
@@ -501,7 +508,9 @@
         {#if planning && selected}
           {@const field = phases.find(phase => phase.label === activity)?.field}
           <p>{field && selected[field]?.length ? 'Empfohlene Monate für ' + activity + ' · ' + monthRanges(selected[field]).map(range => range.label).join(', ') : 'Keine Monate für diese Tätigkeit hinterlegt.'}</p>
-          <button type="button" class="secondary" onclick={() => navigate('sowing')}>Zurück zum Saatkalender</button>
+          {#if planningFromSowing}
+            <button type="button" class="secondary" onclick={() => navigate('sowing')}>Zurück zum Saatkalender</button>
+          {/if}
         {/if}
         {#if suggestedWindow?.label === activity}
           <p class="notice">Ungefähres Zeitfenster für {activity}: {formatWindow(suggestedWindow.from, suggestedWindow.to)}.</p>
@@ -520,7 +529,11 @@
 {/snippet}
 
 <Shell active={view === 'detail' ? (page.state.fromSowing ? 'sowing' : 'plants') : view}
-  onNavigate={(section) => section === 'calculator' ? showCalculator() : void navigate(section)}>
+  onNavigate={(section) => {
+    if (section !== view) notice = '';
+    if (section === 'calculator') showCalculator();
+    else void navigate(section);
+  }}>
     {#if notice}
       <p class="notice" role="status">{notice}</p>
     {/if}

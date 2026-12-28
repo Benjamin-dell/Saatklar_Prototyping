@@ -227,3 +227,9 @@ Benjamin ergänzte die fünf Antworten, die Abschlussfragen und den Gesamteindru
 Codex prüfte die fünf Aufgaben in einem [Walkthrough](../evaluation/Walkthrough.md) und ergänzte den Rückweg zur gefilterten Liste sowie die Vorlage für eine weitere Evaluation. Benjamin wünschte gleich hohe Filter und eine einfachere Ergebnisanzeige. Codex entfernte die automatische Verdopplung und die Platzbedarfsrechnung aus der Ergebniskarte, passte die Tests an und erneuerte die betroffenen Browseraufnahmen mit isolierten Beispieldaten. Die Ertragsschätzung nach Fläche oder Anzahl und das Speichern einzelner Positionen bleiben erhalten. 15 Fachtests, Typprüfung, Build und Chrome-Lauf mit axe waren erfolgreich.
 
 Codex glich die Issue Map, Anforderungen und das Änderungsprotokoll mit der vereinfachten Ansicht ab und ergänzte die Klickfolge und einen Textvorschlag für die persönliche Videoaufnahme in der [Abgabecheckliste](../Abgabe.md).
+
+Codex verbreiterte auf Benjamins Wunsch das Formular für eigene Pflanzen, ordnete die Saisonphasen je nach Platz in vier, zwei oder einer Spalte an und prüfte die Darstellung mit isolierten Daten in Chrome. Die Aufnahmen für Erfassung und Bearbeitung wurden erneuert.
+
+### 28. Dezember 2026 · Prüfung vor der Veröffentlichung
+
+Auf Benjamins Auftrag zur Fehlersuche, Dokumentation und Veröffentlichung korrigierte Codex die Vorauswahl der Tätigkeit bei gefilterten Kalenderterminen, den Rückweg, Meldungen beim Ansichtswechsel und die serverseitige Prüfung ganzer Pflanzenzahlen. Der erweiterte Chrome-Test prüft auch das Bearbeiten, Abschliessen, Wiederöffnen und Löschen eines Termins. Bei 40 Radieschen erwartete der erste Test Gramm. Die App zeigt denselben Wert in Kilogramm. Codex korrigierte die Erwartung und den Leitfaden der Folgerunde. Die historischen Antworten blieben erhalten. Der wiederholte Lauf mit temporärer MongoDB war erfolgreich.

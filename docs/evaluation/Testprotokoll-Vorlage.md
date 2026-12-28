@@ -45,7 +45,7 @@ Frisches Gastprofil, gleiche Version für alle, Start auf der Übersicht. Vorwis
 | A2 | Du hast einen Kübel mit 10 Litern. Welche Kultur würdest du nehmen und warum? Zeig mir danach wieder deine April-Auswahl. | Eignung anhand der angegebenen Mindestgrösse begründet. Rückweg gesondert erfassen, einschliesslich verwendeter Navigation und erhaltener Filter. |
 | A3 | Wir planen ab jetzt mit Radieschen. Wann kannst du laut App frühestens ernten? | Juni genannt und Fundstelle gezeigt. Zusätzlich festhalten, ob die Person einen Richtwert oder eine Garantie erwartet. |
 | A4 | Mit welcher Ernte rechnest du bei 20 Radieschenpflanzen? | 300–700 g oder gleichwertige kg-Angabe für 20 Pflanzen. |
-| A5 | Was ändert sich bei doppelt so vielen Pflanzen? Zeig und erklär mir beide Schätzungen. | 40 Pflanzen, 600–1’400 g und Verdopplung beider Grenzen erkannt. |
+| A5 | Was ändert sich bei doppelt so vielen Pflanzen? Zeig und erklär mir beide Schätzungen. | 40 Pflanzen, 0.6–1.4 kg (600–1’400 g) und Verdopplung beider Grenzen erkannt. |
 
 Bei Stillstand zunächst «Was erwartest du hier?» fragen. Nach einer Bitte um Hilfe oder 30 Sekunden ohne Fortschritt H1 geben, bei weiterem Stillstand H2. Ab H1 höchstens «mit Hilfe». Wenn das Kriterium trotz H2 offen bleibt, «nein» und für die nächste Aufgabe die passende Ansicht bereitstellen. Vorwissen durch diesen Eingriff markieren. Bei Abbruch spätere Aufgaben als «nicht durchgeführt» kennzeichnen. Zeit vom Ende des Auftrags bis zur Antwort oder Aufgabe messen, falls eine Uhr mitläuft.
 

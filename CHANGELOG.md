@@ -2,6 +2,10 @@
 
 ## 28. Dezember 2026
 
+- Im breiten Pflanzenformular stehen alle vier Saisonphasen nebeneinander. Auf kleineren Bildschirmen wechseln sie auf zwei oder eine Spalte.
+- Neue Termine im gefilterten Kalender berücksichtigen Pflanze und Monat bei der Vorauswahl. Nur beim Einstieg über einen Saisonbalken erscheint der Rückweg zum Saatkalender.
+- Die Ertragsplanung lehnt gebrochene Pflanzenzahlen auch serverseitig ab. Beim Wechsel über die Hauptnavigation verschwinden Meldungen zur vorherigen Ansicht.
+
 - Monats- und Tätigkeitsfilter kombinieren, von der Jahresansicht direkt zu den Pflanzendetails wechseln und frühesten Erntemonat prüfen ([#1](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/1)).
 - Suchfeld und Auswahlfelder im Saatkalender sind gleich hoch. Der Rückweg aus den Details erhält die April-Auswahl im laufenden Kalender.
 - Der Ertragsrechner zeigt eine Spanne pro Eingabe. Die automatische Verdopplung und die separate Flächenrechnung aus [#2](https://github.com/Benjamin-dell/Saatklar_Prototyping/issues/2) wurden wieder entfernt.

@@ -128,7 +128,7 @@
         {/each}
       </div>
     </div>
-    <div class="form-grid">
+    <div class="form-grid season-fields">
       {#each phases as { label, field }}
         <fieldset>
           <legend>{label}</legend>

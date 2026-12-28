@@ -16,7 +16,7 @@ export const POST: RequestHandler = async ({ request, locals, cookies, url }) =>
     } else {
       const { name, quantity, unit, range } = body?.add ?? {};
       if (typeof name !== 'string' || !name || name.length > 100 || !Number.isFinite(quantity) || quantity <= 0 ||
-        !['plant', 'area'].includes(unit) || !Number.isFinite(range?.lowKg) || !Number.isFinite(range?.highKg) ||
+        (unit === 'plant' && !Number.isInteger(quantity)) || !['plant', 'area'].includes(unit) || !Number.isFinite(range?.lowKg) || !Number.isFinite(range?.highKg) ||
         range.lowKg < 0 || range.highKg < range.lowKg) return json({}, { status: 400 });
       const line: YieldLine = { id: crypto.randomUUID(), name, quantity, unit,
         range: { lowKg: range.lowKg, highKg: range.highKg } };

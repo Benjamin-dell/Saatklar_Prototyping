@@ -80,8 +80,29 @@ async function exercise(browser, base) {
   await p.locator('button[aria-label^="Radieschen · Direktsaat"]').first().click();
   await p.locator('.appointment-fields').waitFor();
   assert.equal(await p.locator('.appointment-fields select').inputValue(), 'Direktsaat');
-  await p.goBack();
-  await p.waitForURL('**/?view=sowing');
+  await button('Zurück zum Saatkalender').click();
+  await checkApril();
+  await p.locator('button[aria-label^="Radieschen · Direktsaat"]').first().click();
+  await p.locator('.appointment-fields input[type=date]').fill('2027-04-12');
+  await button('Zum Kalender hinzufügen').click();
+  await p.locator('.calendar-filter select').selectOption({ label: 'Radieschen' });
+  await button('＋ Termin hinzufügen').click();
+  assert.equal(await p.locator('.appointment-fields select').inputValue(), 'Direktsaat');
+  assert.equal(await button('Zurück zum Saatkalender').count(), 0);
+  await p.locator('.appointment-fields input[type=date]').fill('2027-04-19');
+  await shot('23-terminvorschlag', 1440, 1000);
+  await shot('24-mobil-termin', 375, 1100);
+  await button('Abbrechen').click();
+  await button('Als erledigt markieren').click();
+  await button('Wieder öffnen').click();
+  await button('Als erledigt markieren').waitFor();
+  await button('Bearbeiten').click();
+  await p.locator('.appointment-fields input[type=date]').fill('2027-04-13');
+  await button('Änderungen speichern').click();
+  await p.locator('.entries time[datetime="2027-04-13"]').waitFor();
+  p.once('dialog', dialog => dialog.accept());
+  await p.locator('.entries button[aria-label^="Termin löschen"]').click();
+  await p.locator('.entries').waitFor({state:'detached'});
   await go('?view=plants');
   const open = async name => {
     await p.locator('article').filter({has: p.getByRole('heading', {name, exact:true})}).locator('button').click();
@@ -103,7 +124,17 @@ async function exercise(browser, base) {
   await go('?view=calculator');
   await p.locator('.harvest-inputs select').selectOption({label:'Radieschen'});
   await field('yieldUnit').last().check();
-  await p.locator('.harvest-inputs input[type=number]').fill('20');
+  const amount = p.locator('.harvest-inputs input[type=number]');
+  await amount.fill('1.5');
+  assert(await p.locator('.add-yield').isDisabled());
+  const invalid = await p.request.post(base + 'api/yield-plan', {
+    headers: { origin: new URL(base).origin },
+    data: { username: null, add: { name: 'Radieschen', quantity: 1.5, unit: 'plant', range: { lowKg: 0.02, highKg: 0.05 } } }
+  });
+  assert.equal(invalid.status(), 400);
+  await amount.fill('40');
+  assert.match(await p.locator('.harvest-value').innerText(), /0[.,]6–1[.,]4 kg/);
+  await amount.fill('20');
   assert.match(await p.locator('.harvest-value').innerText(), /300–700 g/);
   assert.doesNotMatch(await p.locator('.harvest-estimate').innerText(), /Doppelte Menge|Beetfläche|600–1.?400 g/);
   await shot('06-ertragsrechner', 1440, 900);
@@ -117,6 +148,20 @@ async function exercise(browser, base) {
   console.log('OK · Einzelschätzung, eine gespeicherte Position');
 
   await go('plants/new');
+  for (const [width, rows] of [[375, 4], [1024, 2], [1280, 1], [1440, 1]]) {
+    await p.setViewportSize({ width, height: 1500 });
+    const positions = await p.locator('.season-fields fieldset').evaluateAll(groups =>
+      groups.map(group => group.getBoundingClientRect().top));
+    assert.equal(positions.length, 4);
+    assert.equal(new Set(positions).size, rows, 'Saisonzeilen bei ' + width);
+    assert.equal(await p.locator('.month-options label').evaluateAll(labels =>
+      labels.length === 48 && labels.every(l => l.scrollWidth <= l.clientWidth)), true);
+    assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    if (width === 375 && process.env.SHOT_DIR) {
+      await p.locator('.season-fields').screenshot({path: path.join(process.env.SHOT_DIR, '22-mobil-saison.png')});
+    }
+  }
+  await shot('07-pflanze-hinzufuegen', 1440, 1450);
   const fill = async (name, value) => field(name).fill(value);
   await fill('name', 'Balkontomate');
   await field('category').selectOption('Gemüse');
