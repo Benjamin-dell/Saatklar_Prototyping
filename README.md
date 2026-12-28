@@ -1,15 +1,8 @@
 # Projektdokumentation - Saatklar
 
-## Lokal starten
+Saatklar hilft bei drei Fragen im kleinen Garten. Was kann ich jetzt anbauen? Wann ist der nächste Schritt fällig? Wie viel könnte ich ernten?
 
-Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem Terminal öffnen. Der Server verwendet die bestehende private MongoDB-Konfiguration.
-
-- **Pflanzenbibliothek → Pflanze hinzufügen** öffnet das Formular. Die Suche lässt sich mit Gemüse, Kräutern, Obst, Beeren und Früchten kombinieren. Neu angelegte Pflanzen kannst du als Gast im selben Browserprofil oder nach der Registrierung über dein Konto löschen. «Nur eigene Pflanzen» zeigt deine privaten Einträge. Ältere Pflanzen ohne Besitzerzuordnung bleiben ausgeblendet. Importierte Pflanzen sind geschützt. Bestehende Kalendertermine bleiben dabei erhalten.
-- **Pflanzendetails → Saisonablauf** zeigt ungefähre Monatsfenster. Darunter eine Tätigkeit und ein konkretes Datum für den Saatkalender wählen.
-- **Mein Kalender** kombiniert Jahresübersicht und konkrete Monatstermine. Einzelne Termine lassen sich bearbeiten. Über das rote × in der Pflanzenübersicht des Kalenders entfernst du sämtliche Termine dieser Pflanze aus deinem Kalender. Die Kalenderauswahl enthält nur eingeplante Pflanzen. Markiere Termine als erledigt oder öffne sie wieder. Saatklar zeigt die nächsten Schritte aus den Saisonfenstern und die konkreten Daten bereits gebuchter Folgetermine. Über **Browsertermine übernehmen** ist ein einmaliger Import der bisherigen lokalen Termine möglich. Die Browserkopie bleibt erhalten.
-- Pflanzen liegen in `SaatklarDB.plants`, die Termine in `SaatklarDB.calendarEntries`. Die Ertragsplanung liegt in `SaatklarDB.yieldPlans`.
-- **Anmelden → Neues Konto erstellen** findest du auf jeder Seite unten links. Wähle einen Benutzernamen und ein Passwort mit mindestens zwölf Zeichen. Bei der Registrierung werden Gasttermine, Ertragsplanung und die Verwaltung deiner Pflanzen aus diesem Browser übernommen. Eigene Pflanzen und Fotos sind privat. Die 100 Katalogpflanzen sind für alle verfügbar. Beim Anmelden in ein bestehendes Konto bleiben die Gastdaten getrennt.
-- **Abmelden** erreichst du über deinen Benutzernamen. Nach 30 Tagen endet die Sitzung. Melde dich auch Monate später mit denselben Zugangsdaten an, um deine gespeicherten Daten wieder aufzurufen. Eine Passwortwiederherstellung ist derzeit nicht verfügbar.
+**Stand 28. Dezember 2026.** Diese Dokumentation beschreibt den lokalen Entwicklungsstand. Die [Evaluation](#35-validate) bezieht sich auf die Version vom 30. November. Die [aktuellen Screenshots](docs/screenshots) zeigen die lokale Version vom 28. Dezember einschliesslich der Änderungen an Navigation, Terminen und Fehlerseiten.
 
 ## Projektübersicht & Zugänge
 
@@ -19,16 +12,10 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
 | Verfasser/in | Benjamin Anderegg, WIN.25HS.VZBISa |
 | GitHub-Repository | [Saatklar_Prototyping](https://github.com/Benjamin-dell/Saatklar_Prototyping) |
 | Aktuelle App | [Saatklar auf Netlify](https://saatklar.netlify.app) |
-| Getestete Version | |
-| Testzugänge | Gastzugang oder selbst erstelltes Testkonto |
+| Getestete Version | Onsite-Review vom 16.12.2026 (SW 14) · [Commit `717a0247`](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/717a0247c9d9bbf80ab3f85d061166aafc902db7) · [Screenshots des Teststands](docs/evaluation/version-2026-11-30) |
+| Testzugänge | Nicht erforderlich. Gastzugang oder selbst erstelltes Testkonto. |
 | Figma / Referenz-Mockup | [Saatklar in Figma](https://www.figma.com/proto/HskTMztm0GelmL4kAHky9R/Saatklar?node-id=3-55&t=rugLDNkTIpfgkwZH-1) |
-| Weitere Artefakte [Optional] | Ideenfindung, Proto-Personas, Crazy-8s-Skizzen, User Journey Map und Happy Path. Siehe Kapitel 3. |
-
-> **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
-
-> **Testzugänge:** Verwendet eigens eingerichtete Testkonten mit unkritischen Daten. Bei einem öffentlichen Repository gebt ihr hier nur den vereinbarten Bereitstellungsweg an. Persönliche Passwörter, API-Schlüssel und andere Geheimnisse dürfen nicht im Repository stehen.
-
-<!-- Zentrale Projektlinks ausschliesslich in der Projektübersicht pflegen. Spezifische Nachweise wie Codestellen oder Testprotokolle direkt im jeweiligen Fachkapitel verlinken. -->
+| Weitere Artefakte [Optional] | [Ideenfindung](docs/artefakte/Ideenfindung_Saatkalender_kleine_Gaerten.pdf) · [Konzept mit Crazy 8s und Journey Map](docs/artefakte/Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf) · [Webseitenübersicht](docs/Saatklar-Webseitenuebersicht.drawio) · [User Stories](docs/Anforderungen.md) · [Testplan](docs/evaluation/Saatklar_Testplan_v3.pdf) |
 
 ## Inhaltsverzeichnis
 
@@ -48,125 +35,345 @@ Im Ordner `Saatklar_Prototyping` mit `npm run dev` starten und die URL aus dem T
     1. [KI-Tools](#61-ki-tools)
     2. [Vorgehen mit KI](#62-vorgehen-mit-ki)
     3. [Reflexion](#63-reflexion)
-    4. [Arbeitsprotokoll und Prompts](#64-arbeitsprotokoll-und-prompts)
 7. [Anhang [Optional]](#7-anhang-optional)
 
-> **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
-
-<!-- Diese Vorlage ist für eine README.md im Repository gedacht. -->
-
-<!-- WICHTIG: Reihenfolge, Nummerierung und Benennung der vorgegebenen Kapitel beibehalten. Als [Optional] gekennzeichnete Abschnitte dürfen entfallen, sofern in den Übungen nichts anderes verlangt wird. Ohne KI-Einsatz dürfen zudem die Unterkapitel 6.1–6.3 entfallen; die ausdrückliche Angabe dazu in Kap. 6 bleibt verpflichtend. Die in Kap. 4 vorgesehenen Einträge für einzelne Erweiterungen sind entsprechend zu ergänzen. -->
+[Einrichtung, Bedienung und technische Prüfungen](#7-anhang-optional)
 
 ## 1. Ausgangslage
-Kurz beschreiben, welches Problem adressiert wird und welches Ergebnis angestrebt ist. Wem nützt die Lösung, wer ist beteiligt oder betroffen?
 - **Problem:** Wer auf einem kleinen Balkon, in Kübeln oder in einem kleinen Beet gärtnert, muss mit wenig Platz und mehreren Pflanzterminen planen. Hinweise zu Aussaat, Pflanzung, Pflege und Platzbedarf sind oft verstreut. Der passende Zeitpunkt und der mögliche Ertrag hängen zudem von Pflanze, Standort und Witterung ab.
 - **Ziele:** Passende Pflanzen leichter finden, Anbauhinweise verständlich darstellen und die Schritte von der Vorzucht oder Direktsaat bis zur Ernte im eigenen Kalender planen. Eine grobe Ertragsspanne soll beim Planen der Fläche oder Pflanzenanzahl helfen.
 - **Primäre Zielgruppe:** Hobbygärtner:innen mit einem Balkon, Pflanzgefässen, Hochbeet oder kleinen Garten. Die App richtet sich an Einsteiger:innen ebenso wie an Personen mit Gartenerfahrung und wenig Anbaufläche.
-- **Weitere Stakeholder [Optional]:**
 
 
 ## 2. Lösungsidee
-Beschreibt die Lösungsidee.
-- **Kernfunktionalität:** Pflanzen in einer Bibliothek mit 100 importierten Datensätzen suchen und nach Kategorie filtern, Pflanzendetails ansehen und eigene Pflanzen ergänzen. Im Kalender konkrete Termine planen, bearbeiten und als erledigt markieren. Der Kalender zeigt die nächsten passenden Schritte aus den Saisonfenstern. Der Ertragsrechner schätzt den Ertrag nach Fläche oder Pflanzenanzahl und summiert mehrere Einträge.
-- **Annahmen [Optional]:** Aus der Ideenfindung: Einsteiger:innen profitieren von gebündelten Informationen und einer klaren Abfolge der Arbeitsschritte. Eine Ertragsspanne ist für die Planung voraussichtlich verständlicher als eine einzelne präzise Zahl. Beide Annahmen bleiben in einer Nutzerevaluation zu prüfen.
+- **Kernfunktionalität:** Pflanzen in einer Bibliothek mit 100 importierten Datensätzen suchen und nach Kategorie filtern, Pflanzendetails ansehen und eigene Pflanzen ergänzen. Im Saatkalender die Saisonfenster mehrerer Kulturen vergleichen. In «Mein Kalender» konkrete Termine planen, bearbeiten, abschliessen, wieder öffnen oder einzeln löschen. Der Kalender zeigt die nächsten passenden Schritte aus den Saisonfenstern. Der Ertragsrechner schätzt den Ertrag nach Fläche oder Pflanzenanzahl und summiert mehrere Einträge.
+- **Annahmen [Optional]:** Aus der Ideenfindung: Einsteiger:innen profitieren von gebündelten Informationen und einer klaren Abfolge der Arbeitsschritte. Eine Ertragsspanne ist für die Planung voraussichtlich verständlicher als eine einzelne präzise Zahl. Die Rückmeldungen in Kapitel 3.5 geben erste Hinweise zur Orientierung. Ein direkter Vergleich zwischen Spanne und Einzelwert steht aus.
 - **Abgrenzung [Optional]:** Der aktuelle Prototyp arbeitet mit Richtwerten für das Schweizer Mittelland. Push-Erinnerungen und eine wetterabhängige Terminberechnung sind nicht umgesetzt.
 
 ## 3. Vorgehen & Artefakte
-Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
+Das Projekt folgt den fünf Phasen aus der Aufgabenstellung. Die Methoden je Phase:
+
+```mermaid
+flowchart LR
+  U["Understand & Define<br/>Ideenfindung, Proto-Personas"] --> S["Sketch<br/>Crazy 8s, Handkonzept"]
+  S --> D["Decide<br/>Journey Map, Happy Path, Figma"]
+  D --> P["Prototype<br/>SvelteKit, MongoDB, Netlify"]
+  P --> V["Validate<br/>Usability-Test"]
+  V -. Verbesserungen .-> P
+```
 
 ### 3.1 Understand & Define
 - **Zielgruppenverständnis:** Die Ideenfindung untersucht kleine Anbauflächen, saisonale Planung, Klimaeinflüsse und den Bedarf an verständlichem Pflanzenwissen. Die Proto-Persona Lara steht für eine Gartenanfängerin mit Stadtbalkon. Monika steht für eine erfahrene Hobbygärtnerin mit kleinem Gemüsebeet, die robuste Kulturen und den möglichen Ertrag einschätzen möchte.
 - **Wesentliche Erkenntnisse:** Für Lara sind klare Zeitfenster und Angaben zu passenden Gefässen zentral. Für Monika sind der Vergleich von Anbauhinweisen und die Orientierung zum Ertrag wichtig. Die Konzeptrecherche zu Gesal, Fryd, Gartentakt, Agroscope und FiBL zeigt, dass Aussaatmethode, Witterung und Standort bei Anbauhinweisen eine Rolle spielen. Die Recherche ist in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» dokumentiert.
+- **Artefakte:** [Ideenfindung mit den drei Leitfragen auf Seite 2](docs/artefakte/Ideenfindung_Saatkalender_kleine_Gaerten.pdf). Wie können Hobbygärtnerinnen und Hobbygärtner auf kleiner Fläche Aussaat, Pflanzung und Ernte planen? Welche Informationen helfen bei der Kulturwahl? Wie lässt sich eine realistische Ertragsspanne für die verfügbare Fläche darstellen?
+
+Die [Konzeptdokumentation im Original](docs/artefakte/Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf) enthält sechs Seiten. Die Proto-Personas auf Seite 1 beschreiben angenommene Bedürfnisse. Die beiden Personen im [Onsite-Review](#35-validate) sind davon unabhängig.
+
+![Lara plant auf einem Stadtbalkon, Monika bewirtschaftet ein kleines Gemüsebeet](docs/artefakte/01-personas.png)
 
 ### 3.2 Sketch
-- **Variantenüberblick:** Die Crazy-8s-Skizzen erkunden verschiedene Schwerpunkte: einen Aussaatkalender mit Zeitbalken, situationsbezogene Erinnerungen, Pflanzen- und Düngehinweise, eine wetterbezogene Pflanzenauswahl und einen Rechner für Fläche und Ertrag. Die ausgearbeitete Variante verbindet Kalender, filterbare Pflanzendaten und Ertragsrechner. Erinnerungen sind darin als Konzeptbestandteil vorgesehen.
-- **Skizzen:** Die Crazy-8s-Skizzen und das ausgearbeitete Handkonzept stehen auf den Seiten 2 und 4 von «Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf».
+
+- **Variantenüberblick:** Die Crazy-8s-Übung führten wir gemeinsam im Unterricht durch. Für die acht Skizzen hatten wir nur wenig Zeit. Die Skizzen zeigen verschiedene Einstiege in die Gartenplanung. Der Kalender beginnt mit der Frage, wann eine Tätigkeit ansteht. Die Pflanzeninformation beginnt mit der Kultur und ihren Bedürfnissen. Der Ertragsrechner geht von einer verfügbaren Fläche aus. Weitere Entwürfe zeigen Erinnerungen, Wetterbezug und Düngehinweise.
+
+- **Skizzen:** Die acht Entwürfe auf Seite 2 zeigen die unterschiedlichen Einstiege.
+
+![Originalskizzen der Crazy-8s-Übung mit acht Ideen für Saatklar](docs/artefakte/02-crazy-8s.png)
 
 ### 3.3 Decide
-- **Gewählte Variante & Begründung:** Gewählt wurde ein persönlicher Saat- und Erntekalender mit Pflanzenbibliothek und Pflegehinweisen. So lassen sich Pflanzenauswahl und Zeitplanung direkt verbinden. Eine Rückmeldung zur Eignung von Balkonkästen für Kartoffeln führte zur Entscheidung, die Kübeleignung und den Gefässbedarf bei den Pflanzen sichtbar zu machen.
-- **End-to-End-Ablauf:** Die SOLL-Journey führt von der Pflanzensuche über Details und Pflanzenauswahl zur persönlichen Terminplanung. Danach können Nutzende den Kalender prüfen und optional den Ertrag schätzen. Anmeldung und Push-Erinnerungen sind in der SOLL-Journey vorgesehen. Im aktuellen Prototyp beginnt die Planung direkt über «Mein Garten». Journey Map und Happy Path sind in «Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf» dokumentiert.
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup zeigt Gartenübersicht, Pflanzenbibliothek, Pflanzendetails und Saatkalender.
+
+- **Gewählte Variante & Begründung:** Die Wahl fiel auf einen persönlichen Saatkalender mit Pflanzenübersicht, Pflegehinweisen und Erinnerungen. So können Hobbygärtnerinnen und Hobbygärtner zuerst die Eignung einer Pflanze für ihre Fläche prüfen und anschliessend Aussaat und Pflege planen. Die Ertragsschätzung ergänzt diesen Ablauf optional.
+
+**Einfluss des Feedbacks.** In der Ideenbesprechung kam der Einwand «Es ist schwierig, Kartoffeln in Balkonkästchen zu pflanzen.» Die Grundidee blieb bestehen. Hinzu kam die Anforderung, das passende Gefäss anzugeben. Für Kartoffeln hinterlegt der [Pflanzenkatalog](data/plants/Saatklar_Pflanzen_100.json) einen Mindestwert von 30 Litern. Die Funktion `balconyHint` in der [Pflanzenansicht](src/routes/+page.svelte) zeigt dafür «Kübel ab 30 l» an.
+
+[Entscheidungsreflexion im Original ansehen](docs/artefakte/03-feedback.png)
+
+**Ausgearbeitete Skizze · Seite 4.** Die Handzeichnung verbindet die Zeitbalken des Kalenders mit filterbaren Pflanzeninformationen, dem Ertragsrechner und persönlichen Erinnerungen.
+
+![Handkonzept mit Aussaatkalender, Pflanzendaten, Ertragsrechner und Erinnerungen](docs/artefakte/04-handkonzept.png)
+
+- **End-to-End-Ablauf:** Die vier Phasen zeigen mögliche Hürden vom Einstieg bis zur Ernteplanung. Die Journey nennt etwa das Risiko, dass nach der Auswahl unklar bleibt, ob eine Pflanze übernommen wurde. Im Prototyp ist der gespeicherte Termin im persönlichen Kalender sichtbar.
+
+![SOLL-Journey mit Zielen, Aktionen, Kontaktpunkten, Gefühlen, Risiken und Lösungsideen](docs/artefakte/05-journey.png)
+
+**Happy Path · Seite 6.** Der ursprüngliche Ablauf beginnt mit der Registrierung und endet mit einer Push-Erinnerung. Heute kann die Planung direkt als Gast beginnen. Die Übersicht zeigt anstehende Aufgaben in der App. Push-Mitteilungen und ein persönliches Standortprofil sind weiterhin Konzeptideen.
+
+![Sieben Schritte des ursprünglichen Happy Paths mit handgezeichneter Vorlage](docs/artefakte/06-happy-path.png)
+
+**Umgesetzter Hauptablauf**
+
+  ```mermaid
+  flowchart LR
+    A[Pflanze finden] --> B[Details und Saisonfenster prüfen] --> C[Tätigkeit und Datum wählen] --> E[Termin im Kalender] --> F[Als erledigt markieren] --> G[Nächster Schritt wird vorgeschlagen]
+    G -.-> C
+  ```
+- **Mockup:** Ich habe die Workflows eigenständig erarbeitet und das Mockup in Figma selbst gestaltet. Für beide Schritte habe ich keine KI eingesetzt. Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Am 28. Dezember 2026 liess sich der Figma-Prototyp in Chrome ohne Anmeldung öffnen. «Pflanzen entdecken» führte von der Übersicht zur Pflanzenbibliothek. Über «Kalender» in der Seitenleiste liess sich anschliessend der Kalender öffnen. Eine separate Detailansicht konnte ich bei der Prüfung der Pflanzenkarten nicht bestätigen.
+
+| [Übersicht im Mockup](docs/mockup/01-uebersicht.png) | [Kalender im Mockup](docs/mockup/03-kalender.png) |
+|---|---|
+| ![Gartenplan mit Einstieg in die Pflanzensuche](docs/mockup/01-uebersicht.png) | ![Monat, Aufgabe und Einstieg in die Ertragsplanung](docs/mockup/03-kalender.png) |
+| Die wichtigste Aktion führt direkt zur Pflanzenwahl. | Die Kalenderansicht verbindet Termine, Pflanzenauswahl und Ertragsplanung. |
+
+**Vom Entwurf zur App.** Die Seitenleiste und die Aufteilung in Karten sind erhalten geblieben. In der App öffnet «Details ansehen» eine eigene Ansicht mit Standort, Kübelgrösse und Saisonfenstern. Damit lässt sich die Eignung einer Kultur vor dem Eintragen beurteilen.
 
 ### 3.4 Prototype
 
 #### 3.4.1. Entwurf (Design)
-Beschreibt die Gestaltung und Interaktion.
-> **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
 - **Informationsarchitektur:** Die Hauptnavigation führt zu «Übersicht», «Saatkalender», «Pflanzenbibliothek», «Mein Kalender» und «Ertragsrechner». In der Pflanzenbibliothek öffnen Nutzende die Details oder das Formular für eine eigene Pflanze. In den Details sehen sie Saisonfenster und können direkt einen Termin planen.
 - **Webseitenübersicht:** Die [Draw.io-Datei](docs/Saatklar-Webseitenuebersicht.drawio) zeigt die Hauptnavigation und die Inhalte der Ansichten. Auf dem zweiten Blatt sind konkrete Nutzungsmöglichkeiten für Pflanzenbibliothek, Saatkalender und Ertragsrechner dokumentiert.
-- **User Interface Design:** «Mein Garten» zeigt Kennzahlen und offene Aufgaben. Die Bibliothek verwendet Suchfeld, Kategoriefilter und Karten mit Pflanzen-Emojis. In den Details stehen Standort, Bewässerung, Balkon-Eignung und Pflege über dem Saisonraster. Der Kalender zeigt alle geplanten Pflanzen mit Status und nächstem Schritt. Der Ertragsrechner stellt Eingaben und Schätzung nebeneinander. Auf kleinen Bildschirmen stehen die Bereiche untereinander.
+- **User Interface Design:** «Mein Garten» zeigt Kennzahlen und offene Aufgaben. Die Bibliothek verwendet Suchfeld, Kategoriefilter und Karten mit individuellen Illustrationen oder eigenen Fotos. Fehlt ein Bild, zeigt die Karte ein Symbol. In den Details stehen Standort, Bewässerung, Balkon-Eignung und Pflege über dem Saisonraster. Der Kalender zeigt alle geplanten Pflanzen mit Status und nächstem Schritt. Der Ertragsrechner stellt Eingaben und Schätzung nebeneinander. Auf kleinen Bildschirmen stehen die Bereiche untereinander.
+
+  Die folgenden Aufnahmen entstanden am 28. Dezember 2026 in Chrome mit dem Projektkatalog und simulierten Gastdaten. Für das April-Szenario aus dem Testplan zeigt die App den 12. April 2027. Die Desktopansichten sind 1440 Pixel breit, die mobilen Ansichten 375 Pixel.
+
+  **Übersicht «Mein Garten».** Kennzahlen, nächste Aufgaben und saisonale Vorschläge. Aufgaben lassen sich direkt als erledigt markieren.
+
+  ![Übersicht «Mein Garten»](docs/screenshots/01-uebersicht.png)
+
+  **Pflanzenbibliothek.** Suche und Kategoriefilter über 100 Katalogpflanzen. Die Karten zeigen Standort, Bewässerung und Kübelgrösse.
+
+  ![Pflanzenbibliothek](docs/screenshots/02-pflanzenbibliothek.png)
+
+  **Pflanzendetails.** Anbauangaben, Saisonfenster je Phase und Terminplanung auf einer Seite.
+
+  ![Pflanzendetails](docs/screenshots/03-pflanzendetail.png)
+
+  **Saatkalender.** Ein möglicher Saisonablauf pro Pflanze. Ein Klick auf einen Balken startet die Terminplanung mit der passenden Tätigkeit.
+
+  ![Saatkalender](docs/screenshots/04-saatkalender.png)
+
+  **Mein Kalender.** Die drei Apriltermine lassen sich einzeln bearbeiten, abschliessen oder löschen.
+
+  ![Mein Kalender](docs/screenshots/05-mein-kalender.png)
+
+  **Ertragsrechner.** Für 2 m² Tomaten zeigt die Schätzung 4–8 kg. Zum Vergleich steht in der gespeicherten Planung noch der Wert für 1 m² mit 2–4 kg.
+
+  ![Ertragsrechner](docs/screenshots/06-ertragsrechner.png)
+
+  **Pflanze hinzufügen.** Formular für eigene Pflanzen mit Foto, Saisonmonaten und optionalen Ertragswerten.
+
+  ![Pflanze hinzufügen](docs/screenshots/07-pflanze-hinzufuegen.png)
+
+  **Konto erstellen.** Der Dialog erklärt, welche Gastdaten übernommen werden.
+
+  ![Konto erstellen](docs/screenshots/08-konto.png)
+
+  **Mobile Ansicht in Chrome (375 px).** Navigation und Inhalte stehen untereinander.
+
+  <img src="docs/screenshots/09-mobil-uebersicht.png" alt="Übersicht auf dem Smartphone" width="260"> <img src="docs/screenshots/10-mobil-kalender.png" alt="Kalender auf dem Smartphone" width="260">
+
 - **Designentscheidungen:** Die grüne Farbwelt, klare Karten und die gemeinsame Navigation sind an das Figma-Mockup angelehnt. Saisonfenster werden als Monatsbalken gezeigt. Konkrete Termine und der Status «Offen» oder «Erledigt» erscheinen separat. Der Ertragsrechner zeigt eine Spanne, um die Schätzung verständlich zu machen.
+- **Abweichungen vom Mockup:** Das Mockup hat drei Menüpunkte (Übersicht, Pflanzen, Kalender), der Prototyp fünf. Der Saatkalender mit allgemeinen Saisonzeiten und «Mein Kalender» mit persönlichen Terminen sind getrennt, der Ertragsrechner ist ein eigener Bereich. Damit können Nutzende das allgemeine Saisonfenster einer Kultur nachschlagen, ohne dafür einen persönlichen Termin anzulegen.
 
 #### 3.4.2. Umsetzung (Technik)
-Fasst die technische Realisierung zusammen.
 - **Technologie-Stack:** SvelteKit 3, Svelte 5, TypeScript, CSS, Vite, npm und der MongoDB-Node.js-Treiber für MongoDB Atlas.
 - **Tooling:** Visual Studio Code, Git und GitHub. Für technische Prüfungen wurden `svelte-check`, der Vite-Build und isolierte Browsertests mit Testdaten eingesetzt. Der KI-Einsatz ist in Kapitel 6 beschrieben.
 - **Vorgehen bei der Implementierung:** Zuerst entstanden Pflanzenübersicht und MongoDB-Katalog, danach Pflanzendetails, Kalender und Ertragsrechner. Der Kalender wurde von Browser-Speicherung auf MongoDB erweitert. Anschliessend kamen Pflanzenformular, Phasenstatus und die Übersicht der eingeplanten Pflanzen hinzu. Technische Browserprüfungen deckten unter anderem Suche, Terminplanung und Ertragsschätzung ab.
 - **Struktur & Komponenten:** Die Hauptansichten liegen in [`src/routes/+page.svelte`](src/routes/+page.svelte). [`Shell.svelte`](src/lib/Shell.svelte) bündelt die Navigation, [`SeasonTable.svelte`](src/lib/SeasonTable.svelte) das Monatsraster. Das Formular zum Hinzufügen liegt unter [`src/routes/plants/new`](src/routes/plants/new). Die Phasen- und Ertragslogik liegen in [`calendar.ts`](src/lib/calendar.ts) und [`yield-estimates.ts`](src/lib/yield-estimates.ts).
 - **Daten & Schnittstellen:** Der Server liest die Pflanzen aus `SaatklarDB.plants`. Die [Kalender-API](src/routes/api/calendar/+server.ts) speichert Termine und ihren Status in `SaatklarDB.calendarEntries`. Gastdaten sind über Cookies dem Browserprofil zugeordnet. Bei angemeldeten Personen ermittelt der Server das Konto über die Sitzung. Der MongoDB-Zugang wird serverseitig aus der lokalen Umgebung gelesen. Der Importdatensatz und seine Dokumentation liegen unter [`data/plants`](data/plants).
+
+  ```mermaid
+  erDiagram
+    accounts ||--o{ accountSessions : "owner"
+    accounts |o--o{ calendarEntries : "owner"
+    accounts |o--o| yieldPlans : "owner"
+    accounts |o--o{ plants : "createdBy (nur eigene Pflanzen)"
+    plants |o--o{ calendarEntries : "plantId"
+    plants {
+      id _id
+      string name
+      string slug "nur Katalogpflanzen"
+      string createdBy "nur eigene Pflanzen"
+      array harvestMonths "ebenso Vorzucht, Direktsaat, Auspflanzen"
+      object yieldProfile "optional"
+    }
+    calendarEntries {
+      string _id
+      string owner
+      string plantId
+      string date
+      string activity
+      boolean completed
+    }
+    yieldPlans {
+      string _id "entspricht owner"
+      array lines
+    }
+  ```
+
+  Gastdaten liegen in MongoDB. Eine zufällige Kennung im Cookie ordnet sie dem Browserprofil zu. Ohne dieses Cookie fehlt der Zugriff auf die bisherigen Gastdaten. Ein Termin kann nach dem Löschen der eigenen Pflanze erhalten bleiben. `accountAttempts` begrenzt zusätzlich die Zahl der Anmeldeversuche.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
 - **Besondere Entscheidungen:** Die App ist direkt nutzbar. Mit einem Konto ist der Kalender geräteübergreifend verfügbar. Alte Browsertermine können ausdrücklich übernommen werden. Eigene Pflanzen lassen sich aus dem Katalog entfernen. Importierte Pflanzen sind gegen Löschen geschützt. Ertragsrichtwerte sind für den importierten Katalog hinterlegt.
+- **Navigation und Korrekturen:** Jede Pflanze erhält eine Adresse mit `view=detail&plant=…`. Private Einträge bleiben auf das berechtigte Profil beschränkt. Die Browserhistorie enthält die Hauptansichten. «Löschen» in der Terminliste entfernt nach Bestätigung nur den ausgewählten Termin.
+- **Bekannte Grenzen:** Eigene Pflanzen lassen sich nach dem Anlegen nicht bearbeiten. Die Detailadresse speichert keinen offenen Bearbeitungsentwurf.
 
 ### 3.5 Validate
 
-> **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
+- **Getestete Version:** [Commit 717a0247 vom 30. November 2026](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/717a0247c9d9bbf80ab3f85d061166aafc902db7). Die [Screenshots](docs/evaluation/version-2026-11-30) wurden nachträglich aus diesem Stand erstellt.
+- **Ziele der Prüfung:** Können Einsteiger selbstständig eine Kultur auswählen (F1), den frühesten Erntemonat finden (F2) und den Ertrag bei doppelter Anbaumenge einschätzen (F3)?
+- **Vorgehen:** Am 16. Dezember 2026 (SW 14) moderierte ich das Review vor Ort. Ich bat beide Teilnehmer, während der Bedienung laut zu denken, und hielt ihre Eindrücke fest.
+- **Stichprobe:** Zwei Mitstudenten. P1 beantwortete alle fünf Aufgaben und die drei Abschlussfragen und gab sechs weitere Rückmeldungen. Die Gartenerfahrung von P1 ist unbekannt. P2 bezeichnete sich als Laie und beantwortete alle fünf Aufgaben samt Nachfragen.
+- **Aufgaben/Szenarien:** Anfang April steht ein kleines Beet im Gemeinschaftsgarten für den ersten Gemüseanbau zur Verfügung. Die fünf Aufgaben folgen Seite 2 des [Testplans](docs/evaluation/Saatklar_Testplan_v3.pdf).
 
-- **Getestete Version:**
-- **Ziele der Prüfung:** Aus der Journey Map ergeben sich als Prüfziele eine verständliche Pflanzenauswahl für kleine Flächen, eine klare Terminplanung und eine richtig verstandene Ertragsspanne.
-- **Vorgehen:**
-- **Stichprobe:**
-- **Aufgaben/Szenarien:** Vorgeschlagenes Testszenario: Eine geeignete Pflanze für einen Balkon finden, die Vorzucht planen, den Folgeschritt im Kalender aufrufen und für drei Pflanzen eine Ertragsschätzung erstellen.
-- **Kennzahlen & Beobachtungen:**
-- **Nachweise:**
-- **Zusammenfassung der Resultate:**
-- **Abgeleitete Verbesserungen:**
+| ID | Aufgabe | Fragestellung |
+|---|---|---|
+| A1 | Am Wochenende möchtest du Saatgut kaufen. Welche zwei Gemüsesorten könntest du laut Saatklar im April aussäen? | F1 · Wie gelingt die Gemüsewahl? |
+| A2 | Dein Beet reicht nur für eine Sorte. Welche der beiden passt besser zu deinem Beet und warum? | F1 · Welche Information bestimmt die Wahl? |
+| A3 | Du möchtest mit Freunden etwas aus deiner ersten Ernte kochen. In welchem Monat könntest du frühestens dazu einladen? | F2 · Wie wird der früheste Erntemonat bestimmt? |
+| A4 | Du entscheidest selbst, wie viel du anbaust. Mit welcher Erntemenge kannst du laut Saatklar ungefähr rechnen? | F3 · Welche Anbaumenge liegt der Schätzung zugrunde? |
+| A5 | Du bekommst ein zweites, gleich grosses Beet und baust insgesamt doppelt so viel an. Wie viel könntest du jetzt insgesamt ernten? | F3 · Wie werden die Schätzungen verglichen? |
+
+- **Kennzahlen & Beobachtungen:** Für beide Personen liegen Antworten zu allen fünf Aufgaben vor. Eine von zwei Personen nannte zwei passende Aprilkulturen und einen frühesten Erntemonat. Beide gaben eine Ertragsspanne für die Ausgangsmenge an. Nur P1 nannte auch die zweite Spanne. Zeiten und Hilfestellungen sind nicht dokumentiert, daher lässt sich keine Quote selbstständig gelöster Aufgaben bestimmen.
+
+| Aufgabe | P1 | P2 |
+|---|---|---|
+| A1 · Saatgut | Karotten und Radieschen für April genannt. | Monatsfilter vermisst. Der Termin liess sich speichern, zwei Kulturen wurden nicht genannt. |
+| A2 · Auswahl | Radieschen wegen des geringen Platzbedarfs gewählt. | Ohne Monatsfilter wäre die Entscheidung geraten gewesen. |
+| A3 · Erntezeit | In den Pflanzendetails Juni als frühesten Monat gefunden. | Termin verschoben, Saisonbalken erst bei einzelnen Pflanzen gefunden. Kein Monat genannt. |
+| A4 · Ertrag | 20 Radieschenpflanzen ergeben etwa 300–700 g. | 1 m² ergibt etwa 2–4 kg pro Saison. Die Kultur ist unbekannt. |
+| A5 · Verdopplung | 40 Pflanzen ergeben etwa 600–1’400 g. | Eingabe von 1 auf 2 m² erhöht und Ergebnisse verglichen. Verdopplung vermutet, zweite Spanne nicht angegeben. |
+
+- **Nachweise:** [P1 · Kurzreview, Abschlussfragen und sechs weitere Eindrücke](docs/evaluation/SW14-P1.md), [P2 · Aufgaben, Nachfragen und Gesamteindruck](docs/evaluation/SW14-P2.md) und [Issue Map mit Prioritäten](docs/evaluation/SW14-Issue-Map.md).
+- **Zusammenfassung der Resultate:** Beide beschrieben die App insgesamt als übersichtlich. P1 fand die Navigation und Pflanzensuche einfach, während P2 ohne Monatsfilter keine begründete Auswahl traf und beim Erntezeitpunkt unsicher blieb (F1–F2). P1 bewertete den Rechner als besonders hilfreich und gab für die doppelte Pflanzenzahl die passende Spanne an, während P2 die Fläche verdoppelte und beim Vergleich unsicher blieb (F3). P1 wünschte sich konkrete Rechenbeispiele, um die benötigte Anbaufläche besser einzuschätzen.
+
+- **Abgeleitete Verbesserungen:** Die Priorität richtet sich danach, wie viele weitere Entscheidungen von einer Hürde abhängen. Aufgrund des Feedbacks habe ich den Saatkalender integriert, die Pflanzenbilder überarbeitet und die Darstellung vereinfacht. Kapitel 4 dokumentiert die Änderungen. Ob die beiden Mitstudenten die Aufgaben damit leichter lösen, wurde bisher nicht nachgeprüft.
+
+| Priorität | Anforderung und Begründung | Stand und nächste Prüfung |
+|---|---|---|
+| Hoch · A1–A2 | Im April gezielt Gemüse mit Vorzucht oder Direktsaat finden. Davon hängt die gesamte Beetwahl ab. | § 4.1.4 bietet Monat und Kategorie. Der Monatsfilter erfasst auch andere Phasen. Einen Filter «Aussaat» ergänzen und A1 wiederholen. |
+| Hoch · A3, R1, R2, R5 | Von der Übersicht zum Kalender führen und den ersten Erntemonat beim geplanten Gemüse sichtbar machen. P2 musste einzelne Pflanzen öffnen. | §§ 4.1.4–4.1.6 zeigen Saisonfenster und Folgeschritte. Prüfen, ob der erste Erntemonat ohne Umweg auffindbar ist. Mit P1 klären, welche Daten hervorgehoben werden sollen. |
+| Mittel · A4–A5, Abschluss P1 | Anhand einer Beispielkultur zeigen, wie viele Pflanzen auf die verfügbare Fläche passen. | Im Ertragsrechner ein Beispiel mit Pflanzenzahl, Platzbedarf und Ertrag ergänzen und die Umrechnung erneut prüfen. |
+| Mittel · A4–A5 | Ausgangsfläche und zweite Schätzung nebeneinander zeigen. So lässt sich die Verdopplung überprüfen. | § 4.1.1 erlaubt mehrere Schätzungen. Einen direkten Vergleich mit beiden Spannen testen. |
+| Mittel · R3–R4 | Gast- und Kontospeicherung erklären und «Auspflanzen» mit «vorgezogene Pflanze ins Freie setzen» erläutern. Beide Begriffe beeinflussen die Planung. | § 4.1.2 beschreibt die Speicherung. Verständlichkeit von Hinweisen und Begriffen erneut prüfen. |
+| Niedrig · R6 | Bilder zur Wiedererkennung einsetzen. Für eine konkrete Aufgabe ist keine Blockade durch fehlende Bilder belegt. | § 4.1.3 und die Bibliothek zeigen Fotos bzw. Illustrationen. Den gewünschten Einsatzort mit P1 klären. |
 
 ## 4. Erweiterungen [Optional]
-Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
+Übung 11 verlangt einen vollständigen Hauptablauf, eine datenbankgestützte Übersicht und eine Ansicht zur Erfassung oder Bearbeitung. In Saatklar führt dieser Ablauf von der Pflanzenbibliothek über die Terminplanung bis zum abgeschlossenen Termin in «Mein Kalender». SvelteKit-Komponenten, MongoDB, GitHub und Deployment sind Teil der technischen Basis.
 
-> **Hinweis zur Bewertung:** Nur dokumentierte Erweiterungen werden bewertet. Für nicht dokumentierte Erweiterungen oder Erweiterungen, deren Beschreibung bzw. Nachweise die folgenden Vorgaben nicht erfüllen, werden keine Punkte vergeben.
+**Überarbeitung nach dem Review vom 16. Dezember**
 
-> **Verbindliche Struktur:** Jede Erweiterung muss vollständig und exakt nach dem Schema des jeweiligen Unterkapitels beschrieben werden. Alle Felder sind mit unveränderten Bezeichnungen und in der vorgegebenen Reihenfolge auszufüllen. Wiederholt das Schema für jede weitere Erweiterung und nummeriert die Einträge fortlaufend (4.1.2, 4.1.3 bzw. 4.2.2, 4.2.3). Zusätzliche Erläuterungen innerhalb der Felder sind möglich.
-
-> **Erforderliche Nachweise:** Fügt zu jeder Erweiterung nach Möglichkeit mindestens einen aussagekräftigen Screenshot mit kurzer Erläuterung ein. Falls ein Screenshot nicht sinnvoll möglich ist, begründet dies kurz im Feld «Nachweise» und gebt einen anderen geeigneten Nachweis an. Bei Erweiterungen mit Code sind zusätzlich die relevanten Codestellen zu referenzieren, beispielsweise durch Links auf Dateien und die betreffenden Funktionen oder Zeilenbereiche.
+| Rückmeldung | Änderung gegenüber dem Teststand | Nachweis |
+|---|---|---|
+| P2 vermisste einen Monatsfilter und fand die Saisonbalken erst in den Pflanzendetails (A1–A3). | Der neue Saatkalender zeigt mehrere Kulturen im Jahresverlauf. Der gewählte Monat wird hervorgehoben. Die persönliche Terminplanung bleibt unter «Mein Kalender» erreichbar. | [23.12. · 6f91fb0](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/6f91fb046a4c21493e66898c6f822e70e40c9644) · [Pflanzendetail im Test](docs/evaluation/version-2026-11-30/03-pflanzendetail.png) · [Neue Jahresansicht](docs/screenshots/04-saatkalender.png) |
+| P1 regte Bilder an (R6). | Ich habe für die 100 Katalogpflanzen individuelle Illustrationen eingefügt, damit sich die Kulturen in der Bibliothek leichter unterscheiden lassen. | [23.12. · 6f91fb0](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/6f91fb046a4c21493e66898c6f822e70e40c9644) · [Bibliothek vorher](docs/evaluation/version-2026-11-30/02-pflanzen.png) · [nachher](docs/screenshots/02-pflanzenbibliothek.png) |
+| P1 wünschte mehr Übersicht und fragte nach dem Bezug zwischen Plan und Kalender (R1, R5). | Die Startseite bündelt Aufgaben und saisonale Vorschläge. «Alle im Saatkalender ansehen» öffnet die Jahresansicht mit dem passenden Monat. Die Pflanzenliste im persönlichen Kalender lässt sich einklappen. | [27.12. · 64bfbd7](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/64bfbd765613999a10142c20a28bf702a87b8194) · [Übersicht vorher](docs/evaluation/version-2026-11-30/05-start-mit-aufgaben.png) · [nachher](docs/screenshots/01-uebersicht.png) |
 
 ### 4.1 Software-Erweiterungen
-Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototyp.
-
 #### 4.1.1 Ertragsrechner und Ertragsplanung
 - **Beschreibung & Nutzen:** Der Ertragsrechner schätzt die saisonale Ernte für eine ausgewählte Pflanze. Als Eingabe dienen die Fläche oder die Pflanzenanzahl. Mehrere Schätzungen können zu einer Ertragsplanung mit Gesamtertrag zusammengestellt werden.
 - **Abgrenzung zum Mindestumfang:** Im Saatklar-Konzept ist der Rechner als optionale Ergänzung zum Kernablauf der Pflanzen- und Terminplanung vorgesehen.
 - **Umsetzung:** Richtwerte je Pflanze werden auf die eingegebene Anbaufläche oder Pflanzenanzahl umgerechnet. Bei Flächeneingaben verwendet Saatklar einen angenommenen Platzbedarf. Die Ertragsplanung summiert Unter- und Obergrenzen über alle hinzugefügten Einträge.
-- **Nachweise:** Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md).
-- **Bezug zur Evaluation:** Nein. Die Funktion stammt aus dem Projektkonzept.
+- **Nachweise:** Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md). Relevante Funktionen: `estimateYield`, `savePlan` und `POST` in [`api/yield-plan`](src/routes/api/yield-plan/+server.ts).
+
+  <img src="docs/screenshots/06-ertragsrechner.png" alt="Ertragsrechner mit Ertragsplanung" width="480">
+
+  Der Rechner zeigt für 2 m² Tomaten 4–8 kg. Die bereits gespeicherte Position darunter bezieht sich auf 1 m².
+
+- **Bezug zur Evaluation:** Nein. A4–A5 prüfen den bereits vorhandenen Rechner. P1 verglich 20 und 40 Pflanzen und wünschte sich Flächenbeispiele. P2 verglich zwei Flächen, blieb bei der Interpretation unsicher.
+
+#### 4.1.2 Benutzerkonto mit Übernahme der Gastdaten
+- **Beschreibung & Nutzen:** Gartenplanung läuft über Monate und auf mehreren Geräten. Mit einem Konto bleiben Termine, Ertragsplanung und eigene Pflanzen verfügbar. Die App ist weiterhin ohne Anmeldung nutzbar, damit der Einstieg einfach bleibt.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Speicherung, aber keine Benutzerverwaltung.
+- **Umsetzung:** Registrierung, Anmeldung und Abmeldung laufen über eine Server-Schnittstelle. Passwörter werden als gesalzene PBKDF2-Werte gespeichert, Sitzungstoken nur als Hash. Das Cookie ist HttpOnly. Anmeldeversuche sind pro Name und IP-Adresse begrenzt. Die Gastdaten wechseln bei der Registrierung in einer Transaktion zum Konto.
+- **Nachweise:** Frontend [`Account.svelte`](src/lib/Account.svelte), Backend `POST` in [`api/account`](src/routes/api/account/+server.ts) sowie `authenticate`, `passwordHash` und `allowAttempt` in [`account.ts`](src/lib/server/account.ts), Sitzungsprüfung in [`hooks.server.ts`](src/hooks.server.ts). Prüfung im [Arbeitsprotokoll, 6.4.7](docs/KI/KI-Arbeitsprotokoll.md).
+
+  <img src="docs/screenshots/08-konto.png" alt="Benutzerkonto mit Übernahme der Gastdaten" width="480">
+
+  Der Registrierungsdialog erklärt vor dem Speichern, welche Gastdaten übernommen werden.
+
+- **Bezug zur Evaluation:** Nein. R3 fragt nach lokaler Speicherung. Das Konto ermöglicht den geräteübergreifenden Zugriff, während Gastdaten an das Browserprofil gebunden bleiben.
+
+#### 4.1.3 Private eigene Pflanzen mit Foto und Ertragswerten
+- **Beschreibung & Nutzen:** Wer eine Sorte anbaut, die im Katalog fehlt, kann sie mit Foto, Saisonmonaten und eigenen Ertragswerten ergänzen. Diese Pflanze funktioniert danach auch im Kalender und im Ertragsrechner. Andere Personen sehen sie nicht.
+- **Abgrenzung zum Mindestumfang:** Das Anlegen einer Pflanze gehört zum Mindestumfang. Foto-Upload, Ertragsprofil, umfangreiche Validierung und private Sichtbarkeit gehen darüber hinaus.
+- **Umsetzung:** Der Browser verkleinert das Bild auf höchstens 800 Pixel und 420 000 Byte. Der Server prüft und kodiert es neu. Alle Abfragen sind auf den Katalog und die Einträge der eigenen Person begrenzt.
+- **Nachweise:** Frontend `preparePhoto` in [`plants/new/+page.svelte`](src/routes/plants/new/+page.svelte), Backend `actions` in [`plants/new/+page.server.ts`](src/routes/plants/new/+page.server.ts), Sichtbarkeit `visiblePlants` in [`custom-plants.ts`](src/lib/server/custom-plants.ts), Bildausgabe in [`api/plant-images`](src/routes/api/plant-images/[id]/+server.ts). Prüfung im [Arbeitsprotokoll, 6.4.3, 6.4.4 und 6.4.10](docs/KI/KI-Arbeitsprotokoll.md).
+
+  <img src="docs/screenshots/07-pflanze-hinzufuegen.png" alt="Private eigene Pflanzen mit Foto und Ertragswerten" width="480">
+
+  Das Formular bündelt Fotoauswahl, Saisonmonate und optionale Ertragsangaben.
+
+- **Bezug zur Evaluation:** Nein. Auf R6 reagierte ich mit Illustrationen für die Katalogpflanzen. Der Foto-Upload für eigene Pflanzen ist eine separate Funktion.
+
+#### 4.1.4 Saatkalender als Jahresübersicht
+- **Beschreibung & Nutzen:** Alle Pflanzen sind auf einer Zeitachse vergleichbar. Mit dem Monatsfilter lässt sich herausfinden, was gerade ansteht. Ein Klick auf einen Balken startet die Terminplanung mit vorausgewählter Tätigkeit.
+- **Abgrenzung zum Mindestumfang:** Der persönliche Kalender mit Terminen deckt den Mindestumfang ab. Der Saatkalender ist eine zusätzliche visuelle Ansicht mit eigenen Filtern und Sortierung.
+- **Umsetzung:** Die Funktion `seasonSegments` wählt pro Pflanze einen Aussaatweg und teilt überschneidende Monate auf, damit eine einzige lesbare Zeile entsteht. Frühere Entwürfe mit mehreren Farben pro Monat wurden verworfen, weil sie unruhig wirkten.
+- **Nachweise:** `seasonSegments`, `sowingRows` und `planFromTable` in [`+page.svelte`](src/routes/+page.svelte). Die Entwurfsschritte stehen im [Arbeitsprotokoll, 6.4.5](docs/KI/KI-Arbeitsprotokoll.md).
+
+  <img src="docs/screenshots/04-saatkalender.png" alt="Saatkalender als Jahresübersicht" width="480">
+
+  Der markierte April zeigt pro Gemüse, welche Phase gerade ansteht.
+
+- **Bezug zur Evaluation:** Ja. A1–A3 und R5 betreffen die Übersicht. Der Saatkalender bündelt Monatsfilter und Saisonbalken. Ein Treffer im April kann auch eine andere Phase als Aussaat zeigen.
+
+#### 4.1.5 Automatische Vorschläge für nächste Schritte
+- **Beschreibung & Nutzen:** Saatklar leitet aus einem geplanten oder erledigten Termin ab, was danach ansteht und in welchen Monaten. Nutzende müssen die Reihenfolge Vorzucht, Auspflanzen, Ernte nicht selbst nachschlagen.
+- **Abgrenzung zum Mindestumfang:** Die Vorschläge leiten aus gespeicherten Terminen weitere Tätigkeiten und Zeitfenster ab. Das ergänzt die Erfassung und Anzeige der Termine.
+- **Umsetzung:** Reine Funktionen berechnen die nächsten Zeitfenster auch über den Jahreswechsel und verknüpfen sie mit bereits geplanten Terminen.
+- **Nachweise:** `followingWindows` und `calendarProgress` in [`calendar.ts`](src/lib/calendar.ts), Anzeige im Bereich «Meine Pflanzen».
+
+  <img src="docs/screenshots/15-folgeschritte.png" alt="Automatische Vorschläge für nächste Schritte" width="480">
+
+  Nach der Vorzucht zeigt Saatklar den gebuchten 18. Mai und bietet für Juli bis Oktober die Aktion «Ernte planen» an.
+
+- **Bezug zur Evaluation:** Nein. A3 betrifft die Suche nach dem Erntemonat. Die Vorschläge zeigen mögliche Folgephasen zur ausgewählten Pflanze.
+
+#### 4.1.6 Übersicht mit Kennzahlen und saisonalen Vorschlägen
+- **Beschreibung & Nutzen:** Die Startseite beantwortet sofort, was zu tun ist und was sich im aktuellen oder nächsten möglichen Monat anbauen lässt. Offene Aufgaben lassen sich dort direkt abschliessen.
+- **Abgrenzung zum Mindestumfang:** Eine einfache Übersichtsseite gehört zum Mindestumfang. Kennzahlen, direkte Aktionen und saisonale Empfehlungen sind zusätzlich.
+- **Umsetzung:** Die Vorschläge entstehen aus dem aktuellen Datum und den Saisonfenstern des Katalogs.
+- **Nachweise:** `seasonal`, `upcoming` und `nextTasks` in [`+page.svelte`](src/routes/+page.svelte).
+
+  <img src="docs/screenshots/01-uebersicht.png" alt="Übersicht mit Kennzahlen und saisonalen Vorschlägen" width="480">
+
+  Auf der Startseite stehen fällige Aufgaben neben den saisonalen Vorschlägen.
+
+- **Bezug zur Evaluation:** Ja. Die vereinfachte Übersicht greift R1 und R5 auf. Welche Angaben P1 mit «Daten hervorheben» (R2) meinte, bleibt offen.
+
+#### 4.1.7 Navigation, Terminkorrektur und Fehlerseiten
+- **Beschreibung & Nutzen:** Wer zwei Pflanzen vergleicht, kann über die Browserhistorie zurückgehen und eine Detailseite erneut öffnen. Ein versehentlich angelegter Termin lässt sich einzeln entfernen.
+- **Abgrenzung zum Mindestumfang:** Die Detailadresse bleibt beim Neuladen erhalten. Das Löschen eines einzelnen Termins ergänzt die bisherige Sammelaktion für eine Pflanze.
+- **Umsetzung:** `navigate` schreibt die Ansicht und bei Details die Pflanzenkennung in die URL. `removeEntry` fragt vor dem Löschen nach. Der Server prüft die Terminkennung zusammen mit der Besitzerkennung. Bei unbekannter Adresse oder vorübergehend nicht verfügbaren Gartendaten führt eine deutsche Fehlerseite zurück zur Übersicht.
+- **Nachweise:** [Ansichten](src/routes/+page.svelte), [Kalender-API](src/routes/api/calendar/+server.ts), [Fehlerseite](src/routes/+error.svelte), [Laden der Gartendaten](src/routes/+page.server.ts), [Ertragsplan-API](src/routes/api/yield-plan/+server.ts) und [technische Prüfungen](#7-anhang-optional).
+- **Bezug zur Evaluation:** Nein. Diese Ergänzungen vom 28. Dezember stammen aus der technischen Überprüfung. Die Aufgaben A1–A5 erfassten weder das Löschen noch das Verhalten bei Fehlern.
+
+**Einzelnen Termin löschen.** Im [Kalender vor dem Löschen](docs/screenshots/05-mein-kalender.png) stehen drei Apriltermine. Nach der Bestätigung entfällt nur die Direktsaat der Radieschen. Karotte und Gurke bleiben sichtbar.
+
+![Erfolgsmeldung und zwei verbleibende Termine im April](docs/screenshots/11-termin-geloescht.png)
+
+**Detailadresse und Fehlerfälle.** Die [Tomatendetails](docs/screenshots/03-pflanzendetail.png) wurden nach dem Neuladen der Detailadresse aufgenommen. Bei einer [unbekannten Pflanzenkennung](docs/screenshots/12-pflanze-nicht-verfuegbar.png) führt die App zurück zur Bibliothek. Eine unbekannte Seitenadresse und eine unerreichbare Datenbank lösen unterschiedliche Meldungen aus.
+
+| Unbekannte Adresse · HTTP 404 | Simulierter Datenbankausfall · HTTP 503 |
+|---|---|
+| ![Seite nicht gefunden](docs/screenshots/13-fehlerseite.png) | ![Saatklar ist gerade nicht verfügbar](docs/screenshots/14-datenbankausfall.png) |
 
 ### 4.2 Weitere Erweiterungen
-Hierzu gehören beispielsweise zusätzliche Methoden, Planungs- und Analyseartefakte, Verbesserungen der Projektorganisation oder Anpassungen eines KI-Agenten-Workflows.
+#### 4.2.1 Rückverfolgbarkeit von Anforderungen und Testbefunden
+- **Beschreibung & Nutzen:** Fünf User Stories verbinden Bedürfnisse von Lara und Monika mit prüfbaren Kriterien.
+- **Abgrenzung zum Mindestumfang:** Über die User Stories aus Vorlesung 12 hinaus verbindet die Matrix konkrete Befunde mit Implementierung, Nachweis und erneut prüfbarem Abnahmekriterium.
+- **Umsetzung:** Für fünf Prüfbereiche wurden die Abhängigkeiten untersucht. Wenn A1 scheitert, soll A2 zusätzlich mit vorgegebenen Kulturen geprüft werden. Damit lässt sich die Vergleichsfunktion separat beurteilen.
+- **Nachweise:** Die [Matrix mit Prüfwegen](docs/Anforderungen.md) enthält direkte Verweise auf Protokolle, Code und Bilder. Ein statisches Bildschirmfoto würde diese Verknüpfungen verlieren.
+- **Bezug zur Evaluation:** Ja. Die Abhängigkeit von A2 zu A1 zeigt sich in den Antworten von P2.
 
-#### 4.2.1 [Titel der Erweiterung]
-- **Beschreibung & Nutzen:**
-- **Abgrenzung zum Mindestumfang:**
-- **Umsetzung:**
-- **Nachweise:**
-- **Bezug zur Evaluation:**
+#### 4.2.2 Automatisierte Regressionstests
+- **Beschreibung & Nutzen:** Sechs wiederholbare Prüfungen sichern Kalenderdaten, Saisonwechsel und Ertragsberechnung ab.
+- **Abgrenzung zum Mindestumfang:** Die Fachlogik lässt sich getrennt von Oberfläche und Datenbank prüfen.
+- **Umsetzung:** Node.js 24 und `npm test` genügen. Die Tests verwenden synthetische Daten.
+- **Nachweise:** Die Prüfungen laufen ohne eigene Oberfläche. Die [ausführbaren Tests](tests/planning.test.mjs) mit [Kalenderlogik](src/lib/calendar.ts) und [Ertragsberechnung](src/lib/yield-estimates.ts) sowie das [Prüfprotokoll](docs/KI/KI-Arbeitsprotokoll.md#6412-technische-prüfung-am-28122026) belegen Eingaben, Erwartungen und Ergebnis.
+- **Bezug zur Evaluation:** Ja, für den Fall A5. Der Test prüft rechnerisch die Verdopplung. Ob die Darstellung verständlich ist, bleibt offen.
 
 ## 5. Projektorganisation [Optional]
 
-> **Hinweis:** Verbesserungen der Projektorganisation, für die Erweiterungspunkte beansprucht werden, müssen nach dem Schema in Kap. 4.2 dokumentiert werden. Verweist dort bei Bedarf auf die Beschreibung in diesem Kapitel, um Wiederholungen zu vermeiden.
-
-Beispiele:
-- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` enthält Ansichten, Serveraktionen und APIs, `src/lib` Komponenten und Fachlogik, `data/plants` den Import und Quellenhinweise.
-- **Issue-Management:**
-- **Commit-Praxis:** Die Entwicklung wird mit Git versioniert.
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` enthält Ansichten, Serveraktionen und APIs, `src/lib` Komponenten und Fachlogik, `data/plants` den Import und Quellenhinweise, `docs` Artefakte, Evaluation, Screenshots und KI-Unterlagen.
+- **Commit-Praxis:** Bis zum 27.12.2026 wurden überwiegend Tagesstände mit Datum gespeichert. Der [Ausgangsstand der Überarbeitung](https://github.com/Benjamin-dell/Saatklar_Prototyping/tree/64bfbd7) ermöglicht den Vergleich.
 
 ## 6. KI-Deklaration
 
-**Stand 27. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
+**Stand 28. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Die frühere Deklaration nennt für ChatGPT «GPT-6.1 laut PDFs». Die genaue Modellversion liess sich bei der Aufarbeitung nicht unabhängig bestätigen.
+- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Der [KI-Hinweis auf Seite 6](docs/artefakte/06-happy-path.png) nennt ChatGPT (GPT-6.1) als Unterstützung bei der Ausarbeitung der Konzeptdokumentation und hält die Prüfung durch den Verfasser fest. Claude (Modell Claude Opus 5.6) wurde am 28.12.2026 über einen Studienkollegen für Anforderungsabgleich, Überarbeitung der README, den [Agentenentwurf](docs/KI/Agentenentwurf.md), Prompts und Screenshots eingesetzt.
 - **Zweck & Umfang:** Codex analysierte und änderte den SvelteKit-Code, ergänzte Datenbankzugriffe, Pflanzenformular, Kalender und Ertragsrechner und erstellte 100 SVG-Illustrationen programmatisch. Codex führte technische Prüfungen durch, verglich den Projektstand mit den Bewertungskriterien und formulierte Teile der README einschliesslich dieser Deklaration und des Arbeitsprotokolls.
-- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
+- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg erarbeitete die Workflows und die visuelle Gestaltung des Figma-Mockups eigenständig und ohne KI. Er stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
 
 ### 6.2 Vorgehen mit KI
 - **Arbeitsablauf & Aufgabenverteilung:** Benjamin beschrieb gewünschte Funktionen und gab Rückmeldungen zu Zwischenständen. Codex untersuchte die betroffenen Dateien, implementierte Änderungen direkt im Projekt und prüfte ausgewählte Abläufe. Beim Saatkalender führten mehrere Rückmeldungen zur Vereinfachung der Zeitachse.
@@ -174,21 +381,57 @@ Beispiele:
 - **Konfiguration & Werkzeuge:** Codex arbeitete im lokalen Projekt mit Dateizugriff, Terminal und Git-Historie. Für die technischen Browserprüfungen im Dezember steuerte Codex Chrome über Playwright in einem separaten Testprofil. Die temporären Testskripte und Bildschirmaufnahmen sind im geprüften Git-Stand nicht enthalten.
 - **Prüfung & Überarbeitung:** Codex führte `npm run check`, `npm run build` und ausgewählte Browserabläufe aus. Ein Test zeigte, dass die Bildauswahl zuvor ausgefüllte Felder leerte. Nach einer Korrektur der Feldbindungen gelang der Speichervorgang. Die Berechnung für vier Pflanzen und für 1 m² lieferte bei identischen Annahmen jeweils 2–4,8 kg. Weitere Beispiele und Grenzen stehen im Arbeitsprotokoll.
 
+Die [Projektanweisung](AGENTS.md) trennt neue Bildschirmaufnahmen von historischen Testbelegen. Bei der Prüfung von Kapitel 4.1.5 zeigte die [Monatsansicht](docs/screenshots/05-mein-kalender.png) die Folgeschritte nicht. Codex wählte deshalb die Tomate aus und nahm die [geöffneten Folgeschritte](docs/screenshots/15-folgeschritte.png) mit simulierten Terminen auf. So sind ein verbindlicher Termin und ein ungefähres Zeitfenster im selben Bild überprüfbar.
+
 ### 6.3 Reflexion
 
 Der Saatkalender zeigt, wie eine technisch vollständige Darstellung die Orientierung erschweren kann. Bei mehreren Tätigkeiten pro Monat wechselten die Farben so häufig, dass die einzelnen Phasen schwer zu verfolgen waren. Auf Benjamins Rückmeldung hin zeigt die Übersicht einen möglichen Ablauf. Wer eine alternative Aussaatzeit sucht, findet die vollständigen Zeitfenster in den Pflanzendetails.
 
-Der Fehler beim Bild-Upload wurde erst beim Ausfüllen des Formulars in Chrome sichtbar. Für vergleichbare Änderungen ist es deshalb sinnvoll, auch die Kombination mehrerer Eingaben und den Zustand nach dem Neuladen zu prüfen. Die Rechentests belegen die Umrechnung der hinterlegten Werte. Die [Ertragsannahmen](data/plants/QUELLEN.md) erfordern weiterhin eine fachliche Prüfung. Wie verständlich die Oberfläche für Gartenanfängerinnen und Gartenanfänger ist, bleibt durch eine Nutzerevaluation zu klären.
+Der Fehler beim Bild-Upload wurde erst beim Ausfüllen des Formulars in Chrome sichtbar. Für vergleichbare Änderungen ist es deshalb sinnvoll, auch die Kombination mehrerer Eingaben und den Zustand nach dem Neuladen zu prüfen. Die Rechentests belegen die Umrechnung der hinterlegten Werte. Die [Ertragsannahmen](data/plants/QUELLEN.md) erfordern weiterhin eine fachliche Prüfung. Die Rückmeldungen aus SW 14 zeigen, weshalb technische Tests allein nicht genügen. P2 konnte einen Termin speichern und war dennoch unsicher, ob die Aussaat im April passt.
 
-### 6.4 Arbeitsprotokoll und Prompts
+**Arbeitsprotokoll und Prompts**
 
-Das [KI-Arbeitsprotokoll](docs/KI/KI-Arbeitsprotokoll.md) enthält die Chronologie der Entwicklung, Originalprompts, Entscheidungen, Fehlerkorrekturen und Testergebnisse. Weitere KI-gestützte Arbeiten werden dort dokumentiert.
+Das [KI-Arbeitsprotokoll](docs/KI/KI-Arbeitsprotokoll.md) enthält die Chronologie der Entwicklung, Originalprompts, Entscheidungen, Fehlerkorrekturen und Testergebnisse. Die [Prompt-Sammlung](docs/KI/prompts/README.md) enthält zusätzlich vorgeschlagene Aufträge mit ihrem Bearbeitungsstand. Die Einträge im Arbeitsprotokoll dokumentieren die tatsächlich ausgeführten Arbeiten.
 
 ## 7. Anhang [Optional]
 
-> **Hinweis zu Quellen und Urheberrecht:** Bei Verwendung fremder Inhalte (z. B. Code, Texte, Bilder, Icons, Vorlagen oder Modelle) sind die Quellen und die geltenden Lizenzen bzw. Nutzungsbedingungen anzugeben und einzuhalten. Diese Angaben sind verpflichtend, auch wenn der Anhang weggelassen wird. Sie können alternativ an den betreffenden Stellen der Dokumentation oder in einer verlinkten Quellenübersicht im Repository stehen. Erforderliche Hinweise direkt im Code oder bei verwendeten Inhalten bleiben zusätzlich bestehen.
+[Abgabecheckliste und Ablauf für das Video](docs/Abgabe.md)
 
-Beispiele:
-- **Quellen:** Pflanzendaten und Ertragsannahmen siehe [`QUELLEN.md`](data/plants/QUELLEN.md). Die Quellen der frühen Konzeptrecherche sind in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» aufgeführt.
-- **Testskript & Materialien:**
-- **Rohdaten/Auswertung:**
+- **Quellen:** Pflanzendaten und Ertragsannahmen siehe [`QUELLEN.md`](data/plants/QUELLEN.md). Die 100 Pflanzenillustrationen in `static/plants` wurden mit KI programmatisch erzeugt, ohne fremde Vorlagen. Die Quellen der frühen Konzeptrecherche sind in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» aufgeführt.
+- **Testskript & Materialien:** [Protokollvorlage](docs/evaluation/Testprotokoll-Vorlage.md). [Testplan v3](docs/evaluation/Saatklar_Testplan_v3.pdf).
+- **Rohdaten/Auswertung:** [P1 · Aufgaben und Eindrücke](docs/evaluation/SW14-P1.md) und [P2 · Aufgaben und Nachfragen](docs/evaluation/SW14-P2.md).
+
+**Lokal starten und bedienen**
+
+Die Entwicklung und die unten aufgeführten Tests wurden mit Node.js 24 durchgeführt. Für die App wird eine MongoDB-Verbindung benötigt.
+
+1. Im Projektordner `npm ci` ausführen.
+2. [`.env.example`](.env.example) nach `.env` kopieren und `DB_URI` auf eine eigene Entwicklungsdatenbank setzen. Die Anwendung verwendet den Datenbanknamen `SaatklarDB`.
+3. Für einen leeren Katalog zuerst `node data/plants/import-plants.mjs --dry-run` ausführen. Danach mit `node --env-file=.env data/plants/import-plants.mjs` importieren. Der [Import](data/plants/README_IMPORT.md) aktualisiert vorhandene Einträge anhand des Namens.
+4. `npm run dev` starten und die im Terminal angezeigte Adresse öffnen.
+
+**Vom Saatkalender zum ersten Termin**
+
+1. In **Saatkalender** die Kategorie Gemüse und den Monat April wählen. Die hervorgehobene Spalte zeigt, welche Phase in den April fällt. Für eine Aussaat auf Vorzucht oder Direktsaat achten.
+2. In der **Pflanzenbibliothek** nach der Kultur suchen und «Details ansehen» öffnen. Standort, Platzbedarf und Saisonablauf vergleichen. Die Detailadresse lässt sich erneut aufrufen. Bei privaten Pflanzen braucht es dasselbe Profil.
+3. Tätigkeit und Datum wählen und den Termin speichern. In **Mein Kalender** den Monat öffnen. «Bearbeiten» ändert den Termin, «Löschen» entfernt nach Bestätigung nur diesen Eintrag. Über «Meine Pflanzen» lassen sich alle Termine einer Pflanze gemeinsam entfernen.
+4. Erledigte Tätigkeiten markieren oder wieder öffnen. Unter **Ablauf und Saisonfenster** lassen sich die folgenden Phasen und bereits geplante Termine prüfen.
+5. Im **Ertragsrechner** dieselbe Kultur für 1 m² und 2 m² vergleichen. Bei unveränderten Annahmen verdoppeln sich beide Grenzen vor der Rundung. Die Ertragsplanung summiert hinzugefügte Positionen. Für zwei alternative Szenarien die Einzelwerte vergleichen.
+
+**Eigene Pflanzen und Konto**
+
+- **Pflanzenbibliothek → Pflanze hinzufügen** öffnet das Formular. Foto und Ertragswerte sind optional. «Nur eigene Pflanzen» zeigt private Einträge. Beim Löschen einer eigenen Pflanze bleiben bestehende Termine erhalten. Katalogpflanzen sind geschützt.
+- **Gastzugang.** Das Cookie im Browserprofil ermöglicht den Zugriff auf gespeicherte Gastdaten. Für ältere lokal gespeicherte Termine erscheint bei Bedarf «Browsertermine übernehmen». Die Browserkopie bleibt erhalten.
+- **Anmelden → Neues Konto erstellen.** Ein Benutzername und ein Passwort mit mindestens zwölf Zeichen sind erforderlich. Bei der Registrierung werden Gasttermine, Ertragsplanung und eigene Pflanzen übernommen. Beim Anmelden an einem bestehenden Konto bleiben Gastdaten getrennt.
+- **Abmelden** ist über den Benutzernamen möglich. Die Sitzung endet nach 30 Tagen. Eine Passwortwiederherstellung ist derzeit nicht verfügbar.
+
+**Technische Prüfungen**
+
+| Prüfung | Durchführung und Umfang |
+|---|---|
+| Fachlogik | `npm test` führt [sechs Tests](tests/planning.test.mjs) für Kalenderdaten, Saisonwechsel und Ertrag aus. |
+| Katalog | `node data/plants/import-plants.mjs --dry-run` prüft die Importdatei ohne Datenbankzugriff. |
+| Typen und Build | `npm run check` prüft Svelte und TypeScript. `npm run build` erstellt den Netlify-Build. |
+| Browser und Fehlerfälle | [Prüfprotokoll vom 28. Dezember](docs/KI/KI-Arbeitsprotokoll.md#6412-technische-prüfung-am-28122026) mit Chrome bei 375 und 1280 Pixeln, simulierten Daten sowie separaten HTTP-Prüfungen für 404 und 503. |
+
+Diese Prüfungen ergänzen das [Onsite-Review](#35-validate). Eine erneute Evaluation der überarbeiteten Oberfläche mit Testpersonen steht aus.

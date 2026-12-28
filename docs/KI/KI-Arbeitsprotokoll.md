@@ -1,6 +1,8 @@
 # Saatklar – KI-Arbeitsprotokoll und Prompts
 
-**Stand 27. Dezember 2026** · Benjamin Anderegg · [Zur KI-Deklaration](../../README.md#6-ki-deklaration)
+**Stand 28. Dezember 2026** · Benjamin Anderegg · [Zur KI-Deklaration](../../README.md#6-ki-deklaration)
+
+Die Einträge bilden den jeweiligen Entwicklungsstand ab. Für die aktuelle Bedienung siehe [Kapitel 7](../../README.md#7-anhang-optional). Die [Prompt-Sammlung](prompts/README.md) ist ein Archiv von Vorschlägen.
 
 Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die zitierten Prompts sind wörtliche Auszüge aus Benjamins Nachrichten, einschliesslich der ursprünglichen Schreibweise.
 
@@ -137,3 +139,75 @@ Die Prüfung in Chrome umfasste die Navigation bei 1280 und 375 Pixeln Breite so
 Benjamin wünschte, dass eigene Pflanzen nach dem erneuten Anmelden verfügbar bleiben. Codex begrenzte die Datenbankabfragen auf den gemeinsamen Katalog und die Einträge des angemeldeten Kontos oder Gastbrowsers. Damit ersetzt diese Änderung die öffentliche Sichtbarkeit eigener Pflanzen aus Abschnitt 6.4.7. Fotos, Kalenderbuchungen, Importe und Löschaktionen prüfen die Zuordnung ebenfalls. Neue Pflanzen erhalten eine vom Besitzer und Namen abgeleitete Kennung, damit mehrere Konten denselben Namen verwenden können. Ein vorgefundener älterer Eintrag ohne Besitzer bleibt unverändert gespeichert und ausgeblendet.
 
 Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lokal in Chrome mit zwei temporären Konten. Ein Gast erfasste eine Pflanze mit Foto und übernahm sie bei der Registrierung. Das zweite Konto sah zunächst nur 100 Katalogpflanzen. Fremde Bildabrufe, Terminbuchungen, Importe und Löschversuche wurden abgewiesen. Das zweite Konto konnte eine eigene gleichnamige Pflanze anlegen. Nach der Anmeldung mit dem ersten Konto im zweiten Browserprofil war die ursprüngliche Pflanze samt Bild verfügbar. Die Testdaten wurden entfernt. Typprüfung und Build waren erfolgreich.
+
+## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
+
+**Werkzeug.** Claude (Modell Claude Opus 5.6), eingesetzt über einen Studienkollegen, der Benjamin die Ergebnisse als ZIP-Datei übergab.
+
+**Auftrag, auszugsweise im Original**
+
+> Readme verbessern, dass die Anforderungen vom Modul erreicht werden
+> KI AGENTS.MD erstellen
+> Feedback aus Semesterwoche 14 soll im Reamdme festgehalten werden aber weis nicht wie
+
+**Umsetzung.** Claude verglich den Stand `64bfbd7` mit den Bewertungskriterien des Moduls (Unterlagen FS26). In der README ergänzte Claude Screenshots mit Beschreibungen, Diagramme zu Phasen, Ablauf und Datenmodell, bekannte Grenzen sowie die Beschreibungen der bereits umgesetzten Erweiterungen 4.1.2 bis 4.1.6. Kapitel 3.5 erhielt eine Tabellenstruktur ohne Resultate. Anleitungstexte der Vorlage wurden entfernt, die Bedienungsanleitung kam in den Anhang. Das Paket enthielt den [Agentenentwurf](Agentenentwurf.md), die Prompt-Sammlung, `.env.example` und die Protokollvorlage. Der Anwendungscode blieb unverändert.
+
+**Prüfung.** `npm run check` und `npm run build` liefen fehlerfrei. Claude startete die App lokal mit einer separaten Testdatenbank (FerretDB statt MongoDB) und prüfte in Chrome Terminplanung, doppelte Termine, Abschliessen, Suche, Details und Ertragsplanung sowie die Seitenbreite bei 375 Pixeln. Dabei fielen Schwächen auf: Die Zurück-Taste wechselt nicht zwischen den Ansichten, Pflanzendetails gehen beim Neuladen verloren, einzelne Termine lassen sich nicht löschen und bei Datenbankausfall erscheint eine englische Fehlerseite.
+
+**Grenzen.** Registrierung, Anmeldung und Foto-Upload wurden dabei nicht erneut geprüft. Die Screenshots der Version vom 30.11.2026 wurden nachträglich aus dem Commit `717a024` erzeugt. Damals fehlten persönliche Angaben zur Evaluation. Die Nachträge 6.4.13 und 6.4.14 dokumentieren die später erhaltenen Angaben.
+
+## 6.4.12 Technische Prüfung am 28.12.2026
+
+**Auftrag an Codex.** «Schau dir dies an nimm dies und verwende es für meine App um die best möglichste Note zu erhalten. Falls fragen besten gerne rückfragen»
+
+**Umsetzung.** Codex verglich das Paket mit Commit 64bfbd7, integrierte die Dokumentation und legte die vorgeschlagene Agentenkonfiguration als [Entwurf](Agentenentwurf.md) ab. Der lokale Testplan v3 fragt nach der Erntezeit. Deshalb ersetzte Codex die in der Vorlage vorgeschlagene Frage zur Terminplanung. Codex ergänzte User Stories, technische Tests, Detailadressen, Browsernavigation, das Löschen einzelner Termine und deutsche Fehlerseiten.
+
+**Prüfung.** Sechs Tests mit Node.js 24 bestanden. Svelte meldete keine Fehler oder Warnungen, der Netlify-Build gelang. Lokale HTTP-Aufrufe ergaben für eine unbekannte Adresse 404 und bei unerreichbarer lokaler MongoDB 503. Chrome mit Playwright bei 375 und 1280 Pixeln Breite und simulierten MongoDB-Abfragen im Arbeitsspeicher bestätigte Zurück und Vorwärts, den Erhalt der Tomatendetails nach Neuladen und den Hinweis bei unbekannter Kennung. Nach Abbruch blieben beide Termine sichtbar, nach bestätigtem Löschen und Neuladen genau einer. Die produktive Datenbank war an diesen Prüfungen nicht beteiligt. Die damals vorliegenden Screenshots aus dem Paket wurden später durch die Aufnahmen in Abschnitt 6.4.16 ersetzt. Die Bewertungsvorgaben für das laufende Semester und persönliche Testbeobachtungen lagen nicht vor.
+
+## 6.4.13 Auswertung des Onsite-Reviews in SW 14
+
+Benjamin lieferte den Test-Commit, freie Eindrücke und Antworten auf die fünf Aufgaben samt Nachfragen. Codex anonymisierte die Angaben als P1 und P2, fasste sie sinngemäss zusammen und ordnete die Befunde den Prüffragen und Erweiterungen zu. Die Priorisierung ist eine nachträgliche Einschätzung anhand der Abhängigkeiten zwischen den Aufgaben. Moderation, Zeitmessungen, selbstständige Aufgabenerfolge und die Ursache späterer Codeänderungen wurden nicht aus dem Testplan abgeleitet.
+
+Der Commit 717a0247 wurde lokal verifiziert. Die beiden PDF-Fassungen hatten denselben extrahierten Text. Im Projekt liegt die zuletzt bereitgestellte Datei. Die Nachweise stehen in Kapitel 3.5 und unter docs/evaluation.
+
+## 6.4.14 Durchführung und Änderungen nach dem Review
+
+Benjamin bestätigte den 16. Dezember 2026, die Moderation vor Ort mit zwei Mitstudenten und die Aufforderung zum lauten Denken. Er führte die verbesserten Bilder, die vereinfachte Darstellung und die Integration des Saatkalenders auf das Feedback zurück. Codex ergänzte die Angaben in den anonymisierten Notizen und in Kapitel 3.5, verglich den Teststand mit den Commits 6f91fb0 und 64bfbd7 und verlinkte die Änderungen in Kapitel 4. Der abgefragte GitHub-Stand von main entsprach 64bfbd7. Die Git-Historie belegt die Umsetzung. Die Zuordnung zum Feedback beruht auf Benjamins Angaben.
+
+## 6.4.15 Dokumentationsabgleich am 28. Dezember 2026
+
+**Originalprompt von Benjamin**
+
+> Passe bitte meine ganze dokumentation dem jetztigen stand an dass alles auf dem neusten stand ist bitte
+
+Codex glich README, Webseitenübersicht, Importhinweise, Testvorlage und KI-Unterlagen mit dem lokalen Code ab. Die README unterscheidet Teststand, Screenshots und jüngste lokale Änderungen. Die Einordnung der Varianten in Abschnitt 3.3 ist eine rückblickende Analyse. Die damals fehlenden Skizzen und die Journey Map wurden in Abschnitt 6.4.17 nachgereicht.
+
+Alle sechs Tests bestanden. Der Trockenlauf prüfte 100 Katalogeinträge ohne Datenbankverbindung. Svelte meldete keine Fehler oder Warnungen. Der Netlify-Build gelang. Die lokalen Markdown-Verweise und die XML-Struktur beider Diagrammseiten wurden geprüft. Die Diagramme wurden nicht in Draw.io gerendert. Externe Links und das öffentliche Deployment waren nicht Teil dieses Durchgangs.
+
+## 6.4.16 Aktuelle Browseraufnahmen am 28. Dezember 2026
+
+Auf Benjamins Wunsch aktualisierte Codex die [Aufnahmen](../screenshots) selbstständig mit Playwright und Chrome. Zehn Bilder wurden ersetzt und vier ergänzt. Die Testversion vom 30. November im Evaluationsordner blieb unverändert.
+
+Die lokale App verwendete die 100 Katalogeinträge und simulierte Daten im Arbeitsspeicher. Das Beispieldatum 12. April 2027 passt zur April-Aufgabe. Die mobile Darstellung wurde bei 375 Pixeln Fensterbreite aufgenommen. Die Tomatendetails wurden nach dem Neuladen erfasst. Nach Bestätigung des Löschdialogs blieben zwei der drei Apriltermine sichtbar. Für die Fehlerseiten wurden die HTTP-Statuscodes 404 und 503 geprüft. Die Bildhöhen wurden nach Sichtprüfung angepasst. Die Aufnahmen belegen die Oberfläche, keine erneute Nutzerevaluation.
+
+## 6.4.17 Konzeptunterlagen am 28. Dezember 2026
+
+Benjamin stellte die [sechsseitige Konzeptdokumentation](../artefakte/Abgabe_Prototyping_Saat-und-Ernteplaner_aktualisiert.pdf) bereit. Codex übernahm die unveränderte PDF, exportierte die Seiten mit PDFKit als PNG und prüfte die Darstellungen. Die Abschnitte 3.1 bis 3.3 verknüpfen die Originale mit den Entscheidungen und dem aktuellen Funktionsumfang. Das Feedback zum Kartoffelkübel stammt aus der Ideenbesprechung vor dem Onsite-Review. Die Angabe von 30 Litern stammt aus dem Projektkatalog. Der KI-Hinweis auf Seite 6 wurde in Kapitel 6.1 berücksichtigt.
+
+## 6.4.18 Abgleich mit Moodle und Vorlesung 12 am 28. Dezember 2026
+
+Benjamin stellte die README-Vorlage, die Ideenfindung, Vorlesung 12 und die Moodle-Abgabehinweise bereit. Codex verglich die Kapitel und Nachweisfelder, ergänzte die Rückverfolgbarkeit der Anforderungen und erstellte eine Abgabecheckliste mit einem Vorschlag für den selbst gesprochenen Rundgang. Die Ideenfindungsdateien waren bytegleich. Für Kapitel 4.1.5 wurde die Tomate im Kalender ausgewählt und der sichtbare Ablauf mit den Beispieldaten aus Abschnitt 6.4.16 in Chrome aufgenommen. Die öffentliche Sichtbarkeit des GitHub-Repositories und der HTTP-Status 200 der Netlify-Startseite wurden ohne Anmeldung geprüft. Die Abgabe wurde nicht eingereicht.
+
+## 6.4.19 Abgleich mit dem Moodle-Export am 28. Dezember 2026
+
+Codex verglich die Übungen aus dem bereitgestellten Archiv mit der Dokumentation. Die README-Vorlage, die Ideenfindung und die Konzeptdatei stimmten mit den bereits vorliegenden Dateien überein. Die [Issue Map](../evaluation/SW14-Issue-Map.md) wurde nachträglich aus den beiden anonymisierten Protokollen erstellt. Eine einfache AGENTS.md ist gemäss Übung 11 empfohlen und wird hier als Teil der Arbeitsweise dokumentiert.
+
+Der Figma-Prototyp wurde in einem separaten Chrome-Profil ohne Anmeldung geöffnet. Die Übersicht, die Bibliothek und der Kalender waren erreichbar. Zwei Bildschirmaufnahmen dokumentieren den Entwurf. Die separate Detailansicht blieb im getesteten Klickweg unbestätigt. Der [Übungsabgleich](../Abgabe.md) trennt vorhandene Belege von offenen Fragen.
+
+## 6.4.20 Eigenleistung bei den Workflows und Kontext der Skizzen
+
+Benjamin bestätigte, dass er die Workflows und die visuelle Gestaltung des Figma-Mockups eigenständig und ohne KI erarbeitet hat. Auch Figma Make kam dabei nicht zum Einsatz. Die Crazy 8s entstanden im Rahmen einer gemeinsamen Unterrichtsübung mit wenig Zeit für die Skizzen. Codex ergänzte diese Angaben in den Kapiteln 3 und 6 sowie im Übungsabgleich. Die spätere Unterstützung bei der Dokumentation ist in Abschnitt 6.4.17 beschrieben.
+
+## 6.4.21 Nachgereichte Antworten zu SW 14
+
+Benjamin ergänzte die fünf Antworten, die Abschlussfragen und den Gesamteindruck von P1 sowie den Gesamteindruck von P2. Codex führte die Angaben anonymisiert zusammen, verglich die Angaben von P1 mit dem Katalog und den Ertragswerten im Commit 717a0247 und ergänzte I8 zum Flächenbedarf. Die Ergänzung gehört zum bestehenden Review. Aus den Antworten wurden keine Bearbeitungszeiten oder selbstständigen Erfolgsquoten abgeleitet.
