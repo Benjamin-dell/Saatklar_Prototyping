@@ -137,6 +137,7 @@ async function exercise(browser, base) {
   await amount.fill('20');
   assert.match(await p.locator('.harvest-value').innerText(), /300–700 g/);
   assert.doesNotMatch(await p.locator('.harvest-estimate').innerText(), /Doppelte Menge|Beetfläche|600–1.?400 g/);
+  assert.equal(await p.locator('.harvest-estimate > h2:first-child').innerText(), 'Geschätzte Ernte');
   await shot('06-ertragsrechner', 1440, 900);
   await shot('18-mobil-ertrag', 375, 1150);
   await p.locator('.add-yield').click();

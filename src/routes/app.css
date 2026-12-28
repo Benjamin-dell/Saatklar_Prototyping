@@ -293,16 +293,6 @@
   }
   .garden-harvest { background: #fbf4e5; border-color: #e8dfcd; }
   .garden-harvest button { margin-top: .8rem; }
-  .harvest-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 2.65rem;
-    height: 2.65rem;
-    border-radius: .7rem;
-    background: #ffffffb0;
-    margin-bottom: .6rem;
-    font-size: 1.4rem;
-  }
   .harvest-inputs, .harvest-estimate, .yield-plan { padding: clamp(1rem, 2.5vw, 1.45rem); }
   .harvest-inputs { display: grid; gap: 1rem; }
   .harvest-inputs h2 { margin: 0; }

@@ -974,7 +974,6 @@
             {/if}
           </section>
           <section class="panel harvest-estimate">
-            <span class="harvest-icon" aria-hidden="true">{selected ? plantSymbol(selected) : '🌱'}</span>
             <h2>Geschätzte Ernte</h2>
             <div class="harvest-live" aria-live="polite">
               {#if estimatedYield}

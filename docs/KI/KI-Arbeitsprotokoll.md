@@ -241,3 +241,5 @@ Benjamin bat um die Überprüfung der Pflichtfelder und nachvollziehbare Belege 
 ### 28. Dezember 2026 · Review-Stand zugänglich machen
 
 Nach der Suche nach dem damaligen Link beauftragte Benjamin Codex mit der Bereitstellung des Teststands. Codex erstellte aus Git eine [statische Rekonstruktion](../Pruefbericht.md#rekonstruktion-des-review-stands) mit eigenem Browser-Speicheradapter. Die Ergänzungen betreffen Archivhinweis, Navigation, Speicherung, Build und technischen Browserlauf. Die Aufnahmen in `docs/evaluation/version-2026-11-30` blieben unverändert. Das Archiv ist keine weitere Evaluation.
+
+Auf Benjamins Wunsch entfernte Codex das Kategoriesymbol und dessen Abstand aus der Ernteschätzung. Der Browsertest prüft die Überschrift als erstes Element der Karte. Die Archivfassung bleibt unverändert.

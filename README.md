@@ -150,7 +150,7 @@ Die Wahl fiel auf einen persönlichen Saatkalender mit Pflanzenübersicht, Pfleg
 
   ![Mein Kalender](docs/screenshots/05-mein-kalender.png)
 
-  **Ertragsrechner.** Für 20 Radieschen zeigt die Ergebniskarte eine saisonale Erntespanne von 300–700 g.
+  **Ertragsrechner.** Direkt unter «Geschätzte Ernte» steht die Spanne von 300–700 g für 20 Radieschen. Die Zeile darunter nennt Saison und Pflanze.
 
   ![Ertragsrechner](docs/screenshots/06-ertragsrechner.png)
 
@@ -275,7 +275,7 @@ Die sieben Software-Erweiterungen betreffen die Bedienung und Verarbeitung der G
 - **Umsetzung:** Richtwerte je Pflanze werden auf die eingegebene Anbaufläche oder Pflanzenanzahl umgerechnet. Bei Flächeneingaben verwendet Saatklar einen angenommenen Platzbedarf. Die Ertragsplanung summiert die gespeicherten Unter- und Obergrenzen.
 - **Nachweise:** Rechenlogik in [`yield-estimates.ts`](src/lib/yield-estimates.ts), Oberfläche in [`+page.svelte`](src/routes/+page.svelte) sowie Annahmen und Quellen in [`QUELLEN.md`](data/plants/QUELLEN.md). Relevante Funktionen: `estimateYield`, `savePlan` und `POST` in [`api/yield-plan`](src/routes/api/yield-plan/+server.ts). [Schätzung je Einheit · Z. 84–91](https://github.com/Benjamin-dell/Saatklar_Prototyping/blob/0817cd12f69fefad54150528f4f2262920615aea/src/lib/yield-estimates.ts#L84-L91).
 
-  <img src="docs/screenshots/06-ertragsrechner.png" alt="Ertragsrechner mit Ertragsplanung" width="480">
+  <img src="docs/screenshots/06-ertragsrechner.png" alt="Geschätzte Ernte für 20 Radieschen mit Schaltfläche zum Hinzufügen" width="480">
 
   Für 20 Radieschen zeigt der Rechner 300–700 g pro Saison. Ändert man die Anzahl auf 40, wechselt die Anzeige auf 0.6–1.4 kg. Bruchteile sind nur bei Flächen zulässig. «Zur Planung hinzufügen» speichert diese Schätzung. [Mobile Ansicht](docs/screenshots/18-mobil-ertrag.png).
 
