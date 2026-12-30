@@ -4,7 +4,7 @@
 
 Die Einträge bilden den jeweiligen Entwicklungsstand ab. Für die aktuelle Bedienung siehe [Kapitel 7](../../README.md#7-anhang-optional). Die [Prompt-Sammlung](prompts/README.md) ist ein Archiv von Vorschlägen.
 
-Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die Zitate behalten die ursprüngliche Schreibweise. Die Herkunft des Claude-Pakets ist mit Stand vom 30. Dezember in Abschnitt 6.4.11 erläutert.
+Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die Zitate behalten die ursprüngliche Schreibweise.
 
 ## 6.4.1 Konzept und Projektunterlagen
 
@@ -142,7 +142,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 
 ## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
 
-**Werkzeug.** Claude. Benjamin bestätigte am 30. Dezember, dass er Claude selbst bediente und die Ergebnisse eigenständig als ZIP-Datei zusammenstellte. Die frühere Angabe zur Herkunft der ZIP-Datei war fehlerhaft. Der folgende Auftrag stammt aus diesem Paket.
+**Werkzeug.** Benjamin nutzte Claude selbst und stellte die Ergebnisse eigenständig als ZIP-Datei zusammen.
 
 **Auftrag, auszugsweise im Original**
 
@@ -150,7 +150,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 > KI AGENTS.MD erstellen
 > Feedback aus Semesterwoche 14 soll im Reamdme festgehalten werden aber weis nicht wie
 
-**Umsetzung.** Claude verglich den Stand `64bfbd7` mit den Bewertungskriterien des Moduls (Unterlagen FS26). In der README ergänzte Claude Screenshots mit Beschreibungen, Diagramme zu Phasen, Ablauf und Datenmodell, bekannte Grenzen sowie die Beschreibungen der bereits umgesetzten Erweiterungen 4.1.2 bis 4.1.6. Kapitel 3.5 erhielt eine Tabellenstruktur ohne Resultate. Anleitungstexte der Vorlage wurden entfernt, die Bedienungsanleitung kam in den Anhang. Das Paket enthielt den [Agentenentwurf](Agentenentwurf.md), die Prompt-Sammlung, `.env.example` und die Protokollvorlage. Der Anwendungscode blieb unverändert.
+**Umsetzung.** Claude verglich den Stand `64bfbd7` mit den Bewertungskriterien des Moduls Prototyping im HS 26. In der README ergänzte Claude Screenshots mit Beschreibungen, Diagramme zu Phasen, Ablauf und Datenmodell, bekannte Grenzen sowie die Beschreibungen der bereits umgesetzten Erweiterungen 4.1.2 bis 4.1.6. Kapitel 3.5 erhielt eine Tabellenstruktur ohne Resultate. Anleitungstexte der Vorlage wurden entfernt, die Bedienungsanleitung kam in den Anhang. Das Paket enthielt den [Agentenentwurf](Agentenentwurf.md), die Prompt-Sammlung, `.env.example` und die Protokollvorlage. Der Anwendungscode blieb unverändert.
 
 **Prüfung.** `npm run check` und `npm run build` liefen fehlerfrei. Claude startete die App lokal mit einer separaten Testdatenbank (FerretDB statt MongoDB) und prüfte in Chrome Terminplanung, doppelte Termine, Abschliessen, Suche, Details und Ertragsplanung sowie die Seitenbreite bei 375 Pixeln. Dabei fielen Schwächen auf: Die Zurück-Taste wechselt nicht zwischen den Ansichten, Pflanzendetails gehen beim Neuladen verloren, einzelne Termine lassen sich nicht löschen und bei Datenbankausfall erscheint eine englische Fehlerseite.
 
