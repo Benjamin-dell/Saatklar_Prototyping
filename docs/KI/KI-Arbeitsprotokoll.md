@@ -142,7 +142,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 
 ## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
 
-**Werkzeug.** Claude. Nach eigener Auskunft vom 30. Dezember bediente Benjamin Claude selbst und erstellte damit das Dokumentationspaket. Diese Angabe korrigiert die frühere Zuordnung des Pakets zu einer externen Person. Der folgende Auftrag stammt aus diesem Paket.
+**Werkzeug.** Claude. Benjamin bestätigte am 30. Dezember, dass er Claude selbst bediente und die Ergebnisse eigenständig als ZIP-Datei zusammenstellte. Die frühere Angabe zur Herkunft der ZIP-Datei war fehlerhaft. Der folgende Auftrag stammt aus diesem Paket.
 
 **Auftrag, auszugsweise im Original**
 

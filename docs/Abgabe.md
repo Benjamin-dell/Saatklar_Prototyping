@@ -8,8 +8,7 @@
 
 - [x] [Rekonstruktion des Review-Stands](https://saatklar.netlify.app/review-717a0247/) in der Projektübersicht und in Kapitel 3.5 mit Commit und technischen Abweichungen verlinkt.
 - [ ] Bild- und Quellenrechte für die verwendeten Materialien abschliessend prüfen.
-
-- [ ] Die endgültige Version einschliesslich README, Bildern, Artefakten und Tests auf GitHub bereitstellen. Keine Zugangsdaten oder lokale Umgebungsdateien veröffentlichen.
+- [x] README, Bilder, Artefakte und Tests sind auf GitHub vorhanden. Die Videoaufnahme bleibt separat.
 - [x] Das Repository war am 30.12.2026 öffentlich. App, Archiv und Figma waren ohne Anmeldung erreichbar.
 - [ ] Auf GitHub den endgültigen Branch öffnen und über «Code → Download ZIP» herunterladen. Im entpackten Projekt prüfen, ob README.md im Projektstamm liegt und die verlinkten Bilder und PDFs enthalten sind.
 - [x] Benjamin hat den Rundgang selbst frei kommentiert. Der untenstehende Sprechertext wurde nicht verwendet.
