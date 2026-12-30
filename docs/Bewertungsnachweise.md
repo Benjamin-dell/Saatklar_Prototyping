@@ -1,6 +1,6 @@
 # Saatklar · Nachweise zu den Bewertungskriterien
 
-Stand 28. Dezember 2026 · [Projektdokumentation](../README.md) · [Abgabe und Video](Abgabe.md)
+Stand 30. Dezember 2026 · [Projektdokumentation](../README.md) · [Abgabe und Video](Abgabe.md)
 
 Die Gewichtung folgt Kapitel 4 von «PT Projekt – Anforderungen und Bewertung». Die Zahlen nennen die maximal möglichen Punkte. Die Zuordnung zeigt, wo sich die Leistung prüfen lässt. Sie ist keine Selbstbenotung.
 
@@ -12,7 +12,7 @@ Die Gewichtung folgt Kapitel 4 von «PT Projekt – Anforderungen und Bewertung�
 | Nutzerzentrierung und Bedienbarkeit · 15 | [Mockup](mockup/01-uebersicht.png) und [Übersicht](screenshots/01-uebersicht.png) vergleichen. Für den Monatsvergleich den Saatkalender öffnen. Für eine verbindliche Aufgabe in «Mein Kalender» wechseln. | [Begründung der Navigation](../README.md#33-decide), [gefilterte Suche](screenshots/16-mobil-aussaat.png), [Rückweg](screenshots/17-mobil-ernte.png), [Rückmeldung nach dem Löschen](screenshots/11-termin-geloescht.png). Ob die Änderungen die Orientierung verbessern, ist mit Personen noch offen. |
 | Vorgehen · 15 | Aus dem knappen Platz der Balkon-Persona folgt die Frage nach dem passenden Gefäss. Der Einwand zum Kartoffelanbau führte zur konkreten Literangabe. | [Personas](artefakte/01-personas.png) → [Varianten](artefakte/02-crazy-8s.png) → [Rückmeldung](artefakte/03-feedback.png) → [Handkonzept](artefakte/04-handkonzept.png) → [Journey](artefakte/05-journey.png) → [Entscheid und Umsetzung](../README.md#33-decide). Eine Punkteverteilung der Varianten ist nicht überliefert. |
 | Evaluation · 10 | Fünf Aufgaben mit zwei Personen. P2 fand ohne Monatsfilter keine begründete Auswahl. Im neuen Ablauf lassen sich Gemüse, April und Direktsaat kombinieren. Der Folgetest prüft, ob die Auswahl ohne Hinweis gelingt. | [Testplan](evaluation/Saatklar_Testplan_v3.pdf), [P1](evaluation/SW14-P1.md), [P2](evaluation/SW14-P2.md), [Prioritäten](evaluation/SW14-Issue-Map.md), [Auswertung](../README.md#35-validate). Keine gemessenen Zeiten oder protokollierten Hilfestufen in Runde 1. Die [Rekonstruktion](https://saatklar.netlify.app/review-717a0247/) verwendet separate Testdaten. |
-| Dokumentation und Video · 5 | Den Weg von der Übersicht bis zum Löschen mit den erläuterten Aufnahmen und dem Video abgleichen. Die Arbeitsaufteilung zwischen Mensch und KI ist in Kapitel 6 beschrieben. | [Aufnahmen](../README.md#34-prototype), [KI-Deklaration](../README.md#6-ki-deklaration), [Arbeitsprotokoll](KI/KI-Arbeitsprotokoll.md), [Aufnahmeplan](Abgabe.md). Die persönlich kommentierte Videodatei steht aus. |
+| Dokumentation und Video · 5 | Den Weg von der Übersicht bis zum Löschen mit den erläuterten Aufnahmen und dem Video abgleichen. Die Arbeitsaufteilung zwischen Mensch und KI ist in Kapitel 6 beschrieben. | [Aufnahmen](../README.md#34-prototype), [KI-Deklaration](../README.md#6-ki-deklaration), [Arbeitsprotokoll](KI/KI-Arbeitsprotokoll.md), [Aufnahmeplan](Abgabe.md). Eine separate MOV-Datei liegt vor. [Zeitmarken und Prüfgrenzen](Abgabe.md#aufnahmekontrolle-vom-30-dezember-2026) dokumentieren die Stichproben. |
 
 ## B · Erweiterungen (40 Punkte)
 
@@ -32,5 +32,5 @@ Der [Quellcode als ZIP](https://github.com/Benjamin-dell/Saatklar_Prototyping/ar
 ## Vor der Abgabe
 
 1. Die [Archivfassung](https://saatklar.netlify.app/review-717a0247/) über den grünen Hinweis von der aktuellen App unterscheiden. Der [Commit vom 30. November](https://github.com/Benjamin-dell/Saatklar_Prototyping/tree/717a0247) und die [rekonstruierten Bilder](evaluation/version-2026-11-30) belegen den Quellstand. Die aktuelle App zeigt die spätere Überarbeitung.
-2. Die Eigenleistung, die Herkunft des extern bereitgestellten Dokumentationspakets und die Nutzungsbedingungen verwendeter Materialien abschliessend prüfen. [Quellen und Annahmen](../data/plants/QUELLEN.md) erläutern die Unsicherheit der Richtwerte.
-3. Das Video selbst aufnehmen und anhand der [Checkliste](Abgabe.md) prüfen. Erst nach der letzten Veröffentlichung die passende GitHub-ZIP herunterladen. Die Repository-URL gehört in die Moodle-Texteingabe.
+2. Die Nutzungsbedingungen der eingesetzten Materialien berücksichtigen. Die [KI-Deklaration](../README.md#6-ki-deklaration) trennt die verwendeten Werkzeuge vom eigenen Beitrag. [Quellen und Annahmen](../data/plants/QUELLEN.md) erläutern die Unsicherheit der Richtwerte.
+3. Die Aufnahme anhand der [Checkliste](Abgabe.md) prüfen. Erst nach der letzten Veröffentlichung die passende GitHub-ZIP herunterladen. Die Repository-URL gehört in die Moodle-Texteingabe.

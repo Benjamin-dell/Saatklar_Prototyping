@@ -2,7 +2,7 @@
 
 Saatklar hilft bei drei Fragen im kleinen Garten. Was kann ich jetzt anbauen? Wann ist der nächste Schritt fällig? Wie viel könnte ich ernten?
 
-**Stand 28. Dezember 2026.** Die [Evaluation](#35-validate) bezieht sich auf den Stand vom 30. November. Die [aktuellen Aufnahmen](docs/screenshots) zeigen die überarbeitete App. Der [Prüfbericht](docs/Pruefbericht.md) dokumentiert die technischen Ergebnisse mit isolierten Testdaten.
+**Stand 30. Dezember 2026.** Die [Evaluation](#35-validate) bezieht sich auf den Stand vom 30. November. Die [aktuellen Aufnahmen](docs/screenshots) zeigen die überarbeitete App. Der [Prüfbericht](docs/Pruefbericht.md) dokumentiert die technischen Ergebnisse mit isolierten Testdaten.
 
 ## Projektübersicht & Zugänge
 
@@ -418,12 +418,12 @@ Die sieben Software-Erweiterungen betreffen die Bedienung und Verarbeitung der G
 
 ## 6. KI-Deklaration
 
-**Stand 28. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
+**Stand 30. Dezember 2026.** Die Abschnitte 6.1 bis 6.3 beschreiben die Aufgabenverteilung und die Erfahrungen mit KI.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Der [KI-Hinweis auf Seite 6](docs/artefakte/06-happy-path.png) nennt ChatGPT (GPT-6.1) als Unterstützung bei der Ausarbeitung der Konzeptdokumentation und hält die Prüfung durch den Verfasser fest. Am 28.12.2026 erhielt Benjamin ein extern bereitgestelltes Dokumentationspaket. Darin kam Claude für den Anforderungsabgleich, die Überarbeitung der README, den [Agentenentwurf](docs/KI/Agentenentwurf.md), Prompts und Screenshots zum Einsatz.
+- **Eingesetzte Tools:** ChatGPT für Ideenfindung und Projektunterlagen sowie OpenAI Codex für Agentic Coding, technische Tests und Dokumentation. Der [KI-Hinweis auf Seite 6](docs/artefakte/06-happy-path.png) nennt ChatGPT (GPT-6.1) als Unterstützung bei der Ausarbeitung der Konzeptdokumentation und hält die Prüfung durch den Verfasser fest. Nach Benjamins Auskunft vom 30. Dezember setzte er Claude selbst für den Anforderungsabgleich, die Überarbeitung der README, den [Agentenentwurf](docs/KI/Agentenentwurf.md), Prompts und Screenshots ein. [Einordnung im Arbeitsprotokoll](docs/KI/KI-Arbeitsprotokoll.md#6411-28-dezember-2026--überarbeitung-der-dokumentation-und-agentenkonfiguration).
 - **Zweck & Umfang:** Codex analysierte und änderte den SvelteKit-Code, ergänzte Datenbankzugriffe, Pflanzenformular, Kalender und Ertragsrechner und erstellte 100 SVG-Illustrationen programmatisch. Codex führte technische Prüfungen durch, verglich den Projektstand mit den Bewertungskriterien und formulierte Teile der README einschliesslich dieser Deklaration und des Arbeitsprotokolls.
-- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg erarbeitete die Workflows und die visuelle Gestaltung des Figma-Mockups eigenständig und ohne KI. Er stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
+- **Eigene Leistung (Abgrenzung):** Benjamin Anderegg erarbeitete die Workflows und die visuelle Gestaltung des Figma-Mockups eigenständig und ohne KI. Er stellte Konzept, Unterlagen und Designreferenzen bereit, bestimmte die Anforderungen und priorisierte Änderungen. Er beurteilte die Kalenderentwürfe und entschied sich für einen einzigen übersichtlichen Ablauf je Pflanze. Codex wählte technische Details wie die Aufteilung überlappender Monate. Den Videorundgang nahm Benjamin selbst auf und kommentierte ihn frei. Den von Codex entworfenen Sprechertext verwendete er laut eigener Auskunft nicht. Die Verantwortung für fachliche Korrektheit und die Verwendung der Inhalte liegt bei Benjamin.
 
 ### 6.2 Vorgehen mit KI
 - **Arbeitsablauf & Aufgabenverteilung:** Benjamin beschrieb gewünschte Funktionen und gab Rückmeldungen zu Zwischenständen. Codex untersuchte die betroffenen Dateien, implementierte Änderungen direkt im Projekt und prüfte ausgewählte Abläufe. Beim Saatkalender führten mehrere Rückmeldungen zur Vereinfachung der Zeitachse.
@@ -445,11 +445,13 @@ Das [KI-Arbeitsprotokoll](docs/KI/KI-Arbeitsprotokoll.md) enthält die Chronolog
 
 ## 7. Anhang [Optional]
 
-[Abgabecheckliste und Ablauf für das Video](docs/Abgabe.md)
+[Abgabecheckliste und Zeitmarken der separaten Videoaufnahme](docs/Abgabe.md)
 
 - **Quellen:** Pflanzendaten und Ertragsannahmen siehe [`QUELLEN.md`](data/plants/QUELLEN.md). Die 100 Pflanzenillustrationen in `static/plants` wurden mit KI programmatisch erzeugt, ohne fremde Vorlagen. Die Quellen der frühen Konzeptrecherche sind in «Ideenfindung_Saatkalender_kleine_Gaerten.pdf» aufgeführt.
 - **Testskript & Materialien:** [Protokollvorlage](docs/evaluation/Testprotokoll-Vorlage.md). [Testplan v3](docs/evaluation/Saatklar_Testplan_v3.pdf).
 - **Rohdaten/Auswertung:** [P1 · Aufgaben und Eindrücke](docs/evaluation/SW14-P1.md) und [P2 · Aufgaben und Nachfragen](docs/evaluation/SW14-P2.md).
+
+**Quellennachweise für Software.** Das [Svelte-Logo als Favicon](src/lib/assets/favicon.svg) stammt aus dem [Grundprojekt vom 25. November](https://github.com/Benjamin-dell/Saatklar_Prototyping/commit/9a0880f9958e54a2ab1beca56465aea45aefdc98). Die [Lizenztexte](docs/Lizenzen) enthalten die Hinweise der installierten Pakete Svelte, SvelteKit, clsx, esm-env, devalue, jpeg-js und mongodb.
 
 **Direkte Softwareabhängigkeiten.** Die Angaben stammen aus der [Sperrdatei](package-lock.json). Die verlinkten Paketversionen enthalten die jeweiligen Lizenzhinweise. Die separat installierten Werkzeuge für Chrome sind im [Prüfbericht](docs/Pruefbericht.md#wiederholung) aufgeführt.
 

@@ -1,10 +1,10 @@
 # Saatklar – KI-Arbeitsprotokoll und Prompts
 
-**Stand 28. Dezember 2026** · Benjamin Anderegg · [Zur KI-Deklaration](../../README.md#6-ki-deklaration)
+**Stand 30. Dezember 2026** · Benjamin Anderegg · [Zur KI-Deklaration](../../README.md#6-ki-deklaration)
 
 Die Einträge bilden den jeweiligen Entwicklungsstand ab. Für die aktuelle Bedienung siehe [Kapitel 7](../../README.md#7-anhang-optional). Die [Prompt-Sammlung](prompts/README.md) ist ein Archiv von Vorschlägen.
 
-Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die Zitate behalten die ursprüngliche Schreibweise. Für den Auszug aus dem externen Dokumentationspaket in Abschnitt 6.4.11 ist die persönliche Urheberschaft nicht belegt.
+Die Zeitangaben stammen aus den gespeicherten Projektständen und entsprechen der Schweizer Ortszeit (MEZ). Sie zeigen, wann eine Änderung festgehalten wurde. Die genauen Zeitpunkte einzelner KI-Anfragen sind unbekannt. Die Zitate behalten die ursprüngliche Schreibweise. Die Herkunft des Claude-Pakets ist mit Stand vom 30. Dezember in Abschnitt 6.4.11 erläutert.
 
 ## 6.4.1 Konzept und Projektunterlagen
 
@@ -142,7 +142,7 @@ Codex ergänzte den Filter «Nur eigene Pflanzen» und prüfte die Umsetzung lok
 
 ## 6.4.11 28. Dezember 2026 – Überarbeitung der Dokumentation und Agentenkonfiguration
 
-**Werkzeug.** Claude. Benjamin erhielt den Anforderungsabgleich und die Dokumentationsentwürfe als extern erstelltes ZIP-Paket. Der folgende Auftrag stammt aus diesem Paket.
+**Werkzeug.** Claude. Nach eigener Auskunft vom 30. Dezember bediente Benjamin Claude selbst und erstellte damit das Dokumentationspaket. Diese Angabe korrigiert die frühere Zuordnung des Pakets zu einer externen Person. Der folgende Auftrag stammt aus diesem Paket.
 
 **Auftrag, auszugsweise im Original**
 
@@ -243,3 +243,9 @@ Benjamin bat um die Überprüfung der Pflichtfelder und nachvollziehbare Belege 
 Nach der Suche nach dem damaligen Link beauftragte Benjamin Codex mit der Bereitstellung des Teststands. Codex erstellte aus Git eine [statische Rekonstruktion](../Pruefbericht.md#rekonstruktion-des-review-stands) mit eigenem Browser-Speicheradapter. Die Ergänzungen betreffen Archivhinweis, Navigation, Speicherung, Build und technischen Browserlauf. Die Aufnahmen in `docs/evaluation/version-2026-11-30` blieben unverändert. Das Archiv ist keine weitere Evaluation.
 
 Auf Benjamins Wunsch entfernte Codex das Kategoriesymbol und dessen Abstand aus der Ernteschätzung. Der Browsertest prüft die Überschrift als erstes Element der Karte. Die Archivfassung bleibt unverändert.
+
+### 30. Dezember 2026 · Abgabekontrolle
+
+Codex verglich die lokale Aufgabenstellung mit dem Moodle-Export, die Kapitelstruktur und Pflichtfelder mit beiden vorliegenden Vorlagen sowie die GitHub-ZIP mit dem Arbeitsstand 76ba75f. Die technische Kontrolle der separaten Aufnahme verwendete lokal AVFoundation für Bildstichproben und Tonpegel sowie macOS Vision für sichtbare Funktionsbegriffe im Abstand von zwei Sekunden. Die Aufnahme wurde dabei weder verändert noch ins Repository aufgenommen. Die Zeitmarken in der [Checkliste](../Abgabe.md) zeigen die erkennbaren Abläufe. Aus dem Pegel lässt sich die Urheberschaft des Kommentars nicht ableiten.
+
+Benjamin bestätigte, dass er den Videokommentar selbst frei gesprochen hat. Der frühere Textvorschlag wurde nicht verwendet. Codex ergänzte die Zeitmarken, aktualisierte die Angaben zur Aufnahme und legte Lizenztexte ausgewählter installierter Pakete unter [Lizenzen](../Lizenzen) ab.

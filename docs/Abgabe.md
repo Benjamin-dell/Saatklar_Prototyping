@@ -7,14 +7,36 @@
 [Prüfwege für alle neun Kriterien](Bewertungsnachweise.md)
 
 - [x] [Rekonstruktion des Review-Stands](https://saatklar.netlify.app/review-717a0247/) in der Projektübersicht und in Kapitel 3.5 mit Commit und technischen Abweichungen verlinkt.
-- [ ] KI-Deklaration, Herkunft zugelieferter Materialien und Quellen mit der tatsächlich geleisteten Arbeit abgleichen.
+- [ ] Bild- und Quellenrechte für die verwendeten Materialien abschliessend prüfen.
 
 - [ ] Die endgültige Version einschliesslich README, Bildern, Artefakten und Tests auf GitHub bereitstellen. Keine Zugangsdaten oder lokale Umgebungsdateien veröffentlichen.
-- [ ] Die App auf Netlify mit der abgegebenen Version vergleichen. Repository, Figma und App in einem abgemeldeten Browser öffnen. Das Repository war am 28.12.2026 öffentlich. Bei privater Sichtbarkeit benötigen beide Dozierenden Zugriff.
+- [x] Das Repository war am 30.12.2026 öffentlich. App, Archiv und Figma waren ohne Anmeldung erreichbar.
 - [ ] Auf GitHub den endgültigen Branch öffnen und über «Code → Download ZIP» herunterladen. Im entpackten Projekt prüfen, ob README.md im Projektstamm liegt und die verlinkten Bilder und PDFs enthalten sind.
-- [ ] Das Video selbst kommentieren. Richtwert fünf Minuten, höchstens zehn Minuten. Hochdeutsch, Schweizerdeutsch oder Englisch sind möglich. Keine KI-Stimme. Die Kamera ist optional.
+- [x] Benjamin hat den Rundgang selbst frei kommentiert. Der untenstehende Sprechertext wurde nicht verwendet.
 
-## Vorschlag für einen fünfminütigen Rundgang
+## Aufnahmekontrolle vom 30. Dezember 2026
+
+Die separate MOV-Datei dauert 8:49,68 Minuten und umfasst rund 174 MB. Der Richtwert ist fünf Minuten, die Obergrenze zehn Minuten. Die Tonspur reicht über die gesamte Laufzeit. Die folgenden Zeitmarken stammen aus Bildstichproben der Aufnahme. Sie sind vom ursprünglich geplanten Radieschen-Beispiel weiter unten zu unterscheiden.
+
+| Ungefährer Einstieg | Sichtbare Funktion |
+|---|---|
+| 0:00 | Übersicht, Registrierung und anschliessend personalisierte Ansicht |
+| 1:00 | Saatkalender, Filter und Wechsel zur Pflanzenauswahl |
+| 1:42 | Aubergine, Saisonfenster, Tätigkeit und Datum |
+| 2:42 | Persönlicher Kalender, Aufgabenstatus und weitere Planung |
+| 5:00 | Bibliothek, eigene Pflanze «Mango» erfassen und im Kalender einplanen |
+| 7:00 | Ertragsrechner mit Fläche und Anzahl |
+| 8:36 | Abmeldung und Rückkehr zur Gastansicht |
+
+**Vor dem Upload kontrollieren.** Die Stichproben belegen keine lückenlose Vorführung aller Aktionen. Insbesondere die Änderung und Löschung eines einzelnen Termins, das Wiederöffnen, der Foto-Upload und das Bearbeiten einer eigenen Pflanze sowie Gesamtertrag und Entfernen einer Position sind noch zu prüfen. Eine sichtbare Schaltfläche allein zeigt den Ablauf nicht. Falls nötig, längere Eingaben kürzen und Folgendes mit eigener Stimme ergänzen.
+
+- Im Kalender ein Datum ändern, abschliessen, wieder öffnen und den einzelnen Termin löschen.
+- Die eigene Pflanze bearbeiten, ein eigenes Foto ergänzen und das gespeicherte Ergebnis zeigen.
+- Zwei Ertragsschätzungen hinzufügen, die Summe zeigen und eine Position entfernen.
+
+Bei unveränderter Aufnahme bleiben bis zur Obergrenze rund 70 Sekunden. Keine Zugangsdaten einblenden. Die zulässige Dateigrösse und das Format im Moodle-Upload prüfen.
+
+## Ursprünglicher Vorschlag für einen fünfminütigen Rundgang
 
 Vorbereitung für die Aufnahme in einem eigenen Testprofil mit einem Beispieltermin und einem eigenen Pflanzenfoto. Zugangsdaten und Passwortmanager aus dem Bild halten. Die Texte sind Vorschläge für den persönlich gesprochenen Kommentar. Beim Probelauf Zeit für Eingaben und sichtbare Ergebnisse lassen.
 
