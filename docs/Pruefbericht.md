@@ -1,6 +1,18 @@
-# Technischer Prüfbericht · 28. Dezember 2026
+# Technischer Prüfbericht · 30. Dezember 2026
 
 Die Prüfungen verwenden den Projektkatalog und eigene Testdaten. Sie beantworten technische Fragen aus dem [Review](evaluation/SW14-Issue-Map.md). Wie gut Gartenanfänger die überarbeiteten Ansichten verstehen, muss eine weitere Nutzungsbeobachtung zeigen.
+
+## Abschlussprüfung am 30. Dezember 2026
+
+Geprüfter [Anwendungsstand 49a1971](https://github.com/Benjamin-dell/Saatklar_Prototyping/tree/49a1971). Die anschliessenden Anpassungen betreffen die Dokumentation.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Lokale Fachtests und Build | 100 Pflanzen im Trockenlauf, 15 von 15 Tests erfolgreich, keine Fehler oder Warnungen bei der Typprüfung. Netlify-Build erfolgreich. |
+| Chrome und temporäre MongoDB | Termin anlegen, abschliessen, wieder öffnen, verschieben und löschen erfolgreich. Fotoaustausch, Umbenennung, Profiltrennung, Gastübernahme und erneutes Anmelden erfolgreich. |
+| Automatisierte Barrierefreiheitsprüfung | axe meldete in 13 geprüften Zuständen keine Verstösse im gewählten Regelumfang. |
+| Live-App bei 375 und 1440 Pixeln | Formulardarstellung, fünf gleich hohe Filterfelder, Direktsaat im April, Erntebeginn im Juni, Rückweg, Terminvorschlag und 300–700 g für 20 Radieschen bestätigt. Keine Testdaten in der Produktivdatenbank gespeichert. |
+| Archiv und Zugang | Archivtest erfolgreich einschliesslich getrennter Tab-Daten. Die unten erläuterte Konsolenmeldung der Netlify-Werkzeugleiste trat erneut auf. Das Repository war öffentlich. |
 
 ## Abdeckung der Saisonfenster
 

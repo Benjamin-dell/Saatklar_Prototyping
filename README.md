@@ -2,7 +2,7 @@
 
 Saatklar hilft bei drei Fragen im kleinen Garten. Was kann ich jetzt anbauen? Wann ist der nächste Schritt fällig? Wie viel könnte ich ernten?
 
-**Stand 30. Dezember 2026.** Die [Evaluation](#35-validate) bezieht sich auf den Stand vom 30. November. Die [aktuellen Aufnahmen](docs/screenshots) zeigen die überarbeitete App. Der [Prüfbericht](docs/Pruefbericht.md) dokumentiert die technischen Ergebnisse mit isolierten Testdaten.
+**Stand 30. Dezember 2026.** Die [Nutzerevaluation](#35-validate) fand am 16. Dezember mit zwei Personen am Stand vom 30. November statt. Die [aktuellen Aufnahmen](docs/screenshots) zeigen die überarbeitete App. Die [technische Abschlussprüfung](docs/Pruefbericht.md#abschlussprüfung-am-30-dezember-2026) umfasst die lokale Testdatenbank, die Live-App und das Archiv.
 
 ## Projektübersicht & Zugänge
 
@@ -504,4 +504,4 @@ Die Entwicklung und die unten aufgeführten Tests wurden mit Node.js 24 durchgef
 | Typen und Build | `npm run check` prüft Svelte und TypeScript. `npm run build` erstellt den Netlify-Build. |
 | Browser und Fehlerfälle | [Prüfprotokoll vom 28. Dezember](docs/KI/KI-Arbeitsprotokoll.md#6412-technische-prüfung-am-28122026) mit Chrome bei 375 und 1280 Pixeln, simulierten Daten sowie separaten HTTP-Prüfungen für 404 und 503. |
 
-Diese Prüfungen ergänzen das [Onsite-Review](#35-validate). Eine erneute Evaluation der überarbeiteten Oberfläche mit Testpersonen steht aus.
+Diese Prüfungen ergänzen das [Onsite-Review](#35-validate). Eine zweite Runde mit der überarbeiteten Oberfläche ist als optionale Vertiefung vorbereitet und wurde nicht durchgeführt.

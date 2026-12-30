@@ -249,3 +249,7 @@ Auf Benjamins Wunsch entfernte Codex das Kategoriesymbol und dessen Abstand aus 
 Codex verglich die lokale Aufgabenstellung mit dem Moodle-Export, die Kapitelstruktur und Pflichtfelder mit beiden vorliegenden Vorlagen sowie die GitHub-ZIP mit dem Arbeitsstand 76ba75f. Die technische Kontrolle der separaten Aufnahme verwendete lokal AVFoundation für Bildstichproben und Tonpegel sowie macOS Vision für sichtbare Funktionsbegriffe im Abstand von zwei Sekunden. Die Aufnahme wurde dabei weder verändert noch ins Repository aufgenommen. Die Zeitmarken in der [Checkliste](../Abgabe.md) zeigen die erkennbaren Abläufe. Aus dem Pegel lässt sich die Urheberschaft des Kommentars nicht ableiten.
 
 Benjamin bestätigte, dass er den Videokommentar selbst frei gesprochen hat. Der frühere Textvorschlag wurde nicht verwendet. Codex ergänzte die Zeitmarken, aktualisierte die Angaben zur Aufnahme und legte Lizenztexte ausgewählter installierter Pakete unter [Lizenzen](../Lizenzen) ab.
+
+### 30. Dezember 2026 · Technische Abschlussprüfung
+
+Codex wiederholte auf Benjamins Wunsch Katalogprüfung, Fachtests, Typprüfung, Build und Browserprüfungen. Schreibende Tests der aktuellen App liefen mit temporärer MongoDB. Zusätzlich prüfte Codex die Live-App und das Archiv sowie die Struktur der Abgabe. Die [Ergebnisse](../Pruefbericht.md#abschlussprüfung-am-30-dezember-2026) ergänzen die vorhandene Nutzerevaluation. Code und Video blieben unverändert.

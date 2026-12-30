@@ -10,7 +10,8 @@
 - [ ] Bild- und Quellenrechte für die verwendeten Materialien abschliessend prüfen.
 - [x] README, Bilder, Artefakte und Tests sind auf GitHub vorhanden. Die Videoaufnahme bleibt separat.
 - [x] Das Repository war am 30.12.2026 öffentlich. App, Archiv und Figma waren ohne Anmeldung erreichbar.
-- [ ] Auf GitHub den endgültigen Branch öffnen und über «Code → Download ZIP» herunterladen. Im entpackten Projekt prüfen, ob README.md im Projektstamm liegt und die verlinkten Bilder und PDFs enthalten sind.
+- [x] [Technische Abschlussprüfung](Pruefbericht.md#abschlussprüfung-am-30-dezember-2026) mit lokaler Datenbank, Live-App und Archiv durchgeführt.
+- [x] Die Nutzerevaluation mit zwei Personen ist [ausgewertet](../README.md#35-validate). Das zusätzliche Testprotokoll ist eine Vorlage für eine freiwillige Wiederholung.
 - [x] Benjamin hat den Rundgang selbst frei kommentiert. Der untenstehende Sprechertext wurde nicht verwendet.
 
 ## Aufnahmekontrolle vom 30. Dezember 2026
@@ -60,6 +61,8 @@ Der Rundgang zeigt die Bedienung. Code und Entwicklungsgeschichte bleiben ausser
 - [ ] Ton, Lesbarkeit, verdeckte Zugangsdaten und Laufzeit kontrollieren. Bei Bedarf die Klickfolge auf bis zu zehn Minuten verteilen.
 
 ## In Moodle
+
+Die ZIP-Datei des veröffentlichten Branches `main` und die separate Videoaufnahme verwenden. Die README liegt im Projektstamm des Archivs. Für den Gastzugang sind keine Anmeldedaten erforderlich.
 
 - [ ] Die GitHub-ZIP und das kommentierte Video als zwei Dateien hochladen.
 - [ ] Folgenden Text unter «Texteingabe online» eintragen und die Eingangsbestätigung kontrollieren.
